@@ -1,0 +1,29 @@
+# ============================================================
+#  Come Netlify compila e pubblica Eterea VTT.
+#
+#  Serve a due cose diverse, e le tiene allineate: quando si pubblica
+#  da riga di comando dice quale cartella mandare, e quando il sito sarà
+#  agganciato al repository dice come rifare la compilazione da sé.
+#  Senza, le due strade possono divergere, ed è il modo classico per
+#  ritrovarsi online una versione che nessuno ha costruito apposta.
+#
+#  La cartella è dist-online, mai dist: dist è il file unico, quello da
+#  aprire con doppio clic, e online sarebbe un HTML da cinque mega che
+#  il browser non può tenersi in cache.
+#
+#  Nessuna regola di reindirizzamento: l'applicazione usa gli indirizzi
+#  col cancelletto (/#/partite), quindi il server serve sempre e solo
+#  index.html e il resto lo smista il browser. Una regola «tutto verso
+#  index.html» qui non servirebbe, e nasconderebbe i file mancanti
+#  rispondendo 200 al posto di 404.
+# ============================================================
+
+[build]
+  command = "npm run build:online"
+  publish = "dist-online"
+
+[build.environment]
+  NODE_VERSION = "24"
+
+# Le intestazioni di cache stanno in public/_headers, che finisce nella
+# cartella pubblicata: si tengono accanto ai file che governano.
