@@ -8,7 +8,7 @@ Narratore e giocatori stanno sulla stessa partita in tempo reale.
 - **Server** — Supabase: database, accesso, tempo reale, archivio file
 - **Sito** — `etereagdr.com` è il sito WordPress; l'applicazione vive su un sottodominio
 
-**In linea:** https://tavolo.etereagdr.com
+**In linea:** https://tavolo.etereagdr.com &nbsp;·&nbsp; **Codice:** [emilioamiciph-source/eterea-vtt](https://github.com/emilioamiciph-source/eterea-vtt)
 
 ## Far partire il progetto
 
