@@ -95,3 +95,7 @@ src/
 ```
 
 Il codice e i commenti sono in italiano, come il gioco.
+
+---
+
+Pubblicato da Netlify a ogni `git push` sul ramo `main`.
