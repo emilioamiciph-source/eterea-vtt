@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="it" data-mode="mondo">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0a0714" />
+    <meta name="description" content="Il tavolo virtuale di Eterea: schede, dadi, compendio, combattimento e mappa." />
+    <!-- installazione su telefono -->
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" href="./icons/icona-192.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Eterea" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Cinzel:wght@500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <title>Eterea VTT — Strumento del Narratore</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+    <script>
+      // Registrazione del service worker: solo quando l'app è servita da un sito
+      // (nel file unico da doppio click non serve e non è possibile).
+      // In sviluppo va tenuto spento, altrimenti serve moduli vecchi dalla cache.
+      var inSviluppo = ['localhost', '127.0.0.1', '[::1]'].indexOf(location.hostname) >= 0;
+      if (inSviluppo && 'serviceWorker' in navigator) {
+        navigator.serviceWorker.getRegistrations().then(function (r) { r.forEach(function (x) { x.unregister(); }); });
+        if (window.caches) caches.keys().then(function (k) { k.forEach(function (n) { caches.delete(n); }); });
+      }
+      if (!inSviluppo && 'serviceWorker' in navigator && location.protocol.startsWith('http')) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('./sw.js').catch(function () {});
+        });
+      }
+    </script>
+  </body>
+</html>

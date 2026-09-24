@@ -1,0 +1,122 @@
+@import './tokens.css';
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body, #root { height: 100%; }
+
+/* Base a 16: la scala del prodotto è in px e parte da 14 per il testo
+   corrente. Il 17,5 di prima compensava la compattezza del Garamond. */
+html { font-size: 16px; }
+
+body {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: var(--t-corpo);
+  font-weight: var(--peso-prosa);
+  line-height: var(--int-larga);
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Le etichette sono maiuscole spaziate, non maiuscoletto: il
+   maiuscoletto serviva al Garamond, che non è più il carattere d'interfaccia. */
+.btn, .topbar__link, .ctab, .pstep {
+  font-variant: normal;
+}
+
+h1, h2, h3 { font-family: var(--font-serif); font-weight: 700; line-height: 1.15; margin: 0; }
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+}
+
+/* Sfondo cosmico coerente col brand (Modalità Mondo) */
+.app-shell {
+  min-height: 100%;
+  background:
+    var(--bg);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: 0.7rem 1.4rem;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-family: var(--font-title);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
+}
+.btn:active { transform: translateY(1px); }
+.btn--primary { background: var(--action-grad); color: #fff; box-shadow: var(--glow-action); }
+.btn--primary:hover { background: var(--action-grad-hover); }
+.btn--ghost { border: 1px solid var(--border); color: var(--text); }
+.btn--ghost:hover { border-color: var(--action-blue); color: #fff; }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
+
+/* Slider e checkbox: accento viola */
+input[type="range"] { accent-color: var(--action-purple); }
+input[type="checkbox"] { accent-color: var(--action-purple); }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}
+
+/* ============================================================
+   .ico — i segni grafici che accompagnano i nomi
+
+   Le emoji arrivano dal sistema già colorate, ognuna a modo suo:
+   messe una accanto all'altra fanno arlecchino. Il filtro le riduce
+   a un tono solo — lilla sul fondo scuro, viola cupo sul chiaro —
+   e funziona sia sulle emoji a colori sia sui segni monocromatici,
+   perché parte sempre da una scala di grigi.
+   ============================================================ */
+.ico {
+  display: inline-block;
+  filter: grayscale(1) sepia(1) saturate(6) hue-rotate(215deg) brightness(1.15);
+  /* un filo di respiro fra il segno e la parola che accompagna */
+  vertical-align: -0.06em;
+}
+
+/* Sul fondo chiaro della scheda serve il viola cupo, altrimenti sparisce. */
+[data-mode="tavolo"] .ico,
+.sc .ico,
+.sc-card .ico {
+  filter: grayscale(1) sepia(1) saturate(7) hue-rotate(212deg) brightness(0.62) contrast(1.15);
+}
+
+/* Dentro un pulsante pieno il segno resta leggibile solo se chiarissimo. */
+.btn--primary .ico,
+.btn--action .ico,
+.is-on > .ico,
+.tabbar__voce.is-on .ico {
+  filter: grayscale(1) sepia(1) saturate(4) hue-rotate(215deg) brightness(1.6);
+}
+
+/* ============================================================
+   Niente testo fuori dal suo riquadro
+
+   Due cause sole, e ricorrenti: una cella di griglia o di flex non
+   si stringe mai sotto il proprio contenuto finché non glielo si
+   dice, e una parola lunga (un nome, un indirizzo) non si spezza.
+   Qui si tolgono di mezzo entrambe, una volta per tutte.
+   ============================================================ */
+.panel, .card, .pg-card, .beast, .deflist__item { min-width: 0; }
+
+.panel, .card, .pg-card, .beast, .deflist__item,
+.panel p, .card p, .pg-card p, .beast p,
+.panel li, .card li, .panel h3, .panel h4, .card h3, .card h4 {
+  /* spezza solo la parola che da sola non ci starebbe: il resto va a capo normale */
+  overflow-wrap: break-word;
+}
+
+/* Una tabella larga scorre dentro il suo riquadro, non lo sfonda. */
+.table-wrap, .tabella-scorrevole { overflow-x: auto; max-width: 100%; }

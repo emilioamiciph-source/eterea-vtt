@@ -1,0 +1,85 @@
+.dash { min-height: 100vh; background:
+  radial-gradient(1000px 500px at 70% -10%, rgba(91,63,160,0.22), transparent 60%), var(--color-cosmos-deep); }
+.dash__top {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-md);
+  padding: var(--space-md) var(--space-lg); border-bottom: 1px solid var(--border);
+  background: rgba(14,10,26,0.7); backdrop-filter: blur(8px); position: sticky; top: 0; z-index: 10;
+}
+.dash__logo { height: 44px; width: auto; }
+.dash__user { display: flex; align-items: center; gap: var(--space-md); }
+.dash__hello { color: var(--text-muted); font-size: 0.9rem; }
+.dash__hello b { color: var(--text); }
+
+.dash__main { max-width: 1000px; margin: 0 auto; padding: var(--space-xl) var(--space-md); display: flex; flex-direction: column; gap: var(--space-xl); }
+.dash__actions { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-md); }
+@media (max-width: 700px) { .dash__actions { grid-template-columns: 1fr; } }
+.dash__panel { background: rgba(27,18,48,0.6); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: var(--space-lg); }
+.dash__panel h3 { color: var(--text); margin-bottom: 6px; }
+.muted { color: var(--text-muted); font-size: 0.88rem; }
+.dash__row { display: flex; gap: 8px; margin-top: var(--space-md); }
+.dash__row input {
+  flex: 1; background: rgba(0,0,0,0.35); border: 1px solid var(--border); border-radius: var(--radius-sm);
+  color: var(--text); padding: 10px 12px; font-size: 0.95rem;
+}
+.dash__row input:focus { outline: none; border-color: var(--action-blue); }
+
+.dash__err { background: rgba(192,82,107,0.15); color: #ff9db0; border: 1px solid rgba(192,82,107,0.4); padding: 10px 14px; border-radius: var(--radius-sm); }
+.dash__h { font-family: var(--font-serif); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: var(--space-md); }
+.dash__empty { color: var(--text-muted); padding: var(--space-xl); text-align: center; border: 1px dashed var(--border); border-radius: var(--radius-lg); }
+
+.dash__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); gap: var(--space-md); }
+.game-card {
+  display: flex; flex-direction: column; gap: 6px; text-align: left; padding: var(--space-lg);
+  background: linear-gradient(160deg, rgba(40,28,70,0.7), rgba(20,14,40,0.7));
+  border: 1px solid var(--border); border-radius: var(--radius-lg); transition: all var(--transition-fast);
+}
+.game-card:hover { border-color: var(--action-purple); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.4); }
+.game-card__role { font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--chrome); background: rgba(255,255,255,0.06); align-self: flex-start; padding: 3px 9px; border-radius: 999px; }
+.game-card__role.is-gm { background: var(--action-grad); color: #fff; }
+.game-card__name { font-family: var(--font-serif); font-weight: 700; font-size: 1.25rem; color: var(--text); }
+.game-card__meta { font-size: 0.76rem; color: var(--text-muted); }
+
+.game-card { cursor: pointer; }
+.game-card__head { display: flex; align-items: center; justify-content: space-between; }
+.game-card__del { width: 30px; height: 30px; border-radius: 6px; color: var(--text-muted); font-size: 0.9rem; }
+.game-card__del:hover { background: rgba(192,25,43,0.25); color: #ff8a97; }
+
+/* ============================================================
+   HERO — schermata di accesso alle partite
+   Sfondo hero ufficiale: i soggetti stanno a DESTRA, quindi il
+   contenuto resta a SINISTRA per non coprirli.
+   ============================================================ */
+.dash {
+  min-height: 100%;
+  background-image:
+    linear-gradient(100deg,
+      rgba(8,6,18,0.94) 0%, rgba(8,6,18,0.90) 30%,
+      rgba(8,6,18,0.55) 48%, rgba(8,6,18,0.15) 64%, rgba(8,6,18,0) 78%),
+    var(--hero);
+  background-size: cover, cover;
+  background-position: center, right center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+/* Contenuto ancorato a sinistra, largo al massimo metà schermo */
+.dash__main {
+  max-width: 600px;
+  margin: 0 !important;
+  padding: var(--space-xl) var(--space-lg) var(--space-2xl);
+}
+.dash__actions { grid-template-columns: 1fr; gap: var(--space-md); }
+.dash__panel { background: rgba(16,11,32,0.82); backdrop-filter: blur(6px); }
+.dash__grid { grid-template-columns: repeat(auto-fill, minmax(min(210px, 100%), 1fr)); }
+.game-card { background: linear-gradient(160deg, rgba(30,21,55,0.88), rgba(16,11,32,0.88)); backdrop-filter: blur(4px); }
+
+/* Tablet/mobile: il contenuto occupa tutto, velo più forte per leggibilità */
+@media (max-width: 1000px) {
+  .dash {
+    background-position: center, right 22% center;
+    background-image:
+      linear-gradient(180deg, rgba(8,6,18,0.80) 0%, rgba(8,6,18,0.92) 45%, rgba(8,6,18,0.97) 100%),
+      var(--hero);
+    background-attachment: scroll;
+  }
+  .dash__main { max-width: 100%; margin: 0 auto !important; padding: var(--space-lg) var(--space-md) var(--space-2xl); }
+}

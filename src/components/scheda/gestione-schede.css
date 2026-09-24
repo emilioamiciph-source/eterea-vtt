@@ -1,0 +1,103 @@
+/* ============================================================
+   Gestisci le tue schede
+   ============================================================ */
+.gs { max-width: 1100px; margin: 0 auto; padding: var(--space-lg) var(--space-md) var(--space-xl); display: flex; flex-direction: column; gap: var(--space-md); }
+.gs__head { container-type: inline-size; text-align: center; }
+.gs__head h2 { font-size: clamp(28px, 4.4cqw, var(--t-mostra)); letter-spacing: -0.015em; }
+.gs__sub { color: var(--text-muted); margin: var(--space-sm) auto 0; max-width: 60ch; line-height: 1.6; }
+.gs__stato { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 0.78rem; color: var(--text-muted); margin: 8px 0 0; }
+.gs__pallino { width: 8px; height: 8px; border-radius: 50%; background: var(--text-muted); }
+.gs__stato--allineata .gs__pallino { background: var(--outcome-success); box-shadow: 0 0 8px var(--outcome-success); }
+.gs__stato--invio .gs__pallino { background: var(--action-blue); }
+.gs__stato--offline .gs__pallino, .gs__stato--errore .gs__pallino { background: var(--crystal-red); }
+
+/* --- partite --- */
+.gs-partite { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.gs-partita {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 8px 16px; border-radius: 999px; cursor: pointer;
+  background: rgba(255,255,255,0.05); border: 1px solid var(--border); color: var(--text-muted);
+  font-family: var(--font-title); font-size: 0.86rem;
+}
+.gs-partita:hover { color: var(--text); border-color: var(--purple-royal); }
+.gs-partita.is-on { background: var(--action-grad); color: #fff; border-color: transparent; box-shadow: var(--glow-action); }
+.gs-partita__n { background: rgba(0,0,0,0.3); border-radius: 999px; padding: 0 7px; font-size: 0.72rem; }
+
+/* --- creazione --- */
+.gs-crea { display: flex; gap: var(--space-sm); justify-content: center; flex-wrap: wrap; }
+
+.gs-pregen {
+  border: 1px solid var(--border); border-radius: var(--radius-vetro);
+  background: rgba(var(--vetro-tinta-alta), 0.55); padding: var(--space-md);
+  display: flex; flex-direction: column; gap: var(--space-md);
+}
+.gs-pregen__nota { margin: 0; font-size: 0.84rem; color: var(--text-muted); line-height: 1.5; text-align: center; }
+.gs-pregen__lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(190px, 100%), 1fr)); gap: var(--space-sm); }
+.gs-pregen__voce {
+  display: flex; align-items: center; gap: 10px; cursor: pointer; text-align: left;
+  padding: 7px; border-radius: var(--radius-md);
+  background: rgba(0,0,0,0.26); border: 1px solid var(--border); color: var(--text);
+}
+.gs-pregen__voce:hover { border-color: var(--purple-royal); box-shadow: var(--glow-action); }
+.gs-pregen__voce img, .gs-pregen__vuoto {
+  width: 46px; height: 46px; flex: none; border-radius: 9px; object-fit: cover; object-position: top center;
+  background: #101733; border: 1px solid var(--border);
+}
+.gs-pregen__nome { display: flex; flex-direction: column; font-family: var(--font-serif); font-weight: 600; min-width: 0; }
+.gs-pregen__nome small { font-family: var(--font-sans); font-weight: 400; font-size: 0.72rem; color: var(--text-muted); }
+
+/* --- elenco schede --- */
+.gs-vuoto { text-align: center; color: var(--text-muted); line-height: 1.6; padding: var(--space-lg); }
+.gs-lista { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: var(--space-md); }
+.gs-carta {
+  display: flex; flex-direction: column; gap: 6px;
+  border: 1px solid var(--border); border-radius: var(--radius-vetro);
+  background: rgba(var(--vetro-tinta-alta), 0.5); padding: 10px;
+}
+.gs-carta.is-uso { border-color: var(--outcome-success); box-shadow: 0 0 0 1px rgba(70,185,138,0.35); }
+.gs-carta__apri { display: flex; align-items: center; gap: 12px; background: none; border: none; cursor: pointer; text-align: left; color: var(--text); padding: 0; }
+.gs-carta__art {
+  width: 62px; height: 62px; flex: none; border-radius: 12px; object-fit: cover; object-position: top center;
+  border: 1px solid var(--border); background: #101733;
+  display: grid; place-items: center; font-family: var(--font-title); font-size: 1.5rem; color: var(--text-muted);
+}
+.gs-carta__testo { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.gs-carta__nome { font-family: var(--font-serif); font-weight: 700; font-size: 1.02rem; }
+.gs-carta__righe { font-size: 0.8rem; color: var(--text-muted); }
+.gs-carta__valori { font-size: 0.76rem; color: var(--text-muted); display: flex; gap: 5px; align-items: baseline; }
+.gs-carta__valori b { font-family: var(--font-title); color: var(--text); font-size: 0.94rem; }
+.gs-carta__azioni { display: flex; align-items: center; gap: 6px; }
+
+.gs-uso {
+  flex: 1; padding: 7px 12px; border-radius: 999px; cursor: pointer;
+  background: rgba(255,255,255,0.05); border: 1px solid var(--border); color: var(--text-muted);
+  font-family: var(--font-title); text-transform: uppercase; letter-spacing: 0.04em; font-size: 0.72rem;
+}
+.gs-uso:hover { color: var(--text); }
+.gs-uso.is-on { background: rgba(70,185,138,0.18); border-color: var(--outcome-success); color: #9fe8c6; }
+
+/* --- barra dell'editor --- */
+.gs-testa { display: flex; align-items: center; gap: var(--space-sm); flex-wrap: wrap; }
+.gs-testa__nome {
+  background: rgba(0,0,0,0.3); border: 1px solid var(--border); border-radius: var(--radius-sm);
+  color: var(--text); padding: 7px 10px; font-family: var(--font-serif); font-weight: 600;
+  font-size: 0.95rem; max-width: 220px;
+}
+.gs-vuoto { text-align: center; color: var(--text-muted); line-height: 1.6; padding: var(--space-lg); display: flex; flex-direction: column; gap: 10px; }
+.gs-vuoto p { margin: 0; }
+.gs-vuoto__altrove { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: center; }
+.gs-vuoto__vai {
+  background: rgba(255,255,255,0.06); border: 1px solid var(--border); border-radius: 999px;
+  color: var(--lilac-accent); cursor: pointer; padding: 5px 12px; font-family: var(--font-title); font-size: 0.8rem;
+}
+.gs-vuoto__vai:hover { color: var(--text); border-color: var(--purple-royal); }
+.gs__versione { opacity: 0.45; font-size: 0.68rem; margin-left: 6px; }
+.gs__conta { opacity: 0.6; font-size: 0.72rem; margin-left: 6px; }
+.gs-carta__sposta {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted);
+}
+.gs-carta__sposta select {
+  flex: 1; background: rgba(0,0,0,0.3); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); color: var(--text); padding: 5px 8px; font-size: 0.8rem;
+}

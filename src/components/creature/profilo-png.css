@@ -1,0 +1,86 @@
+/* ============================================================
+   La scheda di un PnG: stessa disposizione della pagina stampata,
+   riquadro dei valori a destra del testo e righe alternate.
+   ============================================================ */
+
+.pf { display: flex; flex-direction: column; gap: var(--space-sm); }
+
+/* --- apertura: illustrazione e testo --- */
+.pf__apertura { display: flex; gap: var(--space-sm); align-items: flex-start; }
+.pf__art {
+  width: 132px; flex: none; border-radius: var(--radius-sm);
+  object-fit: cover; border: 1px solid var(--border);
+}
+.pf__descr {
+  margin: 0; flex: 1; min-width: 0;
+  font-size: 0.78rem; line-height: 1.55; color: var(--text-muted); text-align: justify;
+}
+
+/* --- il riquadro dei valori --- */
+.pf__riquadro {
+  display: grid; gap: var(--space-sm);
+  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+  padding: var(--space-sm);
+  border: 1px solid var(--border); border-radius: var(--radius-md);
+  background: rgba(0, 0, 0, 0.22);
+}
+.pf__blocco { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.pf__tit {
+  margin: 4px 0 2px; font-family: var(--font-title);
+  text-transform: uppercase; letter-spacing: 0.05em;
+  font-size: 0.72rem; color: var(--text-muted);
+  border-bottom: 1px solid var(--border); padding-bottom: 2px;
+}
+
+.pf__voce { margin: 0; font-size: 0.76rem; line-height: 1.5; }
+.pf__voce b { font-family: var(--font-title); font-weight: 600; }
+
+/* --- Caratteristiche e competenze: righe alternate, come sul manuale --- */
+.pf__car { margin: 0; display: flex; flex-direction: column; }
+.pf__car-riga {
+  display: flex; align-items: baseline; gap: 6px;
+  padding: 1px 4px; font-size: 0.74rem;
+}
+.pf__car-riga:nth-child(odd) { background: rgba(255, 255, 255, 0.05); }
+.pf__car-riga dt { flex: 1; min-width: 0; color: var(--text-muted); }
+.pf__car-riga dd {
+  margin: 0; font-family: var(--font-title); font-size: 0.95rem; font-weight: 600;
+  min-width: 1.6ch; text-align: right;
+}
+/* «-» del manuale: su quella Caratteristica non si compiono prove */
+.pf__car-riga dd.is-preclusa { color: var(--crystal-red); }
+.pf__car-riga dd.is-vuota { color: var(--text-muted); opacity: 0.5; }
+.pf__car--comp dd { color: var(--crystal-red); }
+
+/* --- coda: attacchi, capacità, manovre, parole chiave --- */
+.pf__coda { display: flex; flex-direction: column; gap: 3px; }
+.pf__parole { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.pf__parola {
+  padding: 1px 7px; border-radius: 999px; font-size: 0.7rem;
+  background: rgba(91, 63, 160, 0.28); border: 1px solid var(--border);
+}
+/* le note elencano varianti riga per riga: gli a capo vanno rispettati */
+.pf__nota { margin: 2px 0 0; font-size: 0.72rem; color: var(--text-muted); line-height: 1.5; white-space: pre-line; }
+.pf__avviso {
+  margin: 2px 0 0; font-size: 0.72rem; color: var(--crystal-red);
+}
+
+/* --- promemoria del Grado di Difficoltà --- */
+.pf__gdd { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.pf__gdd-voce {
+  display: flex; align-items: baseline; gap: 5px;
+  padding: 2px 8px; border-radius: 999px;
+  background: rgba(0, 0, 0, 0.25); border: 1px solid var(--border);
+  font-size: 0.72rem;
+}
+.pf__gdd-voce.is-norma { border-color: var(--purple-royal); }
+.pf__gdd-voce b { font-family: var(--font-title); text-transform: uppercase; font-size: 0.66rem; color: var(--text-muted); }
+.pf__gdd-voce span { font-family: var(--font-title); font-size: 1rem; }
+.pf__gdd-voce em { font-style: normal; color: var(--crystal-red); font-size: 0.7rem; }
+.pf__gdd .pf__nota { width: 100%; }
+
+@media (max-width: 620px) {
+  .pf__apertura { flex-direction: column; }
+  .pf__art { width: 100%; max-height: 190px; }
+  .pf__riquadro { grid-template-columns: 1fr; }
+}

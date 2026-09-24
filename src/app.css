@@ -1,0 +1,111 @@
+.topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-lg);
+  border-bottom: 1px solid var(--border);
+  background: rgba(14, 10, 26, 0.7);
+  backdrop-filter: blur(8px);
+  position: sticky; top: 0; z-index: 10;
+}
+.topbar__brand { display: flex; align-items: center; gap: var(--space-md); }
+.topbar__logo {
+  height: 46px; width: auto; display: block;
+  filter: drop-shadow(0 2px 6px rgba(0,0,0,0.5));
+}
+.topbar__tag { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--text-muted); align-self: center; }
+
+.topbar__nav { display: flex; gap: 4px; flex-wrap: wrap; }
+.topbar__link {
+  font-family: var(--font-title); text-transform: uppercase; letter-spacing: 0.06em;
+  font-size: 0.85rem; padding: 8px 14px; border-radius: var(--radius-sm); color: var(--text-muted);
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+.topbar__link:hover:not(:disabled) { background: rgba(255,255,255,0.05); color: var(--text); }
+.topbar__link.is-active { background: var(--action-grad); color: #fff; box-shadow: var(--glow-action); }
+.topbar__link:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.footview { text-align: center; padding: var(--space-lg); color: var(--text-muted); font-size: 0.78rem; opacity: 0.7; }
+
+@media (max-width: 640px) {
+  .topbar { flex-direction: column; align-items: flex-start; }
+}
+
+/* ---- App online: setup e caricamento ---- */
+.app-loading { min-height: 100vh; display: grid; place-items: center; color: var(--text-muted); background: var(--color-cosmos-deep); }
+.setup {
+  min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+  text-align: center; padding: var(--space-xl); color: var(--text);
+  background: var(--bg);
+}
+.setup__logo { height: 66px; width: auto; }
+.setup h1 { font-family: var(--font-serif); }
+.setup p { color: var(--text-muted); max-width: 520px; }
+.setup__steps { text-align: left; max-width: 520px; display: flex; flex-direction: column; gap: 8px; color: var(--text); line-height: 1.5; }
+.setup code { background: rgba(0,0,0,0.4); border: 1px solid var(--border); border-radius: 4px; padding: 1px 6px; font-size: 0.9em; color: var(--lilac-accent); }
+
+.topbar__acct { display: flex; align-items: center; gap: var(--space-md); }
+.topbar__hello { color: var(--text-muted); font-size: 0.85rem; }
+a.topbar__link { text-decoration: none; }
+
+/* ============================================================
+   Modalità telefono — intestazione compatta e barra in basso
+   ============================================================ */
+.tabbar { display: none; }
+
+@media (max-width: 820px) {
+  /* intestazione: una sola riga, sempre visibile */
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    flex-direction: row; align-items: center; justify-content: space-between;
+    gap: var(--space-sm);
+    padding: calc(env(safe-area-inset-top) + 8px) var(--space-md) 8px;
+    background: rgba(10, 7, 20, 0.92);
+    backdrop-filter: blur(10px);
+  }
+  .topbar__nav { display: none; }              /* sostituita dalla barra in basso */
+  .topbar__logo { height: 32px; }
+  .topbar__hello { font-size: 0.78rem; max-width: 11ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  /* spazio per non finire sotto la barra */
+  .app-shell > main { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+
+  .tabbar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+    display: grid; grid-template-columns: repeat(6, 1fr);
+    background: rgba(10, 7, 20, 0.96);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid var(--border);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .tabbar__link {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    min-height: 56px; padding: 6px 2px;
+    color: var(--text-muted); text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .tabbar__ico { font-size: 1.15rem; line-height: 1; }
+  .tabbar__lbl {
+    font-family: var(--font-title); text-transform: uppercase;
+    letter-spacing: 0.02em; font-size: 0.56rem; line-height: 1;
+  }
+  .tabbar__link.is-active { color: var(--text); }
+  .tabbar__link.is-active .tabbar__ico { filter: drop-shadow(0 0 6px var(--glow-eterea)); }
+  .tabbar__link.is-active .tabbar__lbl { color: var(--lilac-accent); }
+
+  /* la scheda PDF tiene conto delle due barre */
+  .schedaemb { height: calc(100dvh - 52px - 64px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
+}
+
+/* comodità di tocco: niente zoom involontario sui campi in iOS */
+@media (max-width: 820px) {
+  input, select, textarea { font-size: 16px; }
+  button, .btn, .tabbar__link { touch-action: manipulation; }
+}
+
+/* versione dell'app: serve a capire se il dispositivo ha la copia aggiornata */
+.topbar__versione {
+  background: none; border: 1px solid var(--border); border-radius: 999px;
+  color: var(--text-muted); cursor: pointer; padding: 3px 9px;
+  font-size: 0.62rem; opacity: 0.7;
+}
+.topbar__versione:hover { opacity: 1; color: var(--text); border-color: var(--purple-royal); }

@@ -1,0 +1,43 @@
+/* ============================================================
+   Apprendimento — intestazione e linguette delle sezioni
+   Le linguette riprendono quelle del Compendio: stesso gesto,
+   stesso aspetto, così la piattaforma si comporta sempre uguale.
+   ============================================================ */
+.appr {
+  max-width: 1120px; margin: 0 auto;
+  padding: var(--space-lg) var(--space-md) 0;
+  container-type: inline-size;
+}
+
+.appr__head { text-align: center; margin-bottom: var(--space-md); }
+.appr__head h2 {
+  font-size: clamp(1.4rem, 7cqw, 2.4rem);
+  text-transform: uppercase; letter-spacing: 0.04em;
+  overflow-wrap: anywhere;
+}
+.appr__sub {
+  color: var(--text-muted); margin: var(--space-sm) auto 0;
+  max-width: 62ch; font-size: 0.95rem; line-height: 1.5;
+}
+
+.appr__tabs {
+  display: flex; flex-wrap: wrap; gap: 6px;
+  justify-content: center; margin-bottom: var(--space-sm);
+}
+.appr__tab {
+  font-family: var(--font-title); text-transform: uppercase;
+  letter-spacing: 0.05em; font-size: 0.82rem;
+  padding: 8px 16px; border-radius: 999px;
+  color: var(--text-muted); border: 1px solid var(--border);
+  transition: all var(--transition-fast);
+}
+.appr__tab:hover { color: var(--text); border-color: var(--lilac-accent); }
+.appr__tab.is-active {
+  background: var(--action-grad); color: #fff;
+  border-color: transparent; box-shadow: var(--glow-action);
+}
+
+/* Le sezioni hanno già i propri margini: qui si toglie solo lo
+   spazio in cima, che sommato a quello delle linguette era troppo. */
+.appr__corpo > .combat,
+.appr__corpo > .dice-roller { padding-top: var(--space-sm); }

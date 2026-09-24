@@ -1,0 +1,25 @@
+{
+  "name": "Eterea VTT",
+  "short_name": "Eterea",
+  "description": "Il tavolo virtuale di Eterea: schede, dadi, compendio, combattimento e mappa.",
+  "lang": "it",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "id": "eterea-vtt",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0a0714",
+  "theme_color": "#0a0714",
+  "categories": ["games", "entertainment", "utilities"],
+  "icons": [
+    { "src": "icons/icona-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icona-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icona-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Dadi", "short_name": "Dadi", "url": "./#/dadi" },
+    { "name": "Scheda", "short_name": "Scheda", "url": "./#/scheda" },
+    { "name": "Combattimento", "short_name": "Combatti", "url": "./#/combattimento" }
+  ]
+}

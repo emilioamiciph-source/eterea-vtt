@@ -1,0 +1,92 @@
+/* ============================================================
+   Il tiro in scena: la lastra che compare al centro del tavolo
+   quando qualcun altro lancia i dadi.
+   ============================================================ */
+
+.tis {
+  position: fixed; inset: 0; z-index: 60;
+  display: grid; place-items: center;
+  /* non deve rubare i clic alla mappa: solo la lastra è toccabile */
+  pointer-events: none;
+  padding: calc(var(--testa, 0px) + 12px) 12px 12px;
+}
+
+.tis__lastra {
+  pointer-events: auto;
+  cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  padding: var(--space-md) calc(var(--space-md) + 6px);
+  /* larga quanto basta a tenere sei dadi in una riga sola */
+  width: min(480px, calc(100vw - 24px));
+  max-height: calc(100dvh - var(--testa, 0px) - 40px);
+  overflow: auto;
+  border-radius: var(--radius-vetro);
+  background: var(--vetro-fondo-alto);
+  border: var(--vetro-bordo);
+  -webkit-backdrop-filter: var(--vetro-sfocatura); backdrop-filter: var(--vetro-sfocatura);
+  box-shadow: var(--vetro-luce), var(--vetro-ombra), 0 0 60px rgba(0, 0, 0, 0.35);
+  animation: tis-entra 320ms cubic-bezier(0.2, 0.9, 0.25, 1.2) both;
+}
+.tis__lastra.is-gm { border-color: rgba(198, 58, 58, 0.45); }
+
+@keyframes tis-entra {
+  from { opacity: 0; transform: translateY(14px) scale(0.94); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* --- chi ha tirato --- */
+.tis__chi { display: flex; align-items: center; gap: 8px; width: 100%; }
+.tis__ritratto {
+  width: 34px; height: 34px; flex: none;
+  border-radius: 50%; object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+.tis__ritratto--vuoto {
+  display: grid; place-items: center;
+  background: rgba(255, 255, 255, 0.08);
+  font-family: var(--font-title); font-size: 0.95rem; color: var(--text);
+}
+.tis__nome {
+  font-family: var(--font-title); text-transform: uppercase;
+  letter-spacing: 0.04em; font-size: 0.9rem; color: var(--text);
+}
+.tis__verbo { margin-left: auto; font-size: 0.74rem; color: var(--text-muted); }
+
+/* --- i dadi che rotolano --- */
+.tis__dadi {
+  display: flex; flex-wrap: wrap; justify-content: center;
+  gap: 8px; padding: 6px 0;
+}
+
+/* --- l'esito --- */
+.tis__esito {
+  margin: 0; font-size: 0.82rem; color: var(--text-muted);
+  animation: tis-esito 500ms ease-out both;
+  animation-delay: 900ms;
+}
+.tis__esito b {
+  font-family: var(--font-title); font-size: 1.7rem; color: var(--crystal-red);
+  margin-right: 4px;
+}
+@keyframes tis-esito {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: none; }
+}
+.tis__nota { margin: 0; font-size: 0.74rem; color: var(--text-muted); text-align: center; }
+/* il nome della prova, in cima ai dadi: dice perché si sta tirando */
+.tis__prova {
+  margin: 0; width: 100%; text-align: center;
+  font-family: var(--font-title); font-size: 1rem; color: var(--lilac-accent);
+}
+
+@media (max-width: 700px) {
+  .tis { place-items: start center; }
+  .tis__lastra { width: calc(100vw - 20px); padding: var(--space-sm) var(--space-md); }
+  .tis__dadi { gap: 8px; }
+}
+
+/* Chi preferisce niente movimento vede comparire il risultato, senza rotazioni. */
+@media (prefers-reduced-motion: reduce) {
+  .tis__lastra { animation: none; }
+  .tis__esito { animation: none; }
+}

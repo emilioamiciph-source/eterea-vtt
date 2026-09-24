@@ -1,0 +1,278 @@
+/* ============================================================
+   Mappa di Agar: il visore e la colonna degli appunti.
+   ============================================================ */
+
+.agar {
+  max-width: 1400px; margin: 0 auto;
+  padding: var(--space-lg) var(--space-md) var(--space-xl);
+  display: flex; flex-direction: column; gap: var(--space-md);
+}
+.agar__testa { display: flex; align-items: flex-start; gap: var(--space-md); flex-wrap: wrap; }
+.agar__testa h2 {
+  margin: 0; font-family: var(--font-title);
+  text-transform: uppercase; letter-spacing: 0.04em; font-size: clamp(1.3rem, 3vw, 2rem);
+}
+.agar__sub { margin: 4px 0 0; color: var(--text-muted); font-size: 0.82rem; line-height: 1.5; max-width: 60ch; }
+.agar__partita {
+  margin-left: auto; display: flex; flex-direction: column; gap: 4px;
+  font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted);
+}
+.agar__partita select {
+  background: rgba(0,0,0,0.3); border: 1px solid var(--border); border-radius: 8px;
+  color: var(--text); padding: 7px 9px; font-size: 0.86rem; text-transform: none; letter-spacing: normal;
+}
+
+.agar__corpo { display: flex; gap: var(--space-md); align-items: stretch; }
+.agar__mappa { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+
+/* --- strumenti sopra la mappa --- */
+.agar__strumenti { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.agar__punta {
+  display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
+  padding: 8px 16px; border-radius: 999px;
+  background: rgba(0,0,0,0.3); border: 1px solid var(--border);
+  color: var(--text); font-size: 0.84rem;
+}
+.agar__punta:hover { border-color: var(--crystal-red); }
+.agar__punta.is-on {
+  background: var(--crystal-red); border-color: var(--crystal-red); color: #fff;
+  animation: agar-pulsa 1.6s ease-in-out infinite;
+}
+@keyframes agar-pulsa {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(192,25,43,0.5); }
+  50%      { box-shadow: 0 0 0 7px rgba(192,25,43,0); }
+}
+.agar__salvato { font-size: 0.7rem; color: var(--text-muted); }
+
+/* --- diario delle modifiche --- */
+.agar__diario {
+  flex: 0 0 200px; width: 200px;
+  display: flex; flex-direction: column; gap: 6px;
+  max-height: 84dvh; overflow: auto;
+  padding: var(--space-sm) var(--space-md) var(--space-md);
+  border-radius: var(--radius-md); border: 1px solid var(--border);
+  background: rgba(0,0,0,0.24);
+}
+.agar__diario-testa { display: flex; align-items: center; gap: 6px; position: sticky; top: 0; }
+.agar__diario-testa h3 {
+  margin: 0; flex: 1; font-family: var(--font-title);
+  text-transform: uppercase; letter-spacing: 0.05em; font-size: 0.74rem;
+}
+.agar__diario-lista { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.agar__diario-lista li {
+  display: flex; flex-direction: column; gap: 1px;
+  padding: 6px 0 6px 10px; position: relative;
+  border-left: 1px solid var(--border);
+}
+.agar__diario-lista li::before {
+  content: ''; position: absolute; left: -3.5px; top: 11px;
+  width: 6px; height: 6px; border-radius: 50%; background: var(--purple-royal);
+}
+.agar__diario-lista li:first-child::before { background: var(--crystal-red); }
+.agar__diario-ora { font-size: 0.62rem; color: var(--text-muted); }
+.agar__diario-testo { font-size: 0.74rem; line-height: 1.4; }
+.agar__note {
+  flex: 0 0 340px; width: 340px;
+  display: flex; flex-direction: column; gap: 8px;
+  max-height: 78dvh; overflow: auto;
+  padding: var(--space-md);
+  border-radius: var(--radius-md); border: 1px solid var(--border);
+  background: rgba(0,0,0,0.24);
+}
+.agar__note-testa { display: flex; align-items: baseline; gap: 8px; }
+.agar__note-testa h3 {
+  margin: 0; flex: 1; font-family: var(--font-title);
+  text-transform: uppercase; letter-spacing: 0.05em; font-size: 0.82rem;
+}
+.agar__conto { font-size: 0.7rem; color: var(--text-muted); }
+.agar__vuoto, .agar__suggerimento, .agar__dove {
+  margin: 0; font-size: 0.74rem; color: var(--text-muted); line-height: 1.55;
+}
+.agar__dove { margin-top: auto; padding-top: 8px; border-top: 1px solid var(--border); font-size: 0.7rem; }
+
+.agar__elenco { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.agar__voce {
+  width: 100%; text-align: left; cursor: pointer;
+  display: flex; flex-direction: column; gap: 1px;
+  padding: 7px 9px; border-radius: 8px;
+  background: rgba(0,0,0,0.26); border: 1px solid var(--border); color: var(--text);
+}
+.agar__voce:hover { border-color: var(--purple-royal); }
+.agar__voce.is-on { background: var(--purple-royal); border-color: var(--purple-royal); }
+.agar__voce-nome { font-family: var(--font-title); font-size: 0.86rem; }
+.agar__voce-sotto { font-size: 0.66rem; color: var(--text-muted); }
+.agar__voce.is-on .agar__voce-sotto { color: rgba(255,255,255,0.75); }
+
+.agar__aperta {
+  display: flex; flex-direction: column; gap: 6px;
+  padding-top: 8px; margin-top: 4px; border-top: 1px solid var(--border);
+}
+
+/* --- albero delle cartelle --- */
+.ag-rami { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.ag-ramo { padding-left: calc(var(--profondita, 0) * 10px); display: flex; flex-direction: column; gap: 3px; }
+.ag-ramo__riga { display: flex; align-items: center; gap: 4px; }
+.ag-ramo__freccia {
+  width: 18px; flex: none; background: none; border: none; cursor: pointer;
+  color: var(--text-muted); font-size: 0.7rem; padding: 0;
+}
+.ag-ramo__nome {
+  flex: 1; min-width: 0;
+  background: rgba(0,0,0,0.3); border: 1px solid var(--border); border-radius: 6px;
+  color: var(--text); padding: 5px 7px; font-size: 0.8rem;
+}
+.ag-ramo__nome--titolo { font-family: var(--font-title); font-size: 0.92rem; }
+.ag-ramo__nome:focus { outline: none; border-color: var(--lilac-accent); }
+.ag-ramo__testo {
+  width: 100%; box-sizing: border-box; resize: vertical;
+  background: rgba(0,0,0,0.3); border: 1px solid var(--border); border-radius: 6px;
+  color: var(--text); padding: 6px 8px; font: inherit; font-size: 0.78rem; line-height: 1.5;
+}
+.ag-ramo__testo:focus { outline: none; border-color: var(--lilac-accent); }
+
+/* ============================================================
+   Il visore
+   ============================================================ */
+.vm { display: flex; flex-direction: column; gap: 8px; }
+.vm__cornice {
+  position: relative; overflow: hidden; touch-action: none; cursor: grab;
+  /* Non solo una frazione dello schermo: anche quel che resta sotto
+     l'intestazione e la barra, così la cornice finisce dentro la finestra
+     invece di sporgere oltre il fondo. */
+  height: min(78dvh, calc(100dvh - 270px)); min-height: 380px;
+  border-radius: var(--radius-md); border: 1px solid var(--border);
+  background: #0d0a16;
+}
+.vm__cornice:active { cursor: grabbing; }
+.vm__foglio { position: absolute; top: 0; left: 0; transform-origin: 0 0; }
+.vm__disegno { width: 100%; height: 100%; display: block; user-select: none; }
+
+/* --- segnalini: lo spillo vero è in fondo al foglio --- */
+.vm__etichetta {
+  white-space: nowrap; font-size: 11px; line-height: 1.2;
+  padding: 1px 6px; border-radius: 999px;
+  background: rgba(13,10,22,0.85); color: #fff; border: 1px solid var(--border);
+}
+
+/* --- comandi dello zoom --- */
+/* La barra sotto la mappa: prima il puntatore, poi le lenti — vicini,
+   perché si usano insieme. Lo stato in fondo, spinto a destra. */
+.vm__comandi {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  font-size: 0.78rem; color: var(--text-muted);
+  /* sopra la mappa: sotto finiva oltre il bordo dello schermo,
+     e il puntatore non si riusciva più a premere */
+  margin-bottom: 8px;
+}
+
+/* Le lenti sono quadrate; il puntatore no, e per questo stanno in un
+   gruppo proprio invece di prendersi lo stile di ogni pulsante. */
+.vm__lenti { display: inline-flex; align-items: center; gap: 6px; }
+.vm__lenti button {
+  width: 30px; height: 30px; border-radius: 8px; cursor: pointer;
+  background: rgba(0,0,0,0.3); border: 1px solid var(--border); color: var(--text); font-size: 1rem;
+}
+.vm__lenti button:hover:not(:disabled) { background: var(--purple-royal); }
+.vm__lenti button:disabled { opacity: 0.35; cursor: not-allowed; }
+.vm__lenti span { min-width: 4ch; text-align: center; font-family: var(--font-title); }
+
+.vm__reset {
+  padding: 0 12px; height: 30px; border-radius: 8px; cursor: pointer;
+  background: rgba(0,0,0,0.3); border: 1px solid var(--border);
+  color: var(--text); font-size: 0.74rem;
+}
+.vm__reset:hover { background: var(--purple-royal); }
+.vm__carico { color: var(--lilac-accent); margin-left: auto; }
+
+@media (max-width: 900px) {
+  .agar__corpo { flex-direction: column; }
+  .agar__note { flex: none; width: auto; max-height: none; }
+  .vm__cornice { height: 60dvh; }
+  .agar__partita { margin-left: 0; }
+}
+
+/* ============================================================
+   La pergamena che si srotola
+   ============================================================ */
+.agar__pergamena {
+  display: flex; flex-direction: column;
+  transform-origin: top center;
+  animation: agar-srotola 620ms cubic-bezier(0.2, 0.9, 0.25, 1.05) both;
+}
+@keyframes agar-srotola {
+  0%   { transform: scaleY(0.02); opacity: 0.2; }
+  55%  { transform: scaleY(1.03); opacity: 1; }
+  100% { transform: scaleY(1); opacity: 1; }
+}
+/* i due rulli, sopra e sotto: danno l'idea del rotolo */
+.agar__pergamena-cima, .agar__pergamena-fondo {
+  height: 12px; flex: none;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #d8c9a6, #8d7a52 55%, #5d4f33);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.5);
+}
+.agar__pergamena-corpo {
+  display: flex; flex-direction: column; gap: 8px;
+  padding: var(--space-md);
+  margin: -2px 6px;
+  border-left: 1px solid rgba(120,100,60,0.35);
+  border-right: 1px solid rgba(120,100,60,0.35);
+  background:
+    linear-gradient(180deg, rgba(216,201,166,0.10), rgba(216,201,166,0.04)),
+    rgba(0,0,0,0.30);
+  box-shadow: inset 0 8px 14px -10px rgba(0,0,0,0.8), inset 0 -8px 14px -10px rgba(0,0,0,0.8);
+  max-height: 72dvh; overflow: auto;
+}
+/* Chi ha chiesto meno movimento vede la pergamena già aperta. */
+@media (prefers-reduced-motion: reduce) {
+  .agar__pergamena { animation: none; }
+}
+
+.agar__elenco-guscio { display: flex; flex-direction: column; gap: 8px; }
+
+/* ============================================================
+   Lo spillo
+   ============================================================ */
+.vm__segno {
+  position: absolute; transform-origin: 50% 100%;
+  display: flex; flex-direction: column; align-items: center; gap: 1px;
+}
+.vm__spillo {
+  width: 26px; height: 36px; padding: 0; cursor: pointer;
+  background: none; border: none; line-height: 0;
+  filter: drop-shadow(0 3px 3px rgba(0,0,0,0.6));
+}
+.vm__spillo svg { width: 100%; height: 100%; overflow: visible; }
+.vm__ago { stroke: #d8d8e0; stroke-width: 2.2; }
+.vm__testa { fill: var(--crystal-red); stroke: rgba(255,255,255,0.85); stroke-width: 1.4; }
+.vm__luce { fill: rgba(255,255,255,0.55); }
+.vm__spillo:hover { transform: translateY(-2px); }
+.vm__segno.is-scelto .vm__testa { fill: #ffd34d; stroke: #fff; }
+.vm__segno.is-scelto .vm__spillo { filter: drop-shadow(0 0 8px rgba(255,211,77,0.9)); }
+
+.vm__via {
+  position: absolute; top: -6px; right: -10px;
+  width: 18px; height: 18px; border-radius: 50%; cursor: pointer; padding: 0;
+  display: grid; place-items: center;
+  background: rgba(8,6,16,0.9); color: #ff8a97;
+  border: 1px solid var(--border); font-size: 0.6rem; line-height: 1;
+}
+.vm__via:hover { background: var(--crystal-red); color: #fff; }
+
+/* col puntatore in modalità spillo il cursore lo dice */
+.vm__foglio.is-punta { cursor: crosshair; }
+
+@media (max-width: 1100px) {
+  .agar__corpo { flex-wrap: wrap; }
+  .agar__diario { flex: 1 1 100%; width: auto; max-height: 220px; order: 3; }
+  .agar__note { order: 2; }
+}
+
+/* Le tessere della risoluzione vera, sopra la copia leggera. */
+.vm__tessera { position: absolute; display: block; user-select: none; }
+
+/* Ingrandimento da pulsante: accompagnato invece che a scatto.
+   Con la rotella la classe non c'è, così la mappa segue il gesto
+   senza ritardo. */
+.vm__foglio.is-morbido { transition: transform 280ms cubic-bezier(0.22, 0.61, 0.36, 1); }
+@media (prefers-reduced-motion: reduce) { .vm__foglio.is-morbido { transition: none; } }

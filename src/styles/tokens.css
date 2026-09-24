@@ -1,0 +1,151 @@
+/* ============================================================
+   ETEREA VTT — Design Tokens
+   Portati 1:1 da eterea-web/src/styles/tokens.css (fonte di verità brand)
+   + estensioni specifiche dello strumento Narratore.
+   ============================================================ */
+
+:root {
+  /* Palette — Modalità Mondo (scura/cosmica) */
+  --color-cosmos-deep:    #0E0A1A;
+  --color-cosmos-mid:     #1B1230;
+  --color-purple-royal:   #5B3FA0;
+  --color-lilac-accent:   #B9A4E3;
+  --color-glow-eterea:    #A24BE0;
+  --color-crystal-red:    #C0192B; /* logo, dado-logo, CTA primaria */
+  --color-silver-chrome:  #C8CDD6;
+
+  /* Palette — Modalità Tavolo (chiara/pergamena) */
+  --color-tavolo-bg:      #E7E4DE;
+  --color-tavolo-text:    #1B1622;
+
+  /* Alias brevi (usati dai componenti) */
+  --crystal-red:  var(--color-crystal-red);
+  --lilac-accent: var(--color-lilac-accent);
+  --chrome:       var(--color-silver-chrome);
+  /* Il viola pieno serviva da riempimento per «scelto» e per il passaggio
+     del puntatore: quasi trenta punti lo usano. Il valore di marca resta
+     in --color-purple-royal; qui l'alias diventa il riempimento chiaro e
+     piatto del nuovo linguaggio. */
+  --purple-royal: rgba(255, 255, 255, 0.14);
+
+  /* ----------------------------------------------------------
+     Tipografia
+
+     Una famiglia sola, su due assi. Quella larga e pesantissima fa
+     tutto ciò che è struttura — titoli, etichette, pulsanti; quella
+     normale, leggera, fa la prosa. Il salto fra le due è il motivo
+     per cui l'impaginato si legge a colpo d'occhio.
+
+     Il serif resta, ma solo dove è finzione: la pergamena delle note
+     e i fregi del marchio. Nell'interfaccia non entra.
+     ---------------------------------------------------------- */
+  --font-display: 'EB Garamond', Garamond, Georgia, serif;
+  --font-ui:      'EB Garamond', Garamond, Georgia, serif;
+  --font-sans:    var(--font-ui);
+  --font-title:   var(--font-display);
+  --font-lettera: var(--font-ui);
+  --font-serif:   'Cinzel', 'Trajan Pro', Georgia, serif;  /* solo marchio e pergamena */
+
+  /* La scala è la stessa di prima, alzata di un settimo: il Garamond ha
+     l'occhio piccolo, e alle misure di un carattere lineare risulterebbe
+     minuto. I rapporti fra i gradini restano quelli. */
+  --t-micro:   11px;   /* didascalie, note a margine */
+  --t-etichetta: 13px; /* occhielli e pulsanti, maiuscolo spaziato */
+  --t-corpo:   16px;   /* prosa e interfaccia */
+  --t-corpo-lg: 18px;  /* sommari, testo d'apertura */
+  --t-guida:   21px;
+  --t-titolo:  27px;
+  --t-display: 37px;
+  --t-mostra:  50px;   /* le aperture di sezione */
+
+  /* Il Garamond arriva a 800, non a 900, e non ha l'asse largo: il salto
+     fra struttura e prosa lo fanno il peso, il maiuscolo e la spaziatura. */
+  --peso-prosa:     400;
+  --peso-rilievo:   600;
+  --peso-struttura: 700;
+
+  /* Interlinea: un carattere con grazie vuole più aria della prosa lineare. */
+  --int-stretta: 1.08;
+  --int-media:   1.4;
+  --int-larga:   1.62;
+
+  /* Spaziatura: ritmo di 6, non raddoppi. Le misure intermedie
+     servono: coi salti 8→16→32 ogni blocco respira uguale. */
+  --space-xs:  6px;
+  --space-sm:  12px;
+  --space-md:  18px;
+  --space-lg:  30px;
+  --space-xl:  48px;
+  --space-2xl: 84px;
+
+  /* Larghezze: la colonna di lettura non supera la misura leggibile. */
+  --colonna:   960px;
+  --colonna-larga: 1400px;
+  --misura:    62ch;
+
+  /* Raggi e bordi */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 14px;
+  --radius-pillola: 999px;
+
+  /* Transizioni */
+  --transition-fast:   150ms ease;
+  --transition-base:   300ms ease;
+  --transition-slow:   600ms ease;
+
+  /* Glow Eterea (usato su CTA, dado-logo, sigilli) */
+  --glow-crystal: none;
+  --glow-eterea:  none;
+
+  /* Colori d'AZIONE — viola/blu (pulsanti e dettagli interattivi).
+     Il rosso cristallo resta riservato all'identità di brand: logo, dadi, Vitalità. */
+  --action-purple:      #7C4DFF;
+  --action-blue:        #3E7BFA;
+  /* Lo stato «scelto» non è più un gradiente acceso con l'alone: è un
+     riempimento chiaro e piatto. Ridefinito qui, cambia in un colpo solo
+     i quasi trenta punti che lo usavano — linguette, pagine, ruoli. */
+  --action-grad:        rgba(255, 255, 255, 0.14);
+  --action-grad-hover:  rgba(255, 255, 255, 0.20);
+  --glow-action:        none;
+  --action-purple-dim:  rgba(124, 77, 255, 0.16);
+  --action-blue-dim:    rgba(62, 123, 250, 0.16);
+
+  /* Metallo/cromo — ispirato alla scheda ufficiale (argento/grafite) */
+  --chrome-light: #d6dae2;
+  --chrome-mid:   #9aa0ac;
+  --chrome-dark:  #5c6270;
+
+  /* Semantica esito prova (VTT) */
+  --outcome-success: #46b98a;
+  --outcome-fail:    #c0526b;
+}
+
+/* Dual-mode — Modalità Mondo (default)
+
+   Il fondo è quasi neutro, non più viola pieno. Sembra un passo
+   indietro e invece è il contrario: su un fondo neutro il viola e il
+   rosso del marchio si vedono davvero, mentre su un fondo già viola
+   si perdevano. Il testo torna bianco e grigio — il grigio lilla di
+   prima velava ogni paragrafo. */
+[data-mode="mondo"] {
+  --bg:         #16181F;
+  --bg-alt:     #1B1E26;
+  --text:       #FFFFFF;
+  --text-muted: #CCCCCC;
+  --accent:     var(--color-lilac-accent);
+  /* Il filo che disegna i riquadri: chiarissimo e sottile, mai colorato. */
+  --border:     rgba(255, 255, 255, 0.10);
+  --panel:      rgba(255, 255, 255, 0.04);
+}
+
+/* Dual-mode — Modalità Tavolo */
+[data-mode="tavolo"] {
+  --bg:         var(--color-tavolo-bg);
+  --bg-alt:     #D8D4CC;
+  --text:       var(--color-tavolo-text);
+  --text-muted: #5A4F6A;
+  --accent:     var(--color-crystal-red);
+  --border:     rgba(27, 18, 48, 0.15);
+  --panel:      rgba(255, 255, 255, 0.5);
+}

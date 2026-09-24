@@ -1,0 +1,107 @@
+/* ============================================================
+   Lanciatore: sta tutto nella colonna, senza scorrimento laterale
+   ============================================================ */
+.lanc {
+  display: flex; flex-direction: column; gap: var(--space-md);
+  padding: var(--space-md);
+  width: 100%; max-width: 100%;
+  box-sizing: border-box;
+  overflow-x: hidden;          /* nessuno scorrimento orizzontale */
+}
+.lanc > * { min-width: 0; }
+
+.lanc__scelta { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); flex-wrap: wrap; }
+.lanc__lbl {
+  font-family: var(--font-title); text-transform: uppercase; letter-spacing: 0.05em;
+  font-size: 0.72rem; color: var(--text-muted);
+}
+/* scelta fra dadi-logo e dadi da 6 */
+.lanc__tipi { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+.lanc__tipo {
+  padding: 7px 0; border-radius: 8px; cursor: pointer;
+  background: rgba(0,0,0,0.28); border: 1px solid var(--border);
+  color: var(--text-muted); font-family: var(--font-title);
+  text-transform: uppercase; letter-spacing: 0.04em; font-size: 0.72rem;
+}
+.lanc__tipo.is-on { background: var(--purple-royal); color: #fff; border-color: var(--purple-royal); }
+.lanc__tipo:hover:not(.is-on) { color: var(--text); }
+
+/* il nome della prova: viaggia col tiro e lo leggono tutti */
+.lanc__nome { display: flex; flex-direction: column; gap: 4px; }
+.lanc__nome input {
+  width: 100%; box-sizing: border-box;
+  background: rgba(0,0,0,0.3); border: 1px solid var(--border); border-radius: 8px;
+  color: var(--text); padding: 7px 9px; font-size: 0.86rem;
+}
+.lanc__nome input:focus { outline: none; border-color: var(--lilac-accent); }
+.lanc__prova {
+  margin: 0 0 4px; text-align: center; font-family: var(--font-title);
+  font-size: 0.9rem; color: var(--text);
+}
+
+/* interruttore del rumore dei dadi: sta accanto all'etichetta, discreto */
+/* Il suono dei dadi: una spunta con il suo nome, non un'icona da
+   decifrare. Sta su una riga sua, come le altre scelte del lanciatore. */
+.lanc__spunta {
+  display: flex; align-items: center; gap: 9px; cursor: pointer;
+  font-size: var(--t-corpo); color: var(--text);
+}
+.lanc__spunta input {
+  width: 17px; height: 17px; flex: none;
+  accent-color: var(--lilac-accent); cursor: pointer;
+}
+
+.lanc__stepper {
+  display: flex; align-items: center; gap: 8px;
+  background: rgba(0,0,0,0.3); border: 1px solid var(--border); border-radius: 999px; padding: 3px;
+}
+.lanc__stepper button {
+  width: 30px; height: 30px; border-radius: 50%;
+  background: rgba(255,255,255,0.06); border: 1px solid var(--border);
+  color: var(--text); font-size: 1.1rem; line-height: 1; cursor: pointer;
+}
+.lanc__stepper button:hover:not(:disabled) { background: var(--purple-royal); }
+.lanc__stepper button:disabled { opacity: 0.3; cursor: not-allowed; }
+.lanc__stepper b { font-family: var(--font-title); font-size: 1.25rem; min-width: 2ch; text-align: center; }
+
+.lanc__rapidi { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; }
+.lanc__rapido {
+  padding: 6px 0; border-radius: 7px; cursor: pointer;
+  background: rgba(0,0,0,0.28); border: 1px solid var(--border);
+  color: var(--text-muted); font-family: var(--font-title); font-size: 0.8rem;
+}
+.lanc__rapido:hover { color: var(--text); border-color: var(--purple-royal); }
+.lanc__rapido.is-on { background: var(--action-grad); color: #fff; border-color: transparent; }
+
+.lanc__tira { width: 100%; justify-content: center; padding: 0.85rem; font-size: 0.95rem; }
+
+.lanc__tavolo {
+  flex: 1; min-height: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: var(--space-md);
+  padding: var(--space-md) 0;
+  border-top: 1px solid var(--border);
+}
+.lanc__vuoto { color: var(--text-muted); font-size: 0.84rem; text-align: center; line-height: 1.6; margin: 0; }
+
+/* i dadi vanno a capo da soli: mai una riga più larga della colonna */
+.lanc__dadi {
+  display: flex; flex-wrap: wrap; justify-content: center; align-content: flex-start;
+  gap: 10px; width: 100%;
+}
+
+.lanc__esito { margin: 0; text-align: center; color: var(--text-muted); font-size: 0.86rem; }
+.lanc__esito b {
+  font-family: var(--font-title); font-size: 1.8rem; color: var(--crystal-red);
+  display: block; line-height: 1.1;
+}
+.lanc__esito span { display: block; font-size: 0.76rem; opacity: 0.8; }
+
+/* Il tiro che il narratore tiene per sé: non viene proprio scritto
+   sul tavolo, quindi la casella dice una cosa vera. */
+.lanc__celato {
+  display: flex; align-items: center; gap: 7px; cursor: pointer;
+  font-size: 0.76rem; color: var(--text-muted);
+}
+.lanc__celato input { accent-color: var(--crystal-red); width: 15px; height: 15px; }
+.lanc__celato:hover { color: var(--text); }

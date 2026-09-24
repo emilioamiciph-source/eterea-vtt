@@ -1,0 +1,26 @@
+# Dipendenze: si riscaricano da package-lock.json
+node_modules/
+
+# Compilazioni: si rifanno con npm run build / build:online
+dist/
+dist-online/
+*.tsbuildinfo
+
+# Chiavi del progetto.
+#
+# Restano su questo dispositivo. In produzione le tiene Netlify, nelle
+# variabili d'ambiente del sito: così cambiare chiave non vuol dire
+# ricompilare, e chi clona il progetto non si porta dietro le nostre.
+# Che cosa serve è scritto in .env.example.
+#
+# .env.online invece NON è qui: dentro c'è solo come si compila, non
+# una chiave, e serve a chiunque voglia rifare la versione online.
+.env
+.env.local
+.env.*.local
+
+# Permessi locali dell'assistente: sono di chi lavora, non del progetto
+.claude/settings.local.json
+
+# macOS
+.DS_Store

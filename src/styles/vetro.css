@@ -1,0 +1,152 @@
+/* ============================================================
+   ETEREA — Materiale delle superfici
+
+   Un riquadro non è una lastra di vetro colorato: è un velo di luce
+   bianca al 4% chiuso da un filo all'10%. Quasi non si vede, e proprio
+   per questo si vede il contenuto — che è il punto.
+
+   Prima ogni pannello era sfocatura, bagliore e ombra profonda: tre
+   effetti che gridavano insieme e schiacciavano il testo. Restano
+   soltanto dove servono davvero, cioè su ciò che galleggia sopra la
+   mappa.
+   ============================================================ */
+
+:root {
+  /* velo e filo: gli unici due ingredienti di una superficie */
+  --velo:       rgba(255, 255, 255, 0.04);
+  --velo-alto:  rgba(255, 255, 255, 0.06);
+  --filo:       1px solid rgba(255, 255, 255, 0.10);
+  --filo-tenue: 1px solid rgba(255, 255, 255, 0.06);
+
+  /* ombra solo per ciò che galleggia: un pannello fermo non ne ha */
+  --ombra-sospesa: 0 18px 50px rgba(0, 0, 0, 0.55);
+
+  /* alias tenuti per le regole che li nominavano */
+  --vetro-fondo:       var(--velo);
+  --vetro-fondo-alto:  var(--velo-alto);
+  --vetro-fondo-lieve: rgba(255, 255, 255, 0.03);
+  --vetro-bordo:       var(--filo);
+  --vetro-sfocatura:   none;
+  --vetro-luce:        none;
+  --vetro-ombra:       none;
+  --radius-vetro:      14px;
+}
+
+/* Lastra base: la classe si può usare direttamente, ed è la stessa
+   regola applicata più sotto alle superfici già esistenti. */
+.vetro,
+/* --- guscio dell'app --- */
+.topbar,
+.tabbar,
+/* --- superfici generiche --- */
+.panel,
+/* --- ingresso --- */
+.ing-barra,
+.ing-modulo,
+.auth__card,
+/* --- partite --- */
+.gv-popover,
+.tv-sx,
+.tv-dx,
+.tv-centro__barra,
+.gv-panel,
+/* --- pannello di regia --- */
+.pn-scheda,
+.pn-cvoce,
+.pn-schede li,
+.rt__voce,
+/* --- combattimento --- */
+.addbar,
+.ucard,
+.crow,
+.crow-edit,
+.resolver,
+.combat__bar,
+.initrow,
+/* --- dadi --- */
+.dice-table,
+.lanc__stepper,
+/* --- scheda --- */
+.sc-card,
+.fmt-card,
+/* --- compendio e creature --- */
+.cp-card,
+.comp-card {
+  background: var(--velo);
+  border: var(--filo);
+  border-radius: var(--radius-vetro);
+  box-shadow: none;
+}
+
+/* Le barre non sono riquadri: nessun riempimento, solo il filo che
+   le stacca da ciò che scorre sotto. */
+.topbar, .tabbar, .ing-barra, .gv-bar, .tv-centro__barra {
+  background: var(--bg);
+  box-shadow: none;
+}
+
+/* La testata del tavolo e lo stato del personaggio.
+
+   Sono le due lastre appoggiate sopra la mappa, e la mappa non si sa
+   com'è: una pergamena chiara, una grotta nera, un bosco. Erano un velo
+   bianco al 4% con una sfocatura dietro, e la sfocatura non basta — su
+   un fondo chiaro il nome della partita perdeva il suo nero, su uno
+   scuro le pastiglie della vitalità sparivano.
+
+   Qui la superficie non prende niente da sotto: è piena, e di sotto
+   passa solo l'ombra, che serve a staccarla. Fondo bianco o fondo nero,
+   queste due si leggono sempre allo stesso modo. */
+.gv-head, .gv-bar, .tv-riepilogo {
+  background: #181A21;
+  border: var(--ctrl-sopra-bordo);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* Le pastiglie dello stato valevano per il loro contorno, che non
+   c'era. Su fondo pieno possono avere un riempimento vero, e il numero
+   si stacca dalla sua etichetta. */
+.tv-riepilogo .tv-pill {
+  background: rgba(255, 255, 255, 0.10);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+.tv-riepilogo .tv-pill b { color: #FFFFFF; }
+
+/* Ciò che galleggia sopra la mappa: lì l'ombra serve a staccare. */
+.tv-sx, .tv-dx, .gv-popover, .gv-panel {
+  background: var(--bg-alt);
+  box-shadow: var(--ombra-sospesa);
+}
+
+/* Barre agganciate a un bordo: si arrotondano solo dove serve */
+.topbar { border-radius: 0; border-width: 0 0 1px; }
+.tabbar { border-radius: 0; border-width: 1px 0 0; }
+.ing-barra { border-radius: 0; border-width: 0 0 1px; }
+
+/* Righe interne: lastre più leggere, per non impilare troppe opacità */
+.crow, .initrow, .pn-cvoce, .rt__voce, .pn-schede li {
+  background: transparent;
+  border: none;
+  border-bottom: var(--filo-tenue);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* Campi: incavo nel vetro invece di un rettangolo pieno */
+input:not([type='checkbox']):not([type='radio']):not(.sc-campo),
+select,
+textarea:not(.sc-campo) {
+  border-radius: var(--radius-sm);
+}
+
+/* Pulsanti: pastiglia di vetro, con l'azione in evidenza */
+.btn { border-radius: 999px; }
+.btn--ghost {
+  background: rgba(255, 255, 255, 0.06);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  backdrop-filter: blur(12px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+.btn--ghost:hover:not(:disabled) { background: rgba(255, 255, 255, 0.12); }
+.icon-btn { border-radius: 12px; }

@@ -1,0 +1,329 @@
+/* ============================================================
+   Scheda Personaggio (replica ufficiale)
+   Riusa: .ctab .result* .hp* .cond .icon-btn .badge (globali)
+   ============================================================ */
+
+.schedapg { max-width: 1200px; margin: 0 auto; padding: var(--space-lg) var(--space-md) var(--space-xl); }
+.schedapg__head { container-type: inline-size; text-align: center; margin-bottom: var(--space-lg); }
+.schedapg__head h2 { font-size: clamp(28px, 4.4cqw, var(--t-mostra)); letter-spacing: -0.015em; }
+.schedapg__sub { color: var(--text-muted); margin-top: var(--space-sm); }
+
+.schedapg__empty { text-align: center; padding: var(--space-xl); color: var(--text-muted); }
+.schedapg__import { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: var(--space-md); }
+.schedapg__tabs { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: var(--space-md); }
+.schedapg__add { display: flex; gap: 6px; margin-left: auto; }
+.schedapg__add select { background: rgba(0,0,0,0.3); border: 1px solid var(--border); border-radius: 999px; color: var(--text-muted); padding: 6px 12px; font-size: 0.8rem; }
+
+.muted { color: var(--text-muted); }
+.small { font-size: 0.84rem; line-height: 1.5; margin: 6px 0 0; }
+
+/* Campi generici */
+.nf { display: flex; flex-direction: column; gap: 3px; font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.03em; color: var(--text-muted); }
+.nf--grow { flex: 1; min-width: 150px; }
+.nf input, .ta textarea, .arma input, .innata input, .cont input, .res__maxin, .scheda__meta input, .scheda__idblock input {
+  font-family: var(--font-sans); font-size: 0.88rem; text-transform: none; letter-spacing: normal;
+  background: rgba(0,0,0,0.3); border: 1px solid var(--border); border-radius: 6px; color: var(--text); padding: 6px 8px;
+}
+.nf input:focus, .ta textarea:focus, .arma input:focus, .innata input:focus, .cont input:focus, .scheda__meta input:focus, .scheda__idblock input:focus { outline: none; border-color: var(--lilac-accent); }
+.ta { display: flex; flex-direction: column; gap: 4px; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); }
+.ta textarea { resize: vertical; }
+
+/* Testata */
+.scheda__head { display: flex; align-items: flex-start; gap: var(--space-md); padding: var(--space-md); margin-bottom: var(--space-md); flex-wrap: wrap; }
+.scheda__idblock { display: flex; flex-direction: column; gap: 4px; }
+.scheda__nome { font-family: var(--font-serif); font-weight: 700; font-size: 1.5rem; color: var(--crystal-red); background: transparent !important; border: none !important; border-bottom: 1px solid transparent !important; padding: 2px 0 !important; }
+.scheda__nome:focus { border-bottom-color: var(--lilac-accent) !important; }
+.scheda__giocatore { background: transparent !important; border: none !important; color: var(--text-muted) !important; font-size: 0.82rem !important; padding: 0 !important; }
+.scheda__meta { display: flex; gap: 8px; flex-wrap: wrap; }
+.scheda__del { margin-left: auto; }
+
+.scheda__pages { display: flex; gap: 6px; margin-bottom: var(--space-md); }
+
+/* Griglia principale (3 colonne) */
+.scheda__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-md); align-items: start; }
+@media (max-width: 1000px) { .scheda__grid { grid-template-columns: 1fr; } }
+.scheda__col { display: flex; flex-direction: column; gap: var(--space-md); }
+
+.scheda__h { color: var(--lilac-accent); margin-bottom: var(--space-md); font-size: 1.02rem; }
+.scheda__h--row { display: flex; align-items: center; justify-content: space-between; }
+
+/* Caratteristiche */
+.car-edit { display: flex; flex-direction: column; gap: 6px; margin-bottom: var(--space-md); }
+.ce { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.ce__k { font-size: 0.86rem; }
+.ce__ctrl { display: flex; align-items: center; gap: 4px; background: rgba(0,0,0,0.28); border: 1px solid var(--border); border-radius: 6px; padding: 3px; }
+.ce__ctrl button { width: 26px; height: 26px; border-radius: 5px; background: rgba(255,255,255,0.05); color: var(--text); font-size: 1.05rem; line-height: 1; }
+.ce__ctrl button:hover { background: var(--purple-royal); }
+.ce__v { font-family: var(--font-title); font-size: 1.2rem; min-width: 1.6ch; text-align: center; }
+
+/* Griglie di campi numerici */
+.spec-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.spec-grid--wide { grid-template-columns: repeat(auto-fill, minmax(min(120px, 100%), 1fr)); }
+.spec-grid .nf input { text-align: center; }
+
+/* Risorse */
+.res { margin-bottom: var(--space-md); }
+.res__top { display: flex; justify-content: space-between; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); margin-bottom: 5px; align-items: center; }
+.res__num { color: var(--text); font-family: var(--font-title); display: flex; align-items: center; gap: 4px; }
+.res__maxin { width: 48px; padding: 2px 4px !important; text-align: center; font-family: var(--font-title); }
+.res__row { display: flex; align-items: center; gap: 8px; }
+.res .hp__bar { height: 22px; }
+.scheda__conds { display: flex; gap: 6px; flex-wrap: wrap; margin-top: var(--space-md); }
+.scheda__conds .cond { width: auto; padding: 0 12px; height: 32px; font-size: 0.76rem; }
+
+/* Roller PG */
+.sroller { display: flex; flex-direction: column; gap: var(--space-md); }
+.sroller__controls { display: flex; flex-direction: column; gap: var(--space-sm); }
+.sfld { display: flex; flex-direction: column; gap: 4px; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); }
+.sfld select, .sfld input { background: rgba(0,0,0,0.3); border: 1px solid var(--border); border-radius: 6px; color: var(--text); padding: 7px 9px; font-size: 0.88rem; text-transform: none; letter-spacing: normal; font-family: var(--font-sans); }
+.sroller__mods { display: flex; gap: 8px; }
+.sfld--mini { flex: 1; }
+.sfld--mini input { text-align: center; }
+.sroller__go { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); flex-wrap: wrap; }
+.sroller__lt { font-size: 0.86rem; color: var(--text-muted); }
+.sroller__lt b { color: var(--text); font-family: var(--font-title); font-size: 1.05rem; }
+.sroller__dice { display: flex; flex-wrap: wrap; gap: 14px 16px; justify-content: center; padding: var(--space-sm); min-height: 80px; align-items: center; }
+.sroller__dice .die-scene, .sroller__dice .die { width: 52px; height: 52px; }
+.sroller__dice .die-face { border-radius: 9px; }
+.sroller__dice .die-face--front  { transform: rotateY(0deg)   translateZ(26px); }
+.sroller__dice .die-face--back   { transform: rotateY(180deg) translateZ(26px); }
+.sroller__dice .die-face--right  { transform: rotateY(90deg)  translateZ(26px); }
+.sroller__dice .die-face--left   { transform: rotateY(-90deg) translateZ(26px); }
+.sroller__dice .die-face--top    { transform: rotateX(90deg)  translateZ(26px); }
+.sroller__dice .die-face--bottom { transform: rotateX(-90deg) translateZ(26px); }
+.sroller__dice .sigillo { width: 22px; height: 22px; }
+
+/* Armi */
+.arma { border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; margin-bottom: 8px; background: rgba(0,0,0,0.18); }
+.arma__top { display: flex; gap: 8px; align-items: flex-end; margin-bottom: 6px; }
+.arma__nome { flex: 1; min-width: 0; }
+.arma__stats { display: flex; gap: 6px; }
+
+/* Pacchetti / innate */
+.pacch-list { display: flex; flex-direction: column; gap: 6px; }
+.pacch { display: grid; grid-template-columns: 1fr 56px auto; gap: 6px; align-items: center; }
+.pacch__lvl { text-align: center; }
+.innata { display: grid; grid-template-columns: 1fr 60px 60px auto; gap: 6px; align-items: center; margin-bottom: 6px; }
+.innata__lv, .innata__bl { text-align: center; }
+.cap-lists { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+.cap-lists .nf input { text-transform: none; }
+
+/* Pagina inventario */
+.scheda__invpage { display: flex; flex-direction: column; gap: var(--space-md); }
+.scheda__bio { display: grid; grid-template-columns: 2fr 1fr; gap: var(--space-md); }
+.scheda__bio .ta:first-child { grid-row: span 2; }
+@media (max-width: 760px) { .scheda__bio { grid-template-columns: 1fr; } .scheda__bio .ta:first-child { grid-row: auto; } }
+.scheda__ingombro { display: inline-flex; padding: var(--space-md); max-width: 260px; }
+
+.inv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: var(--space-md); }
+.cont { padding: var(--space-md); }
+.cont__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.cont__head h5 { font-family: var(--font-serif); color: var(--text); font-size: 0.95rem; }
+.cont__list { display: flex; flex-direction: column; gap: 4px; }
+.cont__row { display: grid; grid-template-columns: 44px 1fr 54px auto; gap: 5px; align-items: center; }
+.cont__row--h { font-size: 0.62rem; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.04em; padding: 0 2px; }
+.c-qta, .c-ing { text-align: center; }
+
+.ta { width: 100%; }
+
+/* ============================================================
+   TEMA METALLICO — foglio argento/grafite come la scheda ufficiale
+   (la scheda usa data-mode="tavolo": base chiara + queste rifiniture)
+   ============================================================ */
+.schedapg {
+  --text: #2b2e35;
+  --text-muted: #565c68;
+  --lilac-accent: #5a4a94;
+  --border: rgba(52, 58, 70, 0.28);
+  color: var(--text);
+  background:
+    radial-gradient(1100px 460px at 50% -6%, rgba(255,255,255,0.75), transparent 62%),
+    repeating-linear-gradient(118deg, rgba(255,255,255,0.22) 0 2px, rgba(60,66,78,0.03) 2px 5px),
+    linear-gradient(160deg, #dcdfe5 0%, #c5c9d2 46%, #b0b5bf 100%);
+  border-radius: var(--radius-lg);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.55), 0 10px 34px rgba(0,0,0,0.35);
+}
+.schedapg__head h2 {
+  color: #34373f;
+  background: linear-gradient(180deg, #4a4e57 0%, #2b2e35 60%, #43474f 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  text-shadow: 0 1px 0 rgba(255,255,255,0.5);
+}
+.schedapg__sub { color: #565c68; }
+
+/* Pannelli metallici */
+.schedapg .panel {
+  background: linear-gradient(160deg, rgba(255,255,255,0.9) 0%, rgba(223,227,233,0.8) 100%);
+  border: 1px solid rgba(52,58,70,0.22);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.85), 0 2px 7px rgba(0,0,0,0.12);
+  backdrop-filter: none;
+}
+.schedapg .scheda__h {
+  color: #463b7a;
+  border-bottom: 1px solid rgba(52,58,70,0.16);
+  padding-bottom: 6px;
+  text-transform: uppercase; letter-spacing: 0.05em;
+}
+
+/* Campi bianchi come sul foglio */
+.schedapg input, .schedapg select, .schedapg textarea {
+  background: #fff !important;
+  border: 1px solid rgba(52,58,70,0.32) !important;
+  color: #2b2e35 !important;
+}
+.schedapg input::placeholder, .schedapg textarea::placeholder { color: #9aa0ac; }
+.schedapg .scheda__nome { background: transparent !important; border: none !important; border-bottom: 1px solid transparent !important; color: var(--crystal-red) !important; }
+.schedapg .scheda__giocatore { background: transparent !important; border: none !important; color: #565c68 !important; }
+
+/* Stepper caratteristiche */
+.schedapg .ce__ctrl { background: rgba(255,255,255,0.7); border-color: rgba(52,58,70,0.25); }
+.schedapg .ce__ctrl button { background: rgba(52,58,70,0.06); color: #2b2e35; }
+.schedapg .ce__ctrl button:hover { background: var(--action-purple); color: #fff; }
+.schedapg .ce__v { color: #2b2e35; }
+
+/* Barre risorsa su chiaro */
+.schedapg .hp__bar { background: rgba(52,58,70,0.14); border-color: rgba(52,58,70,0.22); }
+.schedapg .hp__btn { background: rgba(52,58,70,0.06); color: #2b2e35; border-color: rgba(52,58,70,0.22); }
+.schedapg .hp__btn:hover { background: var(--action-purple); color: #fff; }
+
+/* Tab (personaggi e sotto-pagine) su chiaro */
+.schedapg .ctab { border-color: rgba(52,58,70,0.3); color: #565c68; }
+.schedapg .ctab:hover { color: #2b2e35; border-color: var(--action-purple); }
+.schedapg__add select { background: #fff; color: #2b2e35; border-color: rgba(52,58,70,0.3); }
+
+/* Esito prova su chiaro */
+.schedapg .result { background: rgba(255,255,255,0.7); }
+.schedapg .result__count { color: #2b2e35; }
+
+/* Dado bianco: ombra per staccarlo dal foglio chiaro */
+.schedapg .sroller__dice .die-scene { filter: drop-shadow(0 4px 7px rgba(0,0,0,0.28)); }
+
+/* Contenitori inventario / armi: intestazioni scure */
+.schedapg .cont__head h5 { color: #463b7a; }
+.schedapg .arma { background: rgba(255,255,255,0.5); border-color: rgba(52,58,70,0.2); }
+.schedapg .lt-badge { border-color: rgba(52,58,70,0.2); }
+.schedapg .muted, .schedapg .small { color: #565c68; }
+
+/* Generazione casuale */
+.schedapg__random { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: var(--space-md); color: #565c68; font-size: 0.9rem; }
+.schedapg__random input, .schedapg__rnd-inline input {
+  width: 90px; text-align: center; background: #fff !important; border: 1px solid rgba(52,58,70,0.32) !important;
+  border-radius: 6px; color: #2b2e35 !important; padding: 7px 8px; font-family: var(--font-title); font-size: 1rem;
+}
+.schedapg__rnd-inline { display: inline-flex; align-items: center; gap: 6px; margin-left: 6px; }
+
+/* ============================================================
+   TEMA PIETRA — riproduce ESATTAMENTE "scheda eterea mobile"
+   Sfondo texture reale + EB Garamond maiuscoletto + campi bianchi.
+   (sovrascrive il tema metallico precedente)
+   ============================================================ */
+.schedapg {
+  background:
+    linear-gradient(rgba(255,255,255,0.03), rgba(0,0,0,0.05)),
+    url('../../assets/brand/scheda-bg.jpg') center top / cover no-repeat fixed,
+    #c7cace;
+  color: #24262b;
+  font-family: 'EB Garamond', Garamond, Georgia, serif;
+  box-shadow: inset 0 0 140px rgba(0,0,0,0.22);
+  border-radius: var(--radius-lg);
+}
+.schedapg input, .schedapg select, .schedapg textarea,
+.schedapg .btn, .schedapg .ctab, .schedapg .nf, .schedapg .ta, .schedapg .sfld,
+.schedapg .ce__k, .schedapg .mini, .schedapg .res__top {
+  font-family: 'EB Garamond', Garamond, Georgia, serif;
+}
+
+/* Titoli di sezione: maiuscoletto centrato, con piccolo divisorio */
+.schedapg .scheda__h, .schedapg__head h2, .schedapg .cont__head h5, .schedapg .sub {
+  font-family: 'EB Garamond', Georgia, serif;
+  font-variant: small-caps; text-transform: none; letter-spacing: 0.06em;
+  color: #2a2c31 !important; text-align: center; font-weight: 700;
+  border-bottom: none !important;
+  -webkit-text-fill-color: #2a2c31; background: none !important;
+}
+.schedapg__head h2 { font-size: 2rem; }
+.schedapg .scheda__h::after { content: ''; display: block; width: 54px; height: 0; margin: 5px auto 0; border-bottom: 1.5px solid rgba(0,0,0,0.35); }
+
+/* Etichette in maiuscoletto scuro */
+.schedapg .nf > span, .schedapg .ta > span, .schedapg .sfld, .schedapg .ce__k,
+.schedapg .mini > span, .schedapg .res__top > span, .schedapg .stepper__label {
+  font-variant: small-caps; text-transform: none !important; letter-spacing: 0.03em;
+  color: #34363c !important; font-size: 0.92rem; font-weight: 600;
+}
+
+/* Le sezioni stanno DIRETTAMENTE sulla texture: pannelli quasi trasparenti */
+.schedapg .panel {
+  background: rgba(255,255,255,0.10) !important;
+  border: 1px solid rgba(255,255,255,0.25) !important;
+  box-shadow: none !important; backdrop-filter: none !important;
+}
+
+/* Campi bianchi arrotondati con ombra morbida */
+.schedapg input, .schedapg select, .schedapg textarea {
+  background: #fdfdfb !important; border: 1px solid rgba(0,0,0,0.14) !important;
+  border-radius: 10px !important; color: #24262b !important;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.14), inset 0 1px 2px rgba(0,0,0,0.05);
+  font-size: 1rem;
+}
+.schedapg .ce__v { color: #24262b; font-family: 'EB Garamond', serif; }
+.schedapg .ce__ctrl { background: rgba(253,253,251,0.85); }
+.schedapg .scheda__nome { font-variant: small-caps; color: #7d1420 !important; font-size: 1.9rem; background: transparent !important; }
+.schedapg .scheda__giocatore { font-variant: small-caps; color: #4a4c52 !important; }
+
+/* Tab (personaggi + sotto-pagine) su pietra */
+.schedapg .ctab { font-variant: small-caps; color: #34363c; border-color: rgba(0,0,0,0.25); background: rgba(255,255,255,0.45); }
+.schedapg .ctab:hover { color: #111; border-color: var(--action-purple); }
+.schedapg .ctab.is-active { background: var(--action-grad); color: #fff; border-color: transparent; }
+
+/* Barre risorsa e note su pietra */
+.schedapg .hp__bar { background: rgba(0,0,0,0.16); }
+.schedapg .muted, .schedapg .small { color: #4a4c52; }
+
+/* ============================================================
+   LAYOUT LINEARE — sfondo a tutta pagina, colonna singola verticale
+   (niente colonne laterali, niente scroll orizzontale)
+   ============================================================ */
+.schedapg {
+  max-width: none !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  padding: var(--space-lg) var(--space-md) var(--space-2xl) !important;
+  min-height: 100%;
+  overflow-x: hidden;
+  background-attachment: fixed;
+}
+/* Contenuto in una colonna centrata */
+.schedapg__head, .schedapg__tabs, .schedapg__empty, .schedapg__random, .scheda {
+  max-width: 720px; margin-left: auto !important; margin-right: auto !important; width: 100%;
+}
+/* Tutte le sezioni impilate verticalmente */
+.scheda__grid { display: flex !important; flex-direction: column; gap: var(--space-md); }
+.scheda__col, .scheda__mid, .scheda__side { display: flex; flex-direction: column; gap: var(--space-md); min-width: 0; width: 100%; }
+.scheda__bio { grid-template-columns: 1fr !important; }
+.scheda__bio .ta:first-child { grid-row: auto !important; }
+.inv-grid { grid-template-columns: 1fr !important; }
+.scheda__ingombro { max-width: 100%; }
+
+/* Niente elementi che sforano lateralmente */
+.schedapg .scheda__meta { flex-wrap: wrap; }
+.schedapg .spec-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.schedapg .car-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.schedapg .atk-row { grid-template-columns: 1fr 1fr; }
+.schedapg input, .schedapg select, .schedapg textarea { max-width: 100%; }
+
+/* Controlli in alto: vanno a capo, mai tagliati al bordo */
+.schedapg__tabs { justify-content: center; row-gap: 8px; }
+.schedapg__add { margin-left: 0 !important; flex-wrap: wrap; justify-content: center; width: 100%; row-gap: 8px; }
+.schedapg__rnd-inline { flex-wrap: wrap; justify-content: center; margin-left: 0; }
+.schedapg__import { justify-content: center; }
+.schedapg .scheda__pages { flex-wrap: wrap; justify-content: center; }
+.schedapg .scheda__head { flex-wrap: wrap; row-gap: 10px; }
+.schedapg .scheda__meta { width: 100%; }
+.schedapg .scheda__del { margin-left: auto; }
+
+/* Tiro dadi: i campi piccoli vanno a capo e non sforano */
+.schedapg .sroller__mods { flex-wrap: wrap; }
+.schedapg .sfld--mini { min-width: 0; flex: 1 1 92px; }
+.schedapg .sroller__go { flex-wrap: wrap; row-gap: 8px; }
+.schedapg .arma__stats { flex-wrap: wrap; }
+.schedapg .ucard__cars, .schedapg .ucard__res { flex-wrap: wrap; }

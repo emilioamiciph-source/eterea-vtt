@@ -1,0 +1,35 @@
+# ============================================================
+#  Che cosa il browser può tenersi, e per quanto.
+#
+#  Due categorie sole. Quello che ha l'impronta del contenuto nel
+#  nome — i file in assets/, che Vite rinomina a ogni modifica — non
+#  può mai essere sbagliato: si tiene per un anno e non si chiede più
+#  niente. Quello che ha sempre lo stesso nome deve invece poter
+#  cambiare sotto i piedi, e allora si ricontrolla ogni volta.
+#
+#  index.html e sw.js sono i due che DEVONO restare freschi: sono loro
+#  a dire quali sono i file dell'ultima versione. Se il browser si
+#  tenesse un index.html vecchio continuerebbe a chiedere il codice
+#  vecchio, e la pubblicazione non arriverebbe mai.
+# ============================================================
+
+/index.html
+  Cache-Control: no-cache
+/sw.js
+  Cache-Control: no-cache
+
+# Nome con impronta: non cambia mai a parità di contenuto
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Immagini e suoni: nome fisso, ma cambiano una volta ogni tanto.
+# Un mese di cache e nessuno riscarica quattro mega di musica per
+# aprire il tavolo la seconda volta.
+/mappe/*
+  Cache-Control: public, max-age=2592000
+/musiche/*
+  Cache-Control: public, max-age=2592000
+/schede/*
+  Cache-Control: public, max-age=604800
+/icons/*
+  Cache-Control: public, max-age=2592000

@@ -1,0 +1,270 @@
+/* ============================================================
+   Combattimento — motore a fasi
+   Riusa da global: .btn .icon-btn .hp* .badge .sfld .muted .small .accent
+   ============================================================ */
+
+/* «inline-size» perché il tracker vive sia a piena pagina sia nella colonna
+   stretta del tavolo: le misure devono seguire lo spazio che ha davvero,
+   non la larghezza della finestra. */
+.combat {
+  max-width: 1080px; margin: 0 auto; padding: var(--space-lg) var(--space-md) var(--space-xl);
+  container-type: inline-size;
+}
+.combat__head { text-align: center; margin-bottom: var(--space-md); }
+.combat__head h2 {
+  font-size: clamp(1.1rem, 7cqw, 2.4rem);
+  text-transform: uppercase; letter-spacing: 0.04em;
+  overflow-wrap: anywhere;   /* una parola sola non deve sfondare la colonna */
+}
+.combat__sub { color: var(--text-muted); margin-top: var(--space-sm); }
+.muted { color: var(--text-muted); }
+.small { font-size: 0.84rem; line-height: 1.5; }
+.accent { color: var(--lilac-accent); }
+.rlbl { font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); }
+.poolinfo { font-size: 0.85rem; color: var(--text-muted); align-self: flex-end; padding-bottom: 6px; }
+.poolinfo b { color: var(--crystal-red); font-family: var(--font-title); }
+
+/* Stepper di fase */
+.phase-steps { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: var(--space-md); }
+.pstep { font-family: var(--font-title); text-transform: uppercase; letter-spacing: 0.04em; font-size: 0.78rem; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border); color: var(--text-muted); }
+.pstep.is-active { background: var(--action-grad); color: #fff; border-color: transparent; box-shadow: var(--glow-action); }
+.phase-steps__reset { margin-left: auto; }
+
+.phase { display: flex; flex-direction: column; gap: var(--space-md); }
+.phase__empty { text-align: center; color: var(--text-muted); padding: var(--space-xl); }
+.phase__nav { display: flex; justify-content: space-between; gap: var(--space-md); }
+
+/* Barra aggiunta partecipanti */
+.addbar { display: flex; flex-wrap: wrap; gap: var(--space-lg); padding: var(--space-md); }
+.addbar__grp { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.addbar select { background: rgba(0,0,0,0.3); border: 1px solid var(--border); border-radius: 6px; color: var(--text); padding: 6px 9px; font-size: 0.85rem; }
+
+/* Card partecipante (setup) */
+.ucard-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: var(--space-md); }
+.ucard { padding: 12px 14px; border-left: 3px solid var(--border); }
+.ucard--pg { border-left-color: var(--purple-royal); }
+.ucard--png { border-left-color: var(--glow-eterea); }
+.ucard__head { display: flex; gap: 8px; align-items: center; margin-bottom: 10px; min-width: 0; }
+/* «min-width: 0» o il campo non si stringe sotto la sua larghezza
+   naturale e spinge il cestino fuori dalla card. */
+.ucard__nome { flex: 1; min-width: 0; font-family: var(--font-serif); font-weight: 700; background: rgba(0,0,0,0.28); border: 1px solid var(--border); border-radius: 6px; color: var(--text); padding: 6px 8px; }
+.ucard__faz { background: rgba(0,0,0,0.3); border: 1px solid var(--border); border-radius: 6px; color: var(--text); padding: 6px; font-size: 0.8rem; }
+.ucard__cars, .ucard__res, .ucard__arma { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+.mini { display: flex; flex-direction: column; gap: 2px; font-size: 0.58rem; text-transform: uppercase; letter-spacing: 0.02em; color: var(--text-muted); }
+.mini input { width: 52px; text-align: center; background: rgba(0,0,0,0.3); border: 1px solid var(--border); border-radius: 5px; color: var(--text); padding: 5px 4px; font-size: 0.85rem; }
+.mini--ro b { color: var(--text); font-family: var(--font-title); font-size: 1rem; }
+.ucard__arma .a-nome { flex: 1 1 140px; min-width: 0; background: rgba(0,0,0,0.3); border: 1px solid var(--border); border-radius: 6px; color: var(--text); padding: 6px 8px; font-size: 0.85rem; }
+
+/* Sorpresa */
+.sorpresa { padding: var(--space-md); display: flex; flex-direction: column; gap: var(--space-md); }
+.sorpresa__esito { padding: 10px 14px; border-radius: 8px; background: rgba(162,75,224,0.12); border-left: 3px solid var(--glow-eterea); font-size: 0.9rem; }
+
+/* Iniziativa */
+.init-list { display: flex; flex-direction: column; gap: 6px; margin-top: var(--space-md); }
+.initrow { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 8px; background: rgba(0,0,0,0.2); }
+.initrow.is-done { border-color: color-mix(in srgb, var(--outcome-success) 45%, transparent); }
+.initrow__nome { flex: 1; min-width: 0; font-family: var(--font-serif); font-weight: 700; overflow-wrap: anywhere; }
+.initrow__bonus { color: var(--text-muted); font-size: 0.85rem; }
+.initrow__val { width: 60px; text-align: center; background: rgba(0,0,0,0.35); border: 1px solid var(--border); border-radius: 6px; color: var(--text); padding: 6px; font-family: var(--font-title); font-size: 1.2rem; }
+
+/* Barra combattimento */
+.combat__bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md); padding: var(--space-md); }
+.round-pill { font-family: var(--font-title); text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.9rem; color: var(--text-muted); }
+.round-pill strong { color: var(--text); font-size: 1.3rem; margin-left: 6px; }
+.flow { display: flex; gap: var(--space-sm); }
+.sfida { display: flex; align-items: center; gap: 6px; background: rgba(0,0,0,0.25); border: 1px solid var(--border); border-radius: 999px; padding: 4px 6px 4px 12px; margin-left: auto; }
+.sfida__lbl { font-size: 0.66rem; text-transform: uppercase; color: var(--text-muted); }
+.sfida__btn { width: 26px; height: 26px; border-radius: 50%; background: rgba(255,255,255,0.05); border: 1px solid var(--border); color: var(--text); font-size: 1.1rem; }
+.sfida__btn:hover:not(:disabled) { background: var(--crystal-red); }
+.sfida__val { font-family: var(--font-title); font-size: 1.3rem; min-width: 1.6ch; text-align: center; color: var(--action-blue); }
+
+/* Righe combattenti */
+.crow-list { display: flex; flex-direction: column; gap: var(--space-sm); }
+.crow { display: grid; grid-template-columns: 56px 1fr auto; align-items: center; gap: var(--space-md); background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 10px 14px; transition: all var(--transition-fast); }
+.crow--active { border-color: var(--crystal-red); box-shadow: var(--glow-crystal); transform: translateX(4px); }
+.crow--dead { opacity: 0.5; }
+.crow--pg { border-left: 3px solid var(--purple-royal); }
+.crow--creatura { border-left: 3px solid var(--glow-eterea); }
+.init { display: flex; flex-direction: column; align-items: center; justify-content: center; background: rgba(0,0,0,0.35); border-radius: 8px; padding: 6px 4px; }
+.init__num { font-family: var(--font-title); font-size: 1.6rem; line-height: 1; }
+.crow__turn { color: var(--crystal-red); font-size: 0.8rem; }
+.crow__main { min-width: 0; }
+.crow__title { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.crow__name { font-family: var(--font-serif); font-weight: 700; }
+.crow__hp { display: flex; align-items: center; gap: 8px; max-width: 360px; }
+.crow__side { display: flex; align-items: center; gap: var(--space-md); flex-wrap: wrap; }
+.azioni { text-align: center; }
+.azioni__lbl { display: block; font-size: 0.58rem; text-transform: uppercase; color: var(--text-muted); margin-bottom: 3px; }
+.azioni__ctrl { display: flex; align-items: center; gap: 4px; }
+.azioni__btn { width: 24px; height: 24px; border-radius: 5px; background: rgba(255,255,255,0.05); border: 1px solid var(--border); color: var(--text); }
+.azioni__btn:hover:not(:disabled) { background: var(--purple-royal); }
+.azioni__btn:disabled { opacity: 0.3; }
+.azioni__val { font-family: var(--font-title); font-size: 1.05rem; min-width: 3ch; }
+.azioni__val--extra { color: var(--crystal-red); }
+.conds { display: flex; gap: 4px; }
+.cond { width: 30px; height: 30px; border-radius: 6px; border: 1px solid var(--border); color: var(--text-muted); font-size: 0.7rem; font-weight: 700; }
+.cond--on { background: var(--crystal-red); color: #fff; border-color: transparent; }
+.turn-hint { text-align: center; color: var(--text-muted); font-size: 0.9rem; }
+.turn-hint strong { color: var(--lilac-accent); }
+
+/* Risolutore prova di combattimento */
+.resolver { padding: var(--space-md); border: 1px solid var(--crystal-red); box-shadow: var(--glow-crystal); }
+.resolver__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-md); }
+.resolver__head h4 { font-size: 1.1rem; }
+.rstep { display: flex; flex-direction: column; gap: var(--space-sm); padding: var(--space-sm) 0; }
+.rstep--res { border-top: 1px dashed var(--border); margin-top: var(--space-sm); padding-top: var(--space-md); }
+.rrow { display: flex; gap: var(--space-sm); flex-wrap: wrap; align-items: flex-start; }
+.sfld { display: flex; flex-direction: column; gap: 4px; font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.03em; color: var(--text-muted); }
+.sfld--mini { min-width: 110px; }
+.sfld select, .sfld input { background: rgba(0,0,0,0.3); border: 1px solid var(--border); border-radius: 6px; color: var(--text); padding: 7px 9px; font-size: 0.86rem; text-transform: none; letter-spacing: normal; font-family: var(--font-sans); }
+.manovre-pick { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.mchip { font-size: 0.72rem; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--border); color: var(--text-muted); }
+.mchip:hover:not(:disabled) { border-color: var(--lilac-accent); color: var(--text); }
+.mchip--on { background: var(--purple-royal); color: #fff; border-color: transparent; }
+.mchip:disabled { opacity: 0.5; }
+
+.rline { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 0.9rem; }
+.rloghi { font-family: var(--font-title); color: var(--text); }
+.chips { display: inline-flex; gap: 3px; }
+.chips--empty { color: var(--text-muted); font-size: 0.8rem; }
+.chip { width: 16px; height: 16px; border-radius: 4px; display: inline-block; }
+.chip--logo { background: radial-gradient(circle at 50% 40%, #ff5568, var(--crystal-red) 60%, #7d0f1c); box-shadow: 0 0 6px rgba(192,25,43,0.7); }
+.chip--blank { background: rgba(255,255,255,0.06); border: 1px solid var(--border); }
+.d6chip { width: 26px; height: 26px; display: inline-grid; place-items: center; border-radius: 6px; background: rgba(0,0,0,0.4); border: 1px solid var(--border); font-family: var(--font-title); font-size: 0.95rem; }
+
+.verdict { font-family: var(--font-title); letter-spacing: 0.04em; padding: 8px 12px; border-radius: 8px; text-align: center; }
+.verdict--hit { background: rgba(70,185,138,0.14); color: var(--outcome-success); }
+.verdict--miss { background: rgba(192,82,107,0.14); color: var(--outcome-fail); }
+.dmg { display: flex; flex-direction: column; gap: 6px; padding: 8px 0; }
+.dmg__dice { display: flex; gap: 5px; flex-wrap: wrap; }
+.dmg__calc { font-size: 0.95rem; }
+.dmg__calc b { color: var(--crystal-red); font-family: var(--font-title); font-size: 1.1rem; }
+.resolver__actions { display: flex; justify-content: flex-end; gap: var(--space-sm); margin-top: var(--space-sm); }
+
+/* Specchio dello scontro */
+.combat__log { padding: var(--space-md); margin-top: var(--space-md); }
+.combat__log summary { cursor: pointer; color: var(--lilac-accent); font-size: 0.9rem; font-family: var(--font-title); text-transform: uppercase; letter-spacing: 0.04em; }
+.combat__log ul { margin: 10px 0 0; padding-left: 1.1rem; font-size: 0.84rem; color: var(--text-muted); line-height: 1.7; }
+.combat__log li:first-child { color: var(--text); }
+
+/* Iniziativa: dado + risultato */
+.initrow__die { margin-left: auto; }
+.initrow__result { display: flex; align-items: center; gap: 8px; }
+.initrow__calc { font-size: 0.8rem; color: var(--text-muted); }
+.miniroll { width: 28px; height: 28px; border-radius: 6px; border: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+.miniroll:hover { background: var(--purple-royal); color: #fff; }
+
+/* Valore di attacco (grande, azione eroica) */
+.valore-attacco { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: var(--space-sm) 0; }
+.valore-attacco__lbl { font-family: var(--font-title); text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.8rem; color: var(--lilac-accent); }
+.valore-attacco__num { font-family: var(--font-serif); font-weight: 900; font-size: 3.8rem; line-height: 1; background: var(--action-grad); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 14px rgba(108,90,240,0.55)); }
+.valore-attacco__num em { font-style: normal; font-size: 1.6rem; opacity: 0.7; margin-left: 2px; }
+.attacco-btn { justify-content: center; width: 100%; font-size: 1.05rem; padding: 0.9rem; }
+
+/* Formule manovre */
+.manovre-formule { display: flex; flex-direction: column; gap: 4px; padding: 8px 12px; background: rgba(162,75,224,0.1); border-left: 3px solid var(--glow-eterea); border-radius: 6px; }
+.formula-line { font-size: 0.84rem; color: var(--text); }
+.formula-line b { color: var(--lilac-accent); }
+
+.extra-warn { padding: 8px 12px; border-radius: 6px; background: rgba(192,25,43,0.14); border-left: 3px solid var(--crystal-red); font-size: 0.85rem; }
+.extra-toggle { display: flex; align-items: flex-start; gap: 8px; font-size: 0.85rem; color: var(--text-muted); padding: 6px 0; cursor: pointer; }
+.extra-toggle input { margin-top: 3px; accent-color: var(--crystal-red); }
+.rline--dif { font-size: 1rem; }
+
+/* Conclusione prova */
+.concluso { align-items: stretch; }
+.concluso__msg { padding: 10px 14px; border-radius: 8px; background: rgba(0,0,0,0.28); border: 1px solid var(--border); font-size: 0.9rem; line-height: 1.5; }
+.concluso__econ { text-align: center; color: var(--text-muted); font-size: 0.9rem; margin: 8px 0; }
+.concluso__econ b { color: var(--text); font-family: var(--font-title); }
+
+/* Shared fallback (se caricato isolato) */
+.badge--pg { background: rgba(91,63,160,0.35); color: #cdbcf5; }
+.badge--png { background: rgba(200,205,214,0.18); color: var(--chrome); }
+.badge--seed { background: rgba(192,25,43,0.2); color: #ff8a97; }
+
+@media (max-width: 720px) { .crow { grid-template-columns: 48px 1fr; } .crow__side { grid-column: 1/-1; justify-content: space-between; } }
+
+/* ---- Immagini dei profili e modifica statistiche in combattimento ---- */
+.crow-wrap { display: flex; flex-direction: column; }
+.crow-wrap.is-editing .crow { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.crow__art {
+  width: 46px; height: 46px; flex: none; object-fit: cover; object-position: top center;
+  border-radius: 8px; border: 1px solid var(--border); box-shadow: 0 2px 8px rgba(0,0,0,0.45);
+}
+.crow { grid-template-columns: 56px auto 1fr auto; }
+.crow__arm { font-size: 0.8rem; color: var(--chrome); background: rgba(255,255,255,0.07); border-radius: 999px; padding: 1px 9px; }
+.icon-btn.is-on { background: var(--action-grad); color: #fff; }
+
+.crow-edit {
+  display: flex; flex-direction: column; gap: var(--space-md);
+  padding: var(--space-md); border-top: none;
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+  background: rgba(20,14,38,0.85);
+}
+.crow-edit__grp { display: flex; flex-direction: column; gap: 6px; }
+.crow-edit__cars { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(74px, 100%), 1fr)); gap: 6px; }
+.crow-edit select {
+  background: rgba(0,0,0,0.35); border: 1px solid var(--border); border-radius: 6px;
+  color: var(--text); padding: 7px 9px; font-size: 0.86rem; flex: 1; min-width: 0;
+}
+.crow-edit .a-nome { flex: 1 1 140px; min-width: 0; background: rgba(0,0,0,0.3); border: 1px solid var(--border); border-radius: 6px; color: var(--text); padding: 6px 9px; }
+
+/* ---- Risolutore: avatar dei due contendenti ---- */
+.rv-avatar {
+  width: 44px; height: 44px; object-fit: cover; object-position: top center;
+  border-radius: 8px; border: 1px solid var(--border); flex: none;
+}
+.rv-vs { font-size: 0.8rem; color: var(--text-muted); font-variant: small-caps; }
+.rv-target { font-family: var(--font-serif); font-weight: 700; color: var(--lilac-accent); }
+.resolver__head { flex-wrap: wrap; }
+.resolver__head h4 { flex: none; }
+
+/* ---- Blocco armatura prima del danno ---- */
+.armatura-box {
+  display: flex; flex-direction: column; gap: 6px;
+  padding: 10px 12px; border-radius: 8px;
+  background: rgba(200,205,214,0.08); border-left: 3px solid var(--chrome);
+}
+.sfld--grow { flex: 1; min-width: 200px; }
+.ucard__art { width: 42px; height: 42px; flex: none; object-fit: cover; object-position: top center; border-radius: 8px; border: 1px solid var(--border); }
+
+/* Partecipanti presi dalle schede dei giocatori */
+.addbar__grp--schede { width: 100%; padding-bottom: var(--space-sm); border-bottom: 1px solid var(--border); }
+
+/* I dadi del risolutore: stessa cascata del lanciatore, in piccolo. */
+.dadi-tirati {
+  display: inline-flex; flex-wrap: wrap; gap: 5px;
+  vertical-align: middle; margin: 0 4px;
+  /* il visore dei dadi si dimensiona su --lato */
+  --lato: 30px;
+}
+
+/* ------------------------------------------------------------------
+   La casella che spiega la fase
+   Si distingue da un pannello qualsiasi con un filo d'accento a
+   sinistra: si riconosce come «voce che spiega» senza gridare.
+   ------------------------------------------------------------------ */
+.spiega {
+  background: var(--velo);
+  border: var(--filo);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-md);
+  padding: var(--space-sm) var(--space-md);
+  margin-bottom: var(--space-md);
+}
+.spiega__testa { display: flex; align-items: flex-start; gap: var(--space-sm); }
+.spiega__occhiello { margin: 0; flex: 1; min-width: 0; }
+.spiega__via {
+  flex: none; width: 24px; height: 24px; border-radius: 7px; line-height: 1;
+  color: var(--text-muted); background: transparent; border: none; cursor: pointer;
+}
+.spiega__via:hover { background: var(--ctrl-caldo); color: var(--text); }
+.spiega__testo {
+  margin: var(--space-xs) 0 0; font-size: var(--t-corpo);
+  line-height: var(--int-larga); color: var(--text-muted); max-width: var(--misura);
+}
+.spiega__ora {
+  margin: var(--space-sm) 0 0; padding-top: var(--space-sm);
+  border-top: var(--filo-tenue);
+  font-size: var(--t-corpo); line-height: var(--int-media); color: var(--text);
+}
