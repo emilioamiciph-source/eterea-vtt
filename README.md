@@ -8,6 +8,8 @@ Narratore e giocatori stanno sulla stessa partita in tempo reale.
 - **Server** — Supabase: database, accesso, tempo reale, archivio file
 - **Sito** — `etereagdr.com` è il sito WordPress; l'applicazione vive su un sottodominio
 
+**In linea:** https://tavolo.etereagdr.com
+
 ## Far partire il progetto
 
 ```bash
@@ -40,20 +42,22 @@ Le regole di cache stanno in [`public/_headers`](public/_headers).
 
 ## Pubblicare
 
-La cartella da pubblicare è **`dist-online/`**, mai `dist/`.
-
-Da riga di comando, una volta collegato il sito:
-
 ```bash
-npm run build:online && netlify deploy --prod --dir dist-online
+git push
 ```
 
-Le chiavi Supabase non stanno nel repository: in produzione le tiene
-Netlify, nelle variabili d'ambiente del sito.
+Netlify è agganciato al ramo `main`: a ogni invio ricompila e pubblica da
+sé, leggendo comando e cartella da [`netlify.toml`](netlify.toml). La
+cartella è **`dist-online/`**, mai `dist/`.
 
-- `VITE_SUPABASE_URL`
-- `VITE_SUPABASE_ANON_KEY`
-- `VITE_SCHEDE_ESTERNE=1` (già in `.env.online`)
+La configurazione della versione online sta in
+[`.env.online`](.env.online), versionato: indirizzo del progetto Supabase
+e chiave *publishable*. Non è una svista — quella chiave è fatta per stare
+nel browser, è già dentro il javascript che il sito serve a chiunque, e a
+proteggere i dati sono le regole RLS in [`supabase/`](supabase/). Tenerla
+qui rende la compilazione riproducibile da chiunque cloni il progetto.
+
+Il `.env` invece resta fuori: serve solo allo sviluppo in locale.
 
 ## Il database
 
