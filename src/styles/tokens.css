@@ -29,27 +29,53 @@
   --purple-royal: rgba(255, 255, 255, 0.14);
 
   /* ----------------------------------------------------------
-     Tipografia
+     Tipografia — due famiglie, due mestieri
 
-     Una famiglia sola, su due assi. Quella larga e pesantissima fa
-     tutto ciò che è struttura — titoli, etichette, pulsanti; quella
-     normale, leggera, fa la prosa. Il salto fra le due è il motivo
-     per cui l'impaginato si legge a colpo d'occhio.
+     Il Garamond racconta, l'Inter serve.
 
-     Il serif resta, ma solo dove è finzione: la pergamena delle note
-     e i fregi del marchio. Nell'interfaccia non entra.
+     Per un periodo una famiglia sola ha fatto tutto, e la parte alta
+     funzionava benissimo: i titoli e le aperture hanno la voce del
+     gioco. Sotto no. Il Garamond ha l'occhio piccolo, ed è la ragione
+     per cui la scala era già stata alzata di un settimo; ma a undici e
+     tredici pixel — dove vive la metà dell'interfaccia, le etichette,
+     le pastiglie, i numeri sui segnalini — nessun aumento basta: quel
+     disegno non è fatto per quelle misure.
+
+     E c'è il problema delle cifre. Il Garamond ha i numeri all'antica,
+     alcuni alti e alcuni bassi: bellissimi dentro una frase, sbagliati
+     in una colonna. Un tavolo virtuale è fatto di numeri incolonnati —
+     vitalità, iniziativa, dadi, armatura — e devono allinearsi.
+
+     Quindi:
+       --font-display  Garamond   ciò che si legge     titoli, aperture,
+                                                       prosa, compendio
+       --font-ui       Inter      ciò che si usa       comandi, etichette,
+                                                       campi, numeri, tabelle
+       --font-serif    Cinzel     ciò che è marchio    logo e pergamena
+
+     La regola per decidere: se il testo *dice* qualcosa del mondo di
+     Agar, è Garamond. Se dice qualcosa dell'applicazione, è Inter.
      ---------------------------------------------------------- */
   --font-display: 'EB Garamond', Garamond, Georgia, serif;
-  --font-ui:      'EB Garamond', Garamond, Georgia, serif;
+  --font-ui:      'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-sans:    var(--font-ui);
-  --font-title:   var(--font-display);
   --font-lettera: var(--font-ui);
   --font-serif:   'Cinzel', 'Trajan Pro', Georgia, serif;  /* solo marchio e pergamena */
 
-  /* La scala è la stessa di prima, alzata di un settimo: il Garamond ha
-     l'occhio piccolo, e alle misure di un carattere lineare risulterebbe
-     minuto. I rapporti fra i gradini restano quelli. */
-  --t-micro:   11px;   /* didascalie, note a margine */
+  /* --font-title si chiama «titolo» per ragioni storiche, ma i 146 punti
+     che lo usano sono nomi in elenco, etichette in maiuscolo, valori di
+     stato e numeri: interfaccia, non racconto. Punta all'Inter, e quei
+     146 cambiano insieme senza toccarne uno.
+     I titoli veri prendono --font-display dalla regola su h1–h6; il
+     marchio prende --font-serif. */
+  --font-title:   var(--font-ui);
+
+  /* Una scala sola per tutte e due le famiglie: i gradini sono gli stessi,
+     cambia chi li abita. I tre grandi sono del Garamond, che ha l'occhio
+     piccolo e a queste misure è a suo agio; i tre piccoli sono dell'Inter,
+     che a dodici e tredici pixel è ancora nitido dove il Garamond non lo
+     era. Sotto i 12px non si scrive niente: è una soglia, non un gusto. */
+  --t-micro:   12px;   /* didascalie, note a margine — il minimo assoluto */
   --t-etichetta: 13px; /* occhielli e pulsanti, maiuscolo spaziato */
   --t-corpo:   16px;   /* prosa e interfaccia */
   --t-corpo-lg: 18px;  /* sommari, testo d'apertura */

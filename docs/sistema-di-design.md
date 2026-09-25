@@ -41,22 +41,40 @@ azioni si distinguono per riempimento e peso, non per tinta.
 
 ---
 
-## 2. Tipografia
+## 2. Tipografia — due famiglie, due mestieri
 
-Una famiglia sola, **EB Garamond**, su due usi. La stessa che fa i
-titoli fa la prosa: a separarli sono peso, maiuscolo e spaziatura fra le
-lettere — che è il modo in cui i caratteri con grazie hanno sempre
-costruito le gerarchie. Un lineare lo farebbe con l'asse largo; il
-Garamond non ce l'ha, e arriva a 800, non a 900.
+**Il Garamond racconta, l'Inter serve.**
 
-`Cinzel` resta, ma solo dove è finzione: il marchio e la pergamena.
-**Nell'interfaccia non entra.**
+| famiglia | token | mestiere |
+|---|---|---|
+| EB Garamond | `--font-display` | ciò che si **legge**: titoli, aperture, prosa narrativa |
+| Inter | `--font-ui` · `--font-title` | ciò che si **usa**: comandi, etichette, campi, numeri, tabelle |
+| Cinzel | `--font-serif` | ciò che è **marchio**: logo, nome della partita, pergamena |
+
+**La regola per decidere:** se il testo dice qualcosa del *mondo di Agar*,
+è Garamond. Se dice qualcosa dell'*applicazione*, è Inter.
+
+Per un periodo il Garamond ha fatto tutto, e la parte alta funzionava:
+titoli e aperture hanno la voce del gioco. Sotto no. Il Garamond ha
+l'occhio piccolo — è la ragione per cui la scala era già stata alzata di
+un settimo — ma a 12 e 13 pixel, dove vive metà dell'interfaccia,
+nessun aumento basta: quel disegno non è fatto per quelle misure.
+
+E le cifre. Il Garamond ha i numeri all'antica, alcuni alti e alcuni
+bassi: bellissimi in una frase, sbagliati in una colonna. Un tavolo
+virtuale è fatto di numeri incolonnati — vitalità, iniziativa, dadi,
+armatura — e devono allinearsi. Dove ci sono numeri va anche
+`font-variant-numeric: tabular-nums`.
+
+`--font-title` si chiama «titolo» per ragioni storiche: i 146 punti che
+lo usano sono nomi in elenco, etichette e valori di stato. Punta
+all'Inter, e cambiano tutti insieme.
 
 ### La scala
 
 | token | px | dove |
 |---|---|---|
-| `--t-micro` | 11 | didascalie, note a margine |
+| `--t-micro` | 12 | didascalie, note a margine — **il minimo assoluto** |
 | `--t-etichetta` | 13 | occhielli e pulsanti, maiuscolo spaziato |
 | `--t-corpo` | 16 | prosa e interfaccia |
 | `--t-corpo-lg` | 18 | sommari, testo d'apertura |
@@ -65,9 +83,11 @@ Garamond non ce l'ha, e arriva a 800, non a 900.
 | `--t-display` | 37 | |
 | `--t-mostra` | 50 | aperture di sezione |
 
-È la scala di un progetto lineare alzata di un settimo: il Garamond ha
-l'occhio piccolo e alle misure di un carattere lineare risulterebbe
-minuto. I rapporti fra i gradini sono rimasti quelli.
+Una scala sola per tutte e due le famiglie: i gradini sono gli stessi,
+cambia chi li abita. I tre grandi sono del Garamond, che a quelle misure
+è a suo agio; i tre piccoli sono dell'Inter, che a 12 e 13 pixel è
+ancora nitido dove il Garamond non lo era. **Sotto i 12px non si scrive
+niente**: è una soglia, non un gusto.
 
 ### Pesi e interlinee
 

@@ -47,12 +47,12 @@ h5, h6 {
    È il pezzo che più di ogni altro fa sembrare composta una pagina. */
 .occhiello {
   display: block;
-  font-family: var(--font-display);
+  font-family: var(--font-ui);
   font-size: var(--t-etichetta);
-  font-weight: var(--peso-struttura);
-  /* In maiuscolo il Garamond chiede più aria fra le lettere di un lineare:
-     senza, le capitali si toccano e la riga si impasta. */
-  letter-spacing: 0.18em;
+  font-weight: var(--peso-rilievo);
+  /* L'occhiello è un'etichetta, non una frase: lineare, spaziato, e sopra
+     il titolo serif fa il contrasto che regge tutta l'apertura. */
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--accent);
   margin-bottom: var(--space-xs);
@@ -97,9 +97,10 @@ small { font-size: var(--t-micro); line-height: var(--int-media); }
 /* --------------------------------------------------------- pulsanti */
 
 /* Corti, in maiuscolo molto spaziato: si leggono come segnali, non
-   come frasi. È la stessa regola delle etichette. */
+   come frasi. Un comando non racconta niente del mondo, quindi è Inter:
+   in maiuscolo spaziato, a tredici pixel, è dove il lineare vince. */
 .btn, .ctab, .appr__tab, .tv-pannelli__voce, .pstep {
-  font-family: var(--font-display);
+  font-family: var(--font-ui);
   font-size: var(--t-etichetta);
   font-weight: var(--peso-struttura);
   letter-spacing: 0.14em;
@@ -336,9 +337,12 @@ textarea:not(.sc-campo):focus-visible {
 /* Il numero grande accanto alla sua unità piccola: vale per i prezzi
    come per la vitalità, l'iniziativa, i gradi di successo. */
 .cifra {
-  font-family: var(--font-display);
+  /* Un numero in evidenza è un dato, non una parola: lineare e con le
+     cifre tutte della stessa larghezza, così incolonna. */
+  font-family: var(--font-ui);
   font-size: var(--t-display);
   font-weight: var(--peso-struttura);
+  font-variant-numeric: tabular-nums;
   line-height: 1;
   color: var(--text);
 }
