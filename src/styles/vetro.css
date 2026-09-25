@@ -45,7 +45,6 @@
 .ing-modulo,
 .auth__card,
 /* --- partite --- */
-.gv-popover,
 .tv-sx,
 .tv-dx,
 .tv-centro__barra,
@@ -113,8 +112,10 @@
 }
 .tv-riepilogo .tv-pill b { color: #FFFFFF; }
 
-/* Ciò che galleggia sopra la mappa: lì l'ombra serve a staccare. */
-.tv-sx, .tv-dx, .gv-popover, .gv-panel {
+/* Ciò che galleggia sopra la mappa: lì l'ombra serve a staccare.
+   `.gv-popover` non è più qui: è un pannello di lettura, e segue gli
+   altri pannelli di lettura in tipografia.css — opaco, non «quasi». */
+.tv-sx, .tv-dx, .gv-panel {
   background: var(--bg-alt);
   box-shadow: var(--ombra-sospesa);
 }
@@ -140,13 +141,17 @@ textarea:not(.sc-campo) {
   border-radius: var(--radius-sm);
 }
 
-/* Pulsanti: pastiglia di vetro, con l'azione in evidenza */
-.btn { border-radius: 999px; }
-.btn--ghost {
-  background: rgba(255, 255, 255, 0.06);
-  -webkit-backdrop-filter: blur(12px) saturate(140%);
-  backdrop-filter: blur(12px) saturate(140%);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-}
-.btn--ghost:hover:not(:disabled) { background: rgba(255, 255, 255, 0.12); }
-.icon-btn { border-radius: 12px; }
+/* Pulsanti: qui solo la forma, non il materiale.
+
+   Il riempimento del pulsante fantasma stava anche qui, al 6% con una
+   sfocatura, e siccome questo file si carica per ultimo vinceva lui —
+   sovrascrivendo la regola di tipografia.css che lo vuole opaco, e che
+   porta scritto il perché: un contorno da solo sparisce sopra una mappa.
+   È lo stesso difetto che la barra in alto e lo specchietto di stato
+   avevano, e `.btn--ghost` sta sopra la mappa (Ferma nella musica,
+   Ritira nella coda). Il materiale lo decide tipografia.css insieme a
+   tutti gli altri comandi; qui resta solo il raggio. */
+/* Anche il raggio se lo tiene tipografia.css, insieme al riempimento e
+   alla spaziatura: sono la forma dello stesso oggetto e stare in due
+   file diversi vuol dire soltanto poter divergere. E infatti `.icon-btn`
+   aveva 10px di là e 12px di qua. Una proprietà, un file. */

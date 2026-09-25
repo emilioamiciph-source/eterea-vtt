@@ -134,12 +134,20 @@ il tuo manuale, non su come funziona l'app.
 
 ---
 
-## Fase 5 — il pulsante fantasma
+## Fase 5 — il pulsante fantasma ✅ fatta
 
-Già segnalato nell'audit e ancora aperto: `.btn--ghost` è dichiarato tre
-volte e vince quella sbagliata, con trasparenza al 6% e sfocatura. Sta
-anche sopra la mappa. Cinque minuti, e va fatto prima della Fase 1 —
-altrimenti si riallineano le misure di un comando che resta illeggibile.
+`.btn--ghost` era dichiarato tre volte e vinceva quella sbagliata: 6% di
+trasparenza e sfocatura, lo stesso difetto della barra in alto, su un
+comando che sta sopra la mappa. Tolta la dichiarazione da `vetro.css`.
+Misurato dopo: `rgba(255,255,255,0.09)`, nessuna sfocatura, bordo al 18%.
+
+Nel farlo sono usciti altri due disallineamenti fra i due file —
+`.gv-popover` e `.icon-btn`, quest'ultimo sfuggito alla prima passata.
+Chiusi anche quelli: **conflitti residui 0**.
+
+Ne esce una regola: **una proprietà, un file**. Riempimento, bordo e
+raggio di un comando sono la forma dello stesso oggetto; in due file
+diversi possono solo divergere.
 
 ---
 
@@ -147,7 +155,7 @@ altrimenti si riallineano le misure di un comando che resta illeggibile.
 
 ```
 Fase 0   fondazione tipografica          ✅
-Fase 5   pulsante fantasma               5 minuti
+Fase 5   pulsante fantasma               ✅ fatta
 Fase 4   decisione sul compendio         tua
 Fase 2   accesso                         una schermata sola, resa alta
 Fase 3   schema a due colonne            dopo aver visto le immagini su Drive

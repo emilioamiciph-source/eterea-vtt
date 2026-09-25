@@ -348,38 +348,45 @@ prevede una. Nessuna di queste differenze è percepibile; tutte insieme
 sono il motivo per cui due pannelli affiancati non sembrano mai
 allineati.
 
-### Due regole in conflitto, di cui una spedita
+### I conflitti fra i due file: chiusi
 
-**`.btn--ghost` — difetto attivo in produzione.** Dichiarato tre volte.
-`tipografia.css` lo rende opaco con il commento esplicito *«Non
+L'audit ne aveva trovati due; guardando meglio erano tre.
+
+**`.btn--ghost` — era un difetto attivo in produzione.** Dichiarato tre
+volte. `tipografia.css` lo rendeva opaco con il commento esplicito *«Non
 trasparente: un contorno da solo sparisce sopra una mappa»*; `vetro.css`,
-che si carica dopo, lo riporta a trasparente con la sfocatura. Nel CSS
-servito oggi vince l'ultimo:
+caricandosi dopo, lo riportava a trasparente con la sfocatura — lo stesso
+6% più blur per cui la barra in alto era illeggibile sopra la mappa
+chiara. E `.btn--ghost` sta sopra la mappa: *Ferma* nella musica,
+*Ritira* nella coda. Risolto togliendo la dichiarazione da `vetro.css`.
+Misurato dopo: `rgba(255,255,255,0.09)`, nessuna sfocatura, bordo al 18%.
 
-```css
-.btn--ghost{background:#ffffff0f;backdrop-filter:blur(12px) saturate(140%);
-            border:1px solid rgba(255,255,255,.14)}
-```
+**`.gv-popover`.** Due fondi diversi, entrambi opachi. È un pannello di
+lettura che galleggia, quindi segue gli altri pannelli di lettura:
+`#181A21` da `tipografia.css`.
 
-È esattamente il motivo — 6% più sfocatura — per cui la barra in alto e
-lo specchietto di stato erano illeggibili sopra la mappa chiara. La
-correzione è già stata applicata a quelli; il pulsante fantasma è
-rimasto indietro, e `.btn--ghost` sta anche sopra la mappa (*Ferma*
-nella musica, *Ritira* nella coda).
+**`.icon-btn` — sfuggito alla prima passata.** Raggio 10px in
+`tipografia.css` e 12px in `vetro.css`. Due pixel, invisibili, ma è la
+stessa deriva in miniatura. Anche il raggio dei comandi sta ora in un
+file solo.
 
-**`.gv-popover` — innocuo.** `tipografia.css` lo vuole `#181A21`,
-`vetro.css` lo porta a `--bg-alt` (`#1B1E26`). Entrambi opachi: cambia la
-tinta di tre punti, non la leggibilità. Va comunque scelto uno dei due.
+**Conflitti residui fra i due file: 0.**
+
+### La regola che ne esce
+
+**Una proprietà, un file.** Riempimento, bordo e raggio di un comando
+sono la forma dello stesso oggetto: stare in due file diversi non serve
+a niente e permette di divergere. `tipografia.css` possiede i comandi,
+`vetro.css` possiede le superfici.
 
 ### Azioni, in ordine di resa
 
-1. **Riallineare `.btn--ghost`** — un difetto vero, visibile, cinque
-   minuti. Togliere la dichiarazione da `vetro.css` e lasciare quella di
-   `tipografia.css`.
-2. **Portare i corpi di testo sulla scala** — 379 dichiarazioni, ma si fa
-   a sezioni: si parte dal tavolo, che è la schermata più densa. È il
-   lavoro che più cambia la sensazione d'insieme.
-3. **Sciogliere `.gv-popover`** — decidere la tinta e toglierne una.
+1. ~~Riallineare `.btn--ghost`~~ — **fatto**
+2. ~~Sciogliere `.gv-popover` e `.icon-btn`~~ — **fatto**
+3. **Portare i corpi di testo sulla scala** — 379 dichiarazioni, a
+   sezioni, partendo dal tavolo. È il lavoro che più cambia la sensazione
+   d'insieme, ed è la Fase 1 di
+   [`redesign-flusso.md`](redesign-flusso.md).
 4. **Portare le spaziature sul ritmo di 6** — 428 punti, il meno urgente:
    si fa quando si tocca un file per altri motivi.
 
