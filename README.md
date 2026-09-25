@@ -96,6 +96,13 @@ src/
 
 Il codice e i commenti sono in italiano, come il gioco.
 
+## Il sistema di design
+
+Le regole visive — scala tipografica, colori, i tre livelli di superficie,
+i comandi e i loro stati — stanno in
+[`docs/sistema-di-design.md`](docs/sistema-di-design.md), insieme a un
+audit di quanto il codice le rispetta davvero.
+
 ---
 
 Pubblicato da Netlify a ogni `git push` sul ramo `main`.
