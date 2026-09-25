@@ -41,11 +41,18 @@
 .ing {
   min-height: 100dvh;
   display: flex; flex-direction: column;
-  background:
-    radial-gradient(900px 520px at 18% 34%, rgba(120, 84, 200, 0.30), transparent 62%),
-    radial-gradient(1100px 620px at 78% 18%, rgba(70, 60, 150, 0.28), transparent 60%),
-    radial-gradient(700px 700px at 62% 96%, rgba(160, 90, 220, 0.16), transparent 60%),
-    linear-gradient(160deg, #17102b 0%, #1b1436 45%, #221a3f 100%);
+  /* Il mondo è il fondo. Il velo diagonale è denso a sinistra, dove sta
+     il modulo, e si apre a destra sui personaggi: la stessa curva del
+     pannello di controllo, così le due schermate si somigliano. */
+  background-image:
+    linear-gradient(100deg,
+      rgba(10, 8, 20, 0.96) 0%, rgba(10, 8, 20, 0.93) 30%,
+      rgba(10, 8, 20, 0.60) 50%, rgba(10, 8, 20, 0.18) 66%, rgba(10, 8, 20, 0) 80%),
+    var(--scena);
+  background-size: cover, cover;
+  background-position: center, right center;
+  background-repeat: no-repeat;
+  background-color: #0A0814;
   overflow-x: hidden;
 }
 
@@ -138,12 +145,20 @@
 .ing-alt button:hover { color: var(--text); }
 .ing-alt__sep { opacity: 0.5; }
 
-/* --- colonna destra: i dispositivi --- */
-.ing-dx { display: flex; flex-direction: column; align-items: center; gap: var(--space-md); min-width: 0; }
-.ing-dispositivi {
-  width: 100%; max-width: 780px; height: auto; display: block;
-  filter: drop-shadow(0 30px 60px rgba(0, 0, 0, 0.55));
-}
+/* --- la colonna destra è vuota: il mondo è il fondo ---
+
+   Il primo tentativo metteva l'illustrazione come immagine dentro la
+   colonna. Non funzionava: la pagina ha un fondo viola chiaro e
+   l'illustrazione è quasi nera, quindi restava un rettangolo appiccicato
+   sopra, e la sfumatura laterale invece di raccordarsi sfumava nel viola.
+
+   Il pannello di controllo risolve la stessa cosa da mesi nel modo
+   giusto: l'illustrazione È lo sfondo, ancorata a destra, e un velo
+   diagonale la spegne a sinistra dove va il testo. Nessuna cornice,
+   nessuna giuntura da nascondere. */
+.ing-dx { display: flex; flex-direction: column; align-items: flex-end; justify-content: flex-end;
+          gap: var(--space-md); min-width: 0; min-height: 320px; }
+.ing-scena { display: none; }
 .ing-dx__nota {
   margin: 0; font-size: 0.82rem; letter-spacing: 0.04em;
   color: rgba(255, 255, 255, 0.5); text-align: center;
@@ -151,12 +166,19 @@
 
 /* --- schermi stretti: una colonna, i dispositivi sotto --- */
 @media (max-width: 980px) {
+  /* In colonna unica il testo passa sopra i personaggi: il velo va
+     verticale e più denso, altrimenti il modulo si legge sulle figure. */
+  .ing {
+    background-image:
+      linear-gradient(180deg, rgba(10,8,20,0.82) 0%, rgba(10,8,20,0.93) 40%, rgba(10,8,20,0.98) 100%),
+      var(--scena);
+    background-position: center, right 24% center;
+  }
   .ing-corpo { grid-template-columns: 1fr; align-items: start; }
   .ing-sx { align-items: center; text-align: center; }
   .ing-payoff { text-align: center; }
   .ing-modulo { align-self: center; }
-  .ing-dx { order: 2; }
-  .ing-dispositivi { max-width: 560px; }
+  .ing-dx { order: 2; min-height: 0; }
 }
 @media (max-width: 560px) {
   .ing-marchio__logo { height: 30px; }

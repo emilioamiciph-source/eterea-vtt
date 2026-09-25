@@ -1,7 +1,7 @@
 /* ============================================================
    ETEREA · Illustrazioni ufficiali (da eterea-web/assets e dal manuale)
    ============================================================ */
-import heroDashboard from '@/assets/art/hero-dashboard.jpg';
+import heroDashboard from '@/assets/art/hero-dashboard.webp';
 
 import pgRauk from '@/assets/art/pg-rauk.jpg';
 import pgLysah from '@/assets/art/pg-lysah.jpg';

@@ -6,6 +6,7 @@ import { CARATTERISTICHE, CARATTERISTICA_LABEL } from '@/data/types';
 import { ritrattoPg } from '@/data/art';
 import { CreaturePool } from './CreaturePool';
 import './compendium.css';
+import sfondoNebulosa from '@/assets/art/sfondo-nebulosa.webp';
 
 type Tab = 'regole' | 'pregen' | 'armi' | 'armature' | 'pacchetti' | 'capacita' | 'creature';
 
@@ -206,7 +207,7 @@ export function Compendium({ ruolo = 'ignoto' }: CompendiumProps = {}) {
   const mostraProfili = ruolo === 'gm' || (ruolo === 'ignoto' && regia);
 
   return (
-    <section className="compendium" data-mode="mondo">
+    <section className="compendium sezione-atmosfera" data-mode="mondo" style={{ ['--atmosfera' as string]: `url(${sfondoNebulosa})` }}>
       <header className="compendium__head apertura">
         <span className="occhiello">Il manuale</span>
         <h2>Compendio</h2>

@@ -12,6 +12,7 @@ import { CombatTracker } from '@/components/combat/CombatTracker';
 import { DiceRoller } from '@/components/dice/DiceRoller';
 import { TavoloDemo } from './TavoloDemo';
 import './apprendimento.css';
+import sfondoNebulosa from '@/assets/art/sfondo-nebulosa.webp';
 
 type IdSezione = 'combattimento' | 'dadi' | 'tavolo';
 
@@ -45,7 +46,7 @@ export function Apprendimento() {
   const corrente = SEZIONI.find((s) => s.id === sezione)!;
 
   return (
-    <section className="appr" data-mode="mondo">
+    <section className="appr sezione-atmosfera" data-mode="mondo" style={{ ['--atmosfera' as string]: `url(${sfondoNebulosa})` }}>
       <header className="appr__head">
         <h2>Apprendimento</h2>
         <p className="appr__sub">{corrente.sub}</p>

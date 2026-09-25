@@ -2,15 +2,19 @@
    ETEREA CONNECTION · la porta d'ingresso al portale.
 
    A sinistra il marchio, il payoff e il modulo di iscrizione;
-   a destra i dispositivi su cui si gioca. In alto a destra
-   l'accesso per chi è già registrato.
+   dietro, il mondo. Prima c'era un mockup dei dispositivi: mostrava
+   l'applicazione a chi non l'ha ancora vista, cioè la cosa meno
+   interessante che si potesse mettere lì. Ora c'è Agar, e non come
+   immagine dentro una colonna ma come fondo della pagina — perché
+   l'illustrazione è composta col vuoto a sinistra e i personaggi a
+   destra, che è esattamente la forma di questa schermata.
    ============================================================ */
 import { useRef, useState } from 'react';
 import { useAuth } from './AuthProvider';
 import simbolo from '@/assets/brand/simbolo-piccolo.webp';
 import logoBarra from '@/assets/brand/logo-barra.webp';
 import logoGrande from '@/assets/brand/logo-grande.webp';
-import dispositivi from '@/assets/mockup/dispositivi.webp';
+import { HERO_DASHBOARD } from '@/data/art';
 import './auth.css';
 
 type Modo = 'registrazione' | 'accesso' | 'recupero';
@@ -65,7 +69,7 @@ export function AuthScreen() {
   }
 
   return (
-    <div className="ing">
+    <div className="ing" style={{ ['--scena' as string]: `url(${HERO_DASHBOARD})` }}>
       <header className="ing-barra">
         <div className="ing-marchio">
           <img className="ing-marchio__simbolo" src={simbolo} alt="" />
@@ -138,9 +142,8 @@ export function AuthScreen() {
         </section>
 
         <aside className="ing-dx">
-          <img className="ing-dispositivi" src={dispositivi} alt="Il tavolo di Eterea su computer e telefono" />
           <p className="ing-dx__nota">
-            Lo stesso tavolo da computer, tablet o telefono.
+            Agar aspetta.
             <span className="ing-dx__versione">v{__COMPILATA__}</span>
           </p>
         </aside>
