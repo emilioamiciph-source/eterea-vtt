@@ -2,7 +2,7 @@
    Mappa — tavolo con griglia, token e pannello strumenti
    ============================================================ */
 
-.mappa { display: flex; height: calc(100vh - 78px); overflow: hidden; }
+.mappa { display: flex; height: calc(100dvh - 78px); overflow: hidden; }
 .map-main { flex: 1; min-width: 0; display: flex; }
 
 /* ---- Tavolo ---- */

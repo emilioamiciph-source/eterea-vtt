@@ -1,4 +1,4 @@
-.dash { min-height: 100vh; background:
+.dash { min-height: 100dvh; background:
   radial-gradient(1000px 500px at 70% -10%, rgba(91,63,160,0.22), transparent 60%), var(--color-cosmos-deep); }
 .dash__top {
   display: flex; align-items: center; justify-content: space-between; gap: var(--space-md);

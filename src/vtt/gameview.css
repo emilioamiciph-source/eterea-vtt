@@ -1,7 +1,7 @@
 /* ============================================================
    VISTA PARTITA — intestazione, barra segnalini, mappa, pannello
    ============================================================ */
-.gameview { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
+.gameview { display: flex; flex-direction: column; height: 100dvh; overflow: hidden; }
 .gv-msg { min-height: 60vh; display: grid; place-items: center; gap: 12px; color: var(--text-muted); }
 .gv-msg--err { color: #ff9db0; }
 
@@ -363,7 +363,7 @@
 
 /* ---- Responsive ---- */
 @media (max-width: 900px) {
-  .gameview { height: auto; min-height: 100vh; overflow: visible; }
+  .gameview { height: auto; min-height: 100dvh; overflow: visible; }
   .gv-body { flex-direction: column; }
   .gv-stage { min-height: 55vh; }
   .gv-panel { width: 100%; border-left: none; border-top: 1px solid var(--border); max-height: none; }
@@ -804,7 +804,7 @@
    ============================================================ */
 .gameview {
   position: relative;
-  height: 100vh; height: 100dvh;
+  height: 100dvh;
   overflow: hidden;
   --testa: 140px;
   --barretta: 62px;

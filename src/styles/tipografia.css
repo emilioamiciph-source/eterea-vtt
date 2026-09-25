@@ -395,3 +395,68 @@ textarea:not(.sc-campo):focus-visible {
    con esso, come una lettera. */
 .icona { display: block; flex: none; }
 .btn .icona, .tv-pannelli__voce .icona { display: inline-block; vertical-align: -0.2em; }
+
+/* ============================================================
+   RIFINITURE — i dettagli che nessuno nota finché non ci sono
+   ============================================================ */
+
+/* --- la riga orfana -------------------------------------------------
+
+   Un titolo che va a capo lasciando una parola sola sull'ultima riga
+   sembra un errore, e in mezza interfaccia succede. `balance` distribuisce
+   le righe in modo che abbiano lunghezza simile; `pretty` fa lo stesso sui
+   paragrafi, ma senza il costo di ricalcolare testi lunghi. */
+h1, h2, h3, h4, .occhiello, .cifra,
+.btn, .ctab, .appr__tab, .pn-tab-btn__lbl {
+  text-wrap: balance;
+}
+p, li, .sommario, small { text-wrap: pretty; }
+
+/* --- lo scatto sotto il dito ----------------------------------------
+
+   Un comando che al passaggio del puntatore si accende ma alla pressione
+   non fa niente sembra rotto: manca la conferma fisica. Due pixel di
+   discesa bastano — è il gesto del tasto che si abbassa.
+   Vale per tutto ciò che si preme, definito una volta. */
+.btn:active:not(:disabled),
+.icon-btn:active:not(:disabled),
+.ctab:active, .appr__tab:active, .pstep:active,
+.stepper__btn:active:not(:disabled), .pagebtn:active,
+.tv-pannelli__voce:active, .tv-matita__btn:active,
+.sfida__btn:active:not(:disabled), .hp__btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+/* --- lo scorrimento ancorato ---------------------------------------- */
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn:active, .icon-btn:active { transform: none; }
+}
+
+/* --- le ombre tinte -------------------------------------------------
+
+   Un'ombra nera pura sopra un fondo che nero non è risulta sporca: lo
+   sguardo la legge come un alone grigio, non come profondità. Tinta con
+   l'azzurro del fondo si comporta come un'ombra vera.
+   #16181F è il fondo; queste ombre ne sono la versione scura. */
+:root {
+  --ombra-1: 0 2px 8px rgba(8, 10, 16, 0.40);
+  --ombra-2: 0 10px 30px rgba(8, 10, 16, 0.55);
+  --ombra-3: 0 18px 50px rgba(8, 10, 16, 0.62);
+}
+
+/* --- la scala degli strati ------------------------------------------
+
+   C'erano ventiquattro valori di z-index diversi, da 2 a 999, e nessuno
+   diceva perché. Questi sono i piani reali dell'interfaccia; i numeri
+   lasciano spazio in mezzo per gli imprevisti. */
+:root {
+  --z-mappa:      1;    /* il mondo */
+  --z-segnalini:  5;    /* ciò che sta sul mondo */
+  --z-comandi:   40;    /* barrette e strumenti sopra la mappa */
+  --z-pannelli:  45;    /* specchietti, musica, turni */
+  --z-testata:   50;    /* la barra in alto */
+  --z-modale:    80;    /* ciò che ferma tutto il resto */
+  --z-trascina: 999;    /* il segnalino in mano, sopra ogni cosa */
+}
