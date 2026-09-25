@@ -115,22 +115,20 @@ serio.
 
 ---
 
-## Fase 4 — la decisione aperta sul compendio
+## Fase 4 — il compendio ✅ fatta
 
-Oggi la prosa del compendio è passata all'Inter insieme al resto
-dell'interfaccia. Ma il compendio **non è interfaccia**: sono le regole
-di Agar, ed è l'unico posto dove si legge a lungo.
+La colonna di lettura è tornata al Garamond: è l'unico posto dove si
+legge di seguito per minuti, e sono le regole di Agar, non interfaccia.
 
-Per la regola del sistema — *se dice qualcosa del mondo di Agar, è
-Garamond* — quella colonna dovrebbe tornare serif. Tre righe di
-eccezione, applicate alla sola colonna di lettura:
+Misure da lettura, non da interfaccia: **18px, interlinea 1,7, riga
+sotto i 70 caratteri**. La navigazione a fianco resta Inter.
 
-```css
-.cp-testo p, .cp-testo li { font-family: var(--font-display); font-size: var(--t-corpo-lg); }
-```
+Formule, termini e tabelle restano lineari. Le tabelle stavano fuori
+dalla colonna di lettura, nelle linguette Armi e Armature, quindi la
+regola annidata sotto `.rules__body` non le avrebbe mai incontrate.
 
-**Da decidere**, non da dare per scontato: è una scelta su come si legge
-il tuo manuale, non su come funziona l'app.
+Nel verificarlo è emerso che **le cifre delle tabelle non erano
+incolonnate**. Ora sì.
 
 ---
 
@@ -156,8 +154,8 @@ diversi possono solo divergere.
 ```
 Fase 0   fondazione tipografica          ✅
 Fase 5   pulsante fantasma               ✅ fatta
-Fase 4   decisione sul compendio         tua
-Fase 2   accesso                         una schermata sola, resa alta
-Fase 3   schema a due colonne            dopo aver visto le immagini su Drive
+Fase 4   compendio al serif              ✅ fatta
+Fase 2   accesso                         ✅ fatta
+Fase 3   schema a due colonne            ✅ fatta
 Fase 1   la scala, sezione per sezione   continuo, mentre si passa
 ```
