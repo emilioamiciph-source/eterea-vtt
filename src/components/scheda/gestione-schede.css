@@ -3,6 +3,7 @@
    ============================================================ */
 .gs { max-width: 1100px; margin: 0 auto; padding: var(--space-lg) var(--space-md) var(--space-xl); display: flex; flex-direction: column; gap: var(--space-md); }
 .gs__head { container-type: inline-size; text-align: center; }
+
 .gs__head h2 { font-size: clamp(28px, 4.4cqw, var(--t-mostra)); letter-spacing: -0.015em; }
 .gs__sub { color: var(--text-muted); margin: var(--space-sm) auto 0; max-width: 60ch; line-height: 1.6; }
 .gs__stato { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 0.78rem; color: var(--text-muted); margin: 8px 0 0; }
@@ -100,4 +101,19 @@
 .gs-carta__sposta select {
   flex: 1; background: rgba(0,0,0,0.3); border: 1px solid var(--border);
   border-radius: var(--radius-sm); color: var(--text); padding: 5px 8px; font-size: 0.8rem;
+}
+
+/* Da 1100px in su la figura prende la metà destra e il contenuto si
+   ancora a sinistra: è la stessa forma del pannello di controllo e
+   dell'accesso, così le tre schermate si riconoscono come parenti.
+   Sotto, il contenuto torna centrato e la figura diventa velo. */
+@media (min-width: 1101px) {
+  .gs { max-width: 1240px; }
+  /* Tutti i figli diretti si stringono a sinistra: così vale anche per
+     quelli che verranno, senza doverli elencare a uno a uno. */
+  .gs > * { max-width: 620px; margin-left: 0; margin-right: auto; width: 100%; }
+  .gs__head, .gs__stato { text-align: left; }
+  .gs__head h2 { text-align: left; }
+  .gs__sub { margin-left: 0; margin-right: 0; }
+  .gs__stato, .gs-partite { justify-content: flex-start; }
 }

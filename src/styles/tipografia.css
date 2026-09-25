@@ -464,32 +464,112 @@ html { scroll-behavior: smooth; }
 /* ============================================================
    L'ATMOSFERA DELLE SEZIONI
 
-   Le pagine di consultazione — compendio, schede, apprendimento —
-   erano testo su un fondo piatto. Non è sbagliato, è solo muto: non
-   dicono da nessuna parte che si sta guardando il materiale di un
-   gioco, e l'ambientazione è l'unica cosa che quel materiale ha da
-   offrire prima ancora di essere letto.
+   Le pagine di consultazione erano testo su fondo piatto. Non sbagliato,
+   muto: non dicono da nessuna parte che quello è il materiale di un
+   gioco, e l'ambientazione è l'unica cosa che ha da offrire prima ancora
+   di essere letta.
 
-   La nebulosa sta molto dietro: non ha soggetti, non compete con
-   niente, e sopra ci passa un velo che la porta quasi al fondo della
-   pagina. Deve accorgersene la coda dell'occhio, non lo sguardo.
+   Il trattamento però non è uno solo, perché le tre pagine hanno forme
+   diverse e lo stesso lavaggio steso su tutte sarebbe decorazione:
+
+     · il compendio è una colonna di lettura → velo pieno e quieto
+     · l'apprendimento è già denso          → quasi niente
+     · le schede sono quasi vuote           → la figura occupa il vuoto
+
+   In tutti i casi l'atmosfera sta molto dietro e il contrasto del testo
+   si misura, non si giudica a occhio.
    ============================================================ */
+
 .sezione-atmosfera {
   position: relative;
   isolation: isolate;
 }
+
+/* Il fondo copre TUTTA la sezione, non più solo l'apertura: si fermava a
+   520px e sotto restava il nero piatto, che è il vuoto che si voleva
+   togliere. Resta fermo mentre il contenuto scorre — l'atmosfera è il
+   luogo, e un luogo non scorre con chi lo attraversa. */
 .sezione-atmosfera::before {
   content: '';
-  position: absolute; inset: 0 0 auto; height: min(62vh, 520px);
+  position: fixed; inset: 0;
   z-index: -1;
   background:
-    linear-gradient(to bottom, rgba(22,24,31,0.82) 0%, rgba(22,24,31,0.92) 46%, var(--bg) 100%),
+    linear-gradient(to bottom,
+      rgba(22,24,31,0.82) 0%, rgba(22,24,31,0.92) 40%, rgba(22,24,31,0.97) 100%),
     var(--atmosfera) center top / cover no-repeat;
   pointer-events: none;
 }
 
-/* Su schermo stretto la fascia si accorcia: in verticale mezzo schermo
-   di sfondo vuol dire far scorrere prima di arrivare al contenuto. */
-@media (max-width: 820px) {
-  .sezione-atmosfera::before { height: min(38vh, 300px); }
+/* Una pagina già piena non ha vuoto da riempire: qui l'atmosfera si
+   sente solo in cima e poi si ritira, altrimenti diventa rumore dietro
+   il contenuto che conta. */
+.sezione-atmosfera--tenue::before {
+  background:
+    linear-gradient(to bottom,
+      rgba(22,24,31,0.86) 0%, rgba(22,24,31,0.97) 34%, var(--bg) 62%),
+    var(--atmosfera) center top / cover no-repeat;
+}
+
+/* --- il vuoto diventa una colonna ----------------------------------
+
+   Dove la pagina è quasi vuota non serve velare di più: serve metterci
+   qualcosa. La figura occupa la metà destra, il contenuto si ancora a
+   sinistra, e fra le due il velo si apre. Nessun testo passa sopra il
+   disegno — è la regola delle superfici applicata al layout. */
+.sezione-scena::before {
+  /* Solo il fondo: la figura sta su un livello suo, qui sotto. */
+  background: var(--bg);
+}
+
+/* La figura, su un livello separato dal velo.
+
+   Serve separarli perché il ritratto porta con sé un fondo chiaro, e
+   messo come immagine di sfondo lasciava un rettangolo netto: si vedeva
+   la giuntura verticale dove finiva. Su un livello proprio lo si può
+   dissolvere su tutti i lati, e allora la figura sta NELLO spazio invece
+   che sopra.
+
+   «contain» e non «cover»: il ritratto è alto 735 pixel, e allargato a
+   tutta pagina diventava un dettaglio di torso sfocato che gridava più
+   del contenuto. */
+.sezione-scena::after {
+  content: '';
+  position: fixed; inset: 0;
+  z-index: -1;
+  background: var(--atmosfera) right -2% bottom / auto 92% no-repeat;
+  opacity: 0.62;
+  /* La sfumatura va calibrata sull'IMMAGINE, non sulla finestra: alta
+     92% e in proporzione 520:735, la figura occupa solo l'ultimo 39%
+     della larghezza. Una dissolvenza 34→62% finiva prima che l'immagine
+     cominciasse, e il suo bordo netto restava scoperto — era la giuntura
+     verticale che si vedeva. Da 58% a 80% la sfumatura cade addosso alla
+     figura, che è dove serve. */
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 58%, #000 80%),
+    linear-gradient(to top, #000 68%, transparent 98%);
+  mask-image:
+    linear-gradient(to right, transparent 58%, #000 80%),
+    linear-gradient(to top, #000 68%, transparent 98%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+  pointer-events: none;
+}
+
+/* Sotto i 1100px la figura non ha più spazio suo: il contenuto le
+   passerebbe sopra. Torna velo pieno, verticale. */
+@media (max-width: 1100px) {
+  .sezione-scena::before {
+    background:
+      linear-gradient(to bottom,
+        rgba(22,24,31,0.88) 0%, rgba(22,24,31,0.95) 42%, rgba(22,24,31,0.98) 100%),
+      var(--atmosfera) center top / cover no-repeat;
+  }
+  /* In colonna unica il contenuto passerebbe sopra la figura: sparisce. */
+  .sezione-scena::after { display: none; }
+}
+
+/* Su iOS «fixed» con un'immagine grande fa scattare lo scorrimento:
+   sul telefono l'atmosfera scorre con la pagina. */
+@media (hover: none) and (pointer: coarse) {
+  .sezione-atmosfera::before { position: absolute; }
 }

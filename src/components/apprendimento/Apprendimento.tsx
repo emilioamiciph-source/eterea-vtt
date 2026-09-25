@@ -46,7 +46,7 @@ export function Apprendimento() {
   const corrente = SEZIONI.find((s) => s.id === sezione)!;
 
   return (
-    <section className="appr sezione-atmosfera" data-mode="mondo" style={{ ['--atmosfera' as string]: `url(${sfondoNebulosa})` }}>
+    <section className="appr sezione-atmosfera sezione-atmosfera--tenue" data-mode="mondo" style={{ ['--atmosfera' as string]: `url(${sfondoNebulosa})` }}>
       <header className="appr__head">
         <h2>Apprendimento</h2>
         <p className="appr__sub">{corrente.sub}</p>
