@@ -19,7 +19,7 @@ import { SchedaCompilabile } from './SchedaCompilabile';
 import './gestione-schede.css';
 import { Conferma } from '@/components/comune/Conferma';
 import { Icona } from '@/components/comune/Icona';
-import figuraSchede from '@/assets/art/pg-tharion.jpg';
+import piazzaAgar from '@/assets/mappe/tavolo-predefinito.webp';
 
 export function GestioneSchede() {
   const schede = useScheda((s) => s.schede);
@@ -92,7 +92,7 @@ export function GestioneSchede() {
 
   /* --- elenco --- */
   return (
-    <div className="gs sezione-atmosfera sezione-scena" style={{ ['--atmosfera' as string]: `url(${figuraSchede})` }}>
+    <div className="gs sezione-atmosfera sezione-atmosfera--chiara" style={{ ['--atmosfera' as string]: `url(${piazzaAgar})` }}>
       <header className="gs__head">
         <h2>Gestisci le tue schede</h2>
         <p className="gs__sub">

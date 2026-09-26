@@ -503,6 +503,24 @@ html { scroll-behavior: smooth; }
 /* Una pagina già piena non ha vuoto da riempire: qui l'atmosfera si
    sente solo in cima e poi si ritira, altrimenti diventa rumore dietro
    il contenuto che conta. */
+/* Sorgente chiara su interfaccia scura.
+
+   La piazza di Agar è l'unica ambientazione della raccolta, ed è dipinta
+   in chiaro: cielo pallido, ocra, pietra. Il velo che basta a una
+   nebulosa qui lascerebbe un fondo lattiginoso su cui il testo bianco
+   sparisce. Serve un'ombreggiatura vera, non una velatura — e allora
+   l'immagine smette di essere un'illustrazione e diventa il luogo in cui
+   la pagina succede, riconoscibile ma senza pretese.
+
+   Sotto, l'ombra si chiude del tutto: il contenuto scorre su fondo pieno
+   e non deve mai leggersi sopra le figure della piazza. */
+.sezione-atmosfera--chiara::before {
+  background:
+    linear-gradient(to bottom,
+      rgba(16,17,23,0.90) 0%, rgba(16,17,23,0.94) 34%, rgba(16,17,23,0.985) 72%, var(--bg) 100%),
+    var(--atmosfera) center top / cover no-repeat;
+}
+
 .sezione-atmosfera--tenue::before {
   background:
     linear-gradient(to bottom,

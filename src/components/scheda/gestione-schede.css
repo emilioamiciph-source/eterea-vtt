@@ -103,17 +103,6 @@
   border-radius: var(--radius-sm); color: var(--text); padding: 5px 8px; font-size: 0.8rem;
 }
 
-/* Da 1100px in su la figura prende la metà destra e il contenuto si
-   ancora a sinistra: è la stessa forma del pannello di controllo e
-   dell'accesso, così le tre schermate si riconoscono come parenti.
-   Sotto, il contenuto torna centrato e la figura diventa velo. */
-@media (min-width: 1101px) {
-  .gs { max-width: 1240px; }
-  /* Tutti i figli diretti si stringono a sinistra: così vale anche per
-     quelli che verranno, senza doverli elencare a uno a uno. */
-  .gs > * { max-width: 620px; margin-left: 0; margin-right: auto; width: 100%; }
-  .gs__head, .gs__stato { text-align: left; }
-  .gs__head h2 { text-align: left; }
-  .gs__sub { margin-left: 0; margin-right: 0; }
-  .gs__stato, .gs-partite { justify-content: flex-start; }
-}
+/* Il contenuto resta centrato: lo sfondo ora è un'ambientazione a tutta
+   pagina, non una figura che occupa la destra, quindi non c'è niente da
+   cui scostarsi. */
