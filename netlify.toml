@@ -2,10 +2,28 @@
 #  Come Netlify compila e pubblica Eterea VTT.
 #
 #  Serve a due cose diverse, e le tiene allineate: quando si pubblica
-#  da riga di comando dice quale cartella mandare, e quando il sito sarà
-#  agganciato al repository dice come rifare la compilazione da sé.
-#  Senza, le due strade possono divergere, ed è il modo classico per
-#  ritrovarsi online una versione che nessuno ha costruito apposta.
+#  da riga di comando dice quale cartella mandare, e se un giorno la
+#  compilazione remota verrà riaccesa dice come rifarla. Senza, le due
+#  strade possono divergere, ed è il modo classico per ritrovarsi online
+#  una versione che nessuno ha costruito apposta.
+#
+#  ATTENZIONE: dal 26 settembre 2026 la compilazione automatica è
+#  spenta (stop_builds). Un push su main NON pubblica più niente.
+#
+#  Netlify si paga a deploy, non a minuti di compilazione: quindici
+#  crediti ciascuno, che duri tre secondi o tre minuti. Con la
+#  pubblicazione automatica a ogni push, tre commit per mettere a punto
+#  una sfumatura costavano quarantacinque crediti invece di quindici, e
+#  l'allowance del piano gratuito — trecento, cioè venti deploy — è
+#  finita esattamente così.
+#
+#  Quindi si pubblica a mano, quando c'è qualcosa da far vedere:
+#
+#      npm run build:online
+#      npx netlify-cli deploy --prod --dir=dist-online
+#
+#  Per riaccendere l'automatismo: Project configuration → Build &
+#  deploy → Continuous deployment.
 #
 #  La cartella è dist-online, mai dist: dist è il file unico, quello da
 #  aprire con doppio clic, e online sarebbe un HTML da cinque mega che
