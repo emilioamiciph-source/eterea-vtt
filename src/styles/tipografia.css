@@ -663,52 +663,49 @@ html { scroll-behavior: smooth; }
 }
 
 /* ============================================================
-   LA VISTA — guardare fuori da un mezzo, a destra
+   LA VISTA — una striscia stretta, a filo del bordo destro
 
-   Questa illustrazione e il contrario di una tavola su carta: e gia
-   scura e viola, cioe la palette dell'app, quindi nessun conflitto
-   tonale da risolvere. Ritagliata sulla fascia del parabrezza diventa
-   orizzontale e si comporta come un luogo, non come un soggetto.
+   Non uno sfondo che copre mezza pagina: una lastra alta e stretta,
+   giustificata a destra, con il margine destro che combacia col bordo
+   della finestra. L'immagine e mostrata alla sua altezza piena e alla
+   larghezza che ne consegue - non viene ne stirata ne ingrandita.
 
-   Sta a destra e il contenuto a sinistra. Il bordo sinistro si dissolve
-   invece di tagliare, e un velo diagonale spegne la meta dove passa il
-   testo: nessuna riga si legge mai sopra il disegno.
+   Il ritaglio e verticale apposta: il parabrezza con le montagne, preso
+   dalla sorgente 3508x4961. In proporzione 0,53, a tutta altezza occupa
+   circa un terzo della pagina.
+
+   Il bordo sinistro si dissolve invece di tagliare, cosi la striscia
+   non sembra incollata; in alto e in basso rientra nel fondo.
    ============================================================ */
 .sezione-vista { position: relative; isolation: isolate; }
 
 .sezione-vista::before {
   content: '';
-  position: fixed; inset: 0; z-index: -1;
-  background:
-    linear-gradient(100deg,
-      rgba(16,17,23,0.99) 0%, rgba(16,17,23,0.96) 34%,
-      rgba(16,17,23,0.80) 48%, rgba(16,17,23,0.40) 64%, rgba(16,17,23,0.16) 100%),
-    var(--atmosfera) right center / cover no-repeat;
+  /* Il livello non è più tutta la pagina: è largo quanto l'immagine e
+     incollato al bordo destro. Così «contain» la mostra intera — mai
+     tagliata — e la maschera, misurata sul livello, cade sull'immagine
+     e non sul vuoto. 71vh è l'altezza piena moltiplicata per le
+     proporzioni dell'originale (1131 × 1600); il tetto in vw evita che
+     su schermi molto alti si mangi la colonna del testo. */
+  position: fixed; inset: 0 0 0 auto; width: min(44vw, 71vh); z-index: -1;
+  background: var(--atmosfera) right center / contain no-repeat;
+  opacity: 0.88;
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, rgba(0,0,0,0.55) 9%, #000 20%),
+    linear-gradient(to bottom, transparent 0%, #000 4%, #000 96%, transparent 100%);
+  mask-image:
+    linear-gradient(to right, transparent 0%, rgba(0,0,0,0.55) 9%, #000 20%),
+    linear-gradient(to bottom, transparent 0%, #000 4%, #000 96%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
   pointer-events: none;
 }
 
-/* La dissolvenza cade sull'immagine, non sulla finestra: la vista occupa
-   la meta destra, quindi la sfumatura parte da li. In alto e in basso si
-   chiude, cosi il pannello non taglia netto contro la barra e il fondo. */
-.sezione-vista::after {
-  content: '';
-  position: fixed; inset: 0; z-index: -1;
-  background: linear-gradient(to bottom,
-    var(--bg) 0%, transparent 12%, transparent 84%, var(--bg) 100%);
-  pointer-events: none;
-}
-
-/* Sotto i 1100px il contenuto passerebbe sopra la vista: si toglie e
-   resta il fondo pieno. */
-@media (max-width: 1100px) {
-  .sezione-vista::before {
-    background:
-      linear-gradient(to bottom,
-        rgba(16,17,23,0.86) 0%, rgba(16,17,23,0.96) 40%, var(--bg) 72%),
-      var(--atmosfera) center top / cover no-repeat;
-  }
+/* Sotto i 1200px la striscia toglie troppo spazio al contenuto: sparisce. */
+@media (max-width: 1199px) {
+  .sezione-vista::before { display: none; }
 }
 
 @media (hover: none) and (pointer: coarse) {
-  .sezione-vista::before, .sezione-vista::after { position: absolute; }
+  .sezione-vista::before { position: absolute; }
 }

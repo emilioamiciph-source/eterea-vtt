@@ -107,13 +107,12 @@
    pagina, non una figura che occupa la destra, quindi non c'è niente da
    cui scostarsi. */
 
-/* Da 1100px in su la vista occupa la destra: il contenuto si ancora a
-   sinistra e si ferma prima che il velo si apra. Il velo comincia a
-   schiarirsi al 54% della finestra; il contenuto arriva al 43%. */
-@media (min-width: 1101px) {
-  .gs { max-width: 1240px; }
-  .gs > * { max-width: 560px; margin-left: 0; margin-right: auto; width: 100%; }
+/* La striscia occupa circa un terzo a destra: il contenuto si ferma
+   prima, ancorato a sinistra. */
+@media (min-width: 1200px) {
+  .gs { max-width: none; margin: 0; padding-left: clamp(32px, 5vw, 96px); padding-right: 0; }
+  .gs > * { max-width: 620px; margin-left: 0; margin-right: auto; width: 100%; }
   .gs__head, .gs__head h2, .gs__stato { text-align: left; }
-  .gs__sub { margin-left: 0; margin-right: 0; max-width: 52ch; }
+  .gs__sub { margin-left: 0; margin-right: 0; max-width: 56ch; }
   .gs__stato, .gs-partite { justify-content: flex-start; }
 }
