@@ -19,7 +19,7 @@ import { SchedaCompilabile } from './SchedaCompilabile';
 import './gestione-schede.css';
 import { Conferma } from '@/components/comune/Conferma';
 import { Icona } from '@/components/comune/Icona';
-import tavolaArkhavel from '@/assets/art/arkhavel-tavola.webp';
+import vistaAbitacolo from '@/assets/art/abitacolo-vista.webp';
 
 export function GestioneSchede() {
   const schede = useScheda((s) => s.schede);
@@ -92,7 +92,7 @@ export function GestioneSchede() {
 
   /* --- elenco --- */
   return (
-    <div className="gs sezione-tavola" style={{ ['--tavola' as string]: `url(${tavolaArkhavel})` }}>
+    <div className="gs sezione-vista" style={{ ['--atmosfera' as string]: `url(${vistaAbitacolo})` }}>
       <header className="gs__head">
         <h2>Gestisci le tue schede</h2>
         <p className="gs__sub">

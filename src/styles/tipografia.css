@@ -661,3 +661,54 @@ html { scroll-behavior: smooth; }
 @media (hover: none) and (pointer: coarse) {
   .sezione-tavola::before, .sezione-tavola::after { position: absolute; }
 }
+
+/* ============================================================
+   LA VISTA — guardare fuori da un mezzo, a destra
+
+   Questa illustrazione e il contrario di una tavola su carta: e gia
+   scura e viola, cioe la palette dell'app, quindi nessun conflitto
+   tonale da risolvere. Ritagliata sulla fascia del parabrezza diventa
+   orizzontale e si comporta come un luogo, non come un soggetto.
+
+   Sta a destra e il contenuto a sinistra. Il bordo sinistro si dissolve
+   invece di tagliare, e un velo diagonale spegne la meta dove passa il
+   testo: nessuna riga si legge mai sopra il disegno.
+   ============================================================ */
+.sezione-vista { position: relative; isolation: isolate; }
+
+.sezione-vista::before {
+  content: '';
+  position: fixed; inset: 0; z-index: -1;
+  background:
+    linear-gradient(100deg,
+      rgba(16,17,23,0.99) 0%, rgba(16,17,23,0.96) 34%,
+      rgba(16,17,23,0.80) 48%, rgba(16,17,23,0.40) 64%, rgba(16,17,23,0.16) 100%),
+    var(--atmosfera) right center / cover no-repeat;
+  pointer-events: none;
+}
+
+/* La dissolvenza cade sull'immagine, non sulla finestra: la vista occupa
+   la meta destra, quindi la sfumatura parte da li. In alto e in basso si
+   chiude, cosi il pannello non taglia netto contro la barra e il fondo. */
+.sezione-vista::after {
+  content: '';
+  position: fixed; inset: 0; z-index: -1;
+  background: linear-gradient(to bottom,
+    var(--bg) 0%, transparent 12%, transparent 84%, var(--bg) 100%);
+  pointer-events: none;
+}
+
+/* Sotto i 1100px il contenuto passerebbe sopra la vista: si toglie e
+   resta il fondo pieno. */
+@media (max-width: 1100px) {
+  .sezione-vista::before {
+    background:
+      linear-gradient(to bottom,
+        rgba(16,17,23,0.86) 0%, rgba(16,17,23,0.96) 40%, var(--bg) 72%),
+      var(--atmosfera) center top / cover no-repeat;
+  }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .sezione-vista::before, .sezione-vista::after { position: absolute; }
+}

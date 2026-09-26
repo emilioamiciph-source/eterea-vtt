@@ -107,11 +107,9 @@
    pagina, non una figura che occupa la destra, quindi non c'è niente da
    cui scostarsi. */
 
-/* Da 1100px in su la tavola occupa la destra: il contenuto si ancora a
-   sinistra e si ferma ben prima che la carta cominci a schiarirsi.
-   La dissolvenza della tavola parte al 52% della finestra; il contenuto
-   arriva al 43%. Quei nove punti di scarto sono il margine che tiene il
-   testo fuori dalla luce. */
+/* Da 1100px in su la vista occupa la destra: il contenuto si ancora a
+   sinistra e si ferma prima che il velo si apra. Il velo comincia a
+   schiarirsi al 54% della finestra; il contenuto arriva al 43%. */
 @media (min-width: 1101px) {
   .gs { max-width: 1240px; }
   .gs > * { max-width: 560px; margin-left: 0; margin-right: auto; width: 100%; }
