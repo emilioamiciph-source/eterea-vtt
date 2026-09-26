@@ -709,9 +709,23 @@ html { scroll-behavior: smooth; }
   pointer-events: none;
 }
 
-/* Sotto i 1200px la striscia toglie troppo spazio al contenuto: sparisce. */
-@media (max-width: 1199px) {
-  .sezione-vista::before { display: none; }
+/* Sotto i 1100px non c'è più spazio per una tavola accanto al testo: se
+   restasse com'è, finirebbe sotto le parole. Ma sparire lasciava la
+   pagina vuota — ed è quello che si vede aprendo l'app in una finestra
+   stretta o nel pannello di un editor.
+
+   Quindi cambia ruolo invece di sparire: da tavola a destra diventa
+   atmosfera su tutta la pagina, velata al punto da leggersi come colore
+   del fondo e non come immagine. Il testo ci passa sopra perché a 0.14
+   di opacità sopra il fondo scuro il contrasto non si muove. */
+@media (max-width: 1099px) {
+  .sezione-vista::before {
+    inset: 0; width: auto;
+    background: var(--atmosfera) center / cover no-repeat;
+    opacity: 0.14;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%);
+  }
 }
 
 @media (hover: none) and (pointer: coarse) {
