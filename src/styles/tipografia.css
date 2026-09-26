@@ -681,21 +681,29 @@ html { scroll-behavior: smooth; }
 
 .sezione-vista::before {
   content: '';
-  /* Il livello non è più tutta la pagina: è largo quanto l'immagine e
-     incollato al bordo destro. Così «contain» la mostra intera — mai
-     tagliata — e la maschera, misurata sul livello, cade sull'immagine
-     e non sul vuoto. 71vh è l'altezza piena moltiplicata per le
-     proporzioni dell'originale (1131 × 1600); il tetto in vw evita che
-     su schermi molto alti si mangi la colonna del testo. */
-  position: fixed; inset: 0 0 0 auto; width: min(44vw, 71vh); z-index: -1;
+  /* Il livello non è la pagina: è largo quanto l'immagine e incollato al
+     bordo destro, e «contain» la mostra intera — mai tagliata.
+
+     Sborda di 4vh sopra e sotto. Non è un ritaglio: quella fascia la
+     maschera la dissolve comunque, e in cambio l'immagine può essere
+     più larga, così la sfumatura a sinistra ha spazio per essere lunga
+     e dolce invece di spegnersi di colpo.
+
+     La larghezza è il minore fra due vincoli: 76vh sono le proporzioni
+     dell'originale (1131 × 1600) sull'altezza sbordata, e
+     100vw − 760px è lo spazio che resta libero a destra della colonna
+     del testo. Il secondo vincolo è ciò che impedisce all'immagine di
+     arrivare sotto le parole su una finestra stretta. */
+  position: fixed; inset: -4vh 0 -4vh auto; z-index: -1;
+  width: min(calc(100vw - 760px), 76vh);
   background: var(--atmosfera) right center / contain no-repeat;
   opacity: 0.88;
   -webkit-mask-image:
-    linear-gradient(to right, transparent 0%, rgba(0,0,0,0.55) 9%, #000 20%),
-    linear-gradient(to bottom, transparent 0%, #000 4%, #000 96%, transparent 100%);
+    linear-gradient(to right, transparent 0%, rgba(0,0,0,0.28) 11%, rgba(0,0,0,0.72) 25%, #000 39%),
+    linear-gradient(to bottom, transparent 0%, #000 7%, #000 93%, transparent 100%);
   mask-image:
-    linear-gradient(to right, transparent 0%, rgba(0,0,0,0.55) 9%, #000 20%),
-    linear-gradient(to bottom, transparent 0%, #000 4%, #000 96%, transparent 100%);
+    linear-gradient(to right, transparent 0%, rgba(0,0,0,0.28) 11%, rgba(0,0,0,0.72) 25%, #000 39%),
+    linear-gradient(to bottom, transparent 0%, #000 7%, #000 93%, transparent 100%);
   -webkit-mask-composite: source-in;
   mask-composite: intersect;
   pointer-events: none;
