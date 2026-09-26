@@ -106,3 +106,16 @@
 /* Il contenuto resta centrato: lo sfondo ora è un'ambientazione a tutta
    pagina, non una figura che occupa la destra, quindi non c'è niente da
    cui scostarsi. */
+
+/* Da 1100px in su la tavola occupa la destra: il contenuto si ancora a
+   sinistra e si ferma ben prima che la carta cominci a schiarirsi.
+   La dissolvenza della tavola parte al 52% della finestra; il contenuto
+   arriva al 43%. Quei nove punti di scarto sono il margine che tiene il
+   testo fuori dalla luce. */
+@media (min-width: 1101px) {
+  .gs { max-width: 1240px; }
+  .gs > * { max-width: 560px; margin-left: 0; margin-right: auto; width: 100%; }
+  .gs__head, .gs__head h2, .gs__stato { text-align: left; }
+  .gs__sub { margin-left: 0; margin-right: 0; max-width: 52ch; }
+  .gs__stato, .gs-partite { justify-content: flex-start; }
+}

@@ -591,3 +591,73 @@ html { scroll-behavior: smooth; }
 @media (hover: none) and (pointer: coarse) {
   .sezione-atmosfera::before { position: absolute; }
 }
+
+/* ============================================================
+   LA TAVOLA — un'illustrazione su carta, posata sulla pagina
+
+   Certe illustrazioni di Eterea sono acquerelli su carta: inchiostro
+   scuro su crema, cioè l'esatto contrario di questa interfaccia. Usarle
+   come sfondo velato non funziona in nessuno dei due modi — se si vela
+   abbastanza da non avere un rettangolo chiaro, l'inchiostro scuro
+   sprofonda e la figura sparisce; se si vela poco, resta un rettangolo.
+   E scontornarle non si può: nel disegno di Arkhavel il vortice ha la
+   stessa luminanza della carta (227 contro 229), quindi ogni ritaglio
+   gli mangia l'alone.
+
+   Allora la carta non si combatte: si mostra. La tavola resta quello che
+   è, un dipinto posato sulla pagina, e i suoi bordi si dissolvono invece
+   di tagliare. Su un fondo scuro una superficie chiara è il punto più
+   forte che esista: l'occhio ci va per primo, e questa è la gerarchia.
+   Perciò sta a destra, dove il contenuto non arriva mai.
+   ============================================================ */
+.sezione-tavola { position: relative; isolation: isolate; }
+
+/* L'alone caldo sotto la tavola: fa sembrare la carta illuminata invece
+   che incollata, e raccorda la dissolvenza al fondo della pagina. */
+.sezione-tavola::before {
+  content: '';
+  position: fixed; inset: 0; z-index: -2;
+  background:
+    radial-gradient(58% 62% at 78% 46%, rgba(232, 214, 186, 0.10), transparent 68%),
+    var(--bg);
+  pointer-events: none;
+}
+
+.sezione-tavola::after {
+  content: '';
+  position: fixed; inset: 0; z-index: -1;
+  background: var(--tavola) right 2% center / auto 78% no-repeat;
+  /* La gerarchia: la pagina serve a gestire le schede, e la tavola è
+     accompagnamento. A piena forza il crema arriva a 214 su un fondo a
+     22 e l'occhio ci va per primo, scavalcando il contenuto. A 0,70
+     scende a 175: si vede, si riconosce, e non comanda più. */
+  opacity: 0.70;
+  /* La dissolvenza cade sulla tavola, non sulla finestra: l'immagine sta
+     nell'ultimo 45% della larghezza, quindi la sfumatura parte da lì. */
+  /* Le due dissolvenze vanno calibrate sui bordi della TAVOLA, non della
+     finestra. Alta il 78% e centrata, la carta occupa in verticale dall'11%
+     all'89%: una sfumatura che finiva al 16% arrivava al suo bordo già
+     aperta a due terzi, ed era quello lo scalino che si vedeva. */
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 50%, #000 76%),
+    linear-gradient(to bottom, transparent 10%, #000 30%, #000 72%, transparent 90%);
+  mask-image:
+    linear-gradient(to right, transparent 50%, #000 76%),
+    linear-gradient(to bottom, transparent 10%, #000 30%, #000 72%, transparent 90%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+  pointer-events: none;
+}
+
+/* Sotto i 1100px il contenuto passerebbe sopra la tavola: sparisce, e
+   resta solo l'alone caldo a dare atmosfera. */
+@media (max-width: 1100px) {
+  .sezione-tavola::after { display: none; }
+  .sezione-tavola::before {
+    background: radial-gradient(90% 40% at 50% 0%, rgba(232,214,186,0.07), transparent 70%), var(--bg);
+  }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .sezione-tavola::before, .sezione-tavola::after { position: absolute; }
+}
