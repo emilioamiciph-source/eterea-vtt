@@ -1,0 +1,76 @@
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;mso-hide:all;">
+  Conferma l'indirizzo e il tuo posto al tavolo è pronto.
+  &#8199;&#65279;&#8199;&#65279;&#8199;&#65279;&#8199;&#65279;&#8199;&#65279;&#8199;&#65279;&#8199;&#65279;&#8199;&#65279;
+</div>
+
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#0E0A1A" style="margin:0;padding:24px 12px;background:#0E0A1A;">
+ <tr><td align="center">
+  <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" bgcolor="#1B1230" style="width:100%;max-width:600px;background:#1B1230;border:1px solid #322A45;border-radius:16px;overflow:hidden;">
+
+   <!-- fascia illustrata: decorativa, alt vuoto perche' non porta informazione -->
+   <tr><td style="padding:0;line-height:0;">
+     <img src="https://tavolo.etereagdr.com/mail/eterea-banner.jpg"
+          width="600" height="210" alt=""
+          style="display:block;width:100%;max-width:600px;height:auto;border:0;">
+   </td></tr>
+
+   <!-- marchio -->
+   <tr><td align="center" style="padding:28px 32px 0;">
+     <img src="https://tavolo.etereagdr.com/mail/eterea-logo.png"
+          width="220" height="125" alt="Eterea"
+          style="display:block;margin:0 auto;width:220px;height:125px;border:0;font-family:'Cinzel','Trajan Pro',Georgia,serif;font-size:28px;line-height:1.2;letter-spacing:4px;color:#FFFFFF;">
+   </td></tr>
+
+   <tr><td align="center" style="padding:10px 32px 0;">
+     <p style="margin:0;font-family:'Cinzel','Trajan Pro',Georgia,serif;font-size:13px;letter-spacing:3px;text-transform:uppercase;color:#B9A4E3;">Connection</p>
+     <h1 style="margin:12px 0 0;font-family:'Cinzel','Trajan Pro',Georgia,serif;font-size:26px;line-height:1.3;font-weight:normal;color:#FFFFFF;">
+       Il portale per una nuova avventura ad Agar
+     </h1>
+   </td></tr>
+
+   <tr><td style="padding:18px 32px 0;">
+     <p style="margin:0;font-family:'Inter',-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:15px;line-height:1.65;color:#CCCCCC;">
+       Ciao {{ .Data.display_name }}, il tuo posto al tavolo è quasi pronto.
+       Manca una conferma: serve a sapere che <strong style="color:#FFFFFF;">{{ .Email }}</strong>
+       è davvero il tuo indirizzo.
+     </p>
+   </td></tr>
+
+   <!-- pulsante: la versione VML e' per Outlook, che ignora il border-radius -->
+   <tr><td align="center" style="padding:28px 32px 4px;">
+     <!--[if mso]>
+     <v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word"
+                  href="{{ .ConfirmationURL }}" style="height:50px;v-text-anchor:middle;width:230px;"
+                  arcsize="50%" stroke="f" fillcolor="#5B3FA0">
+       <w:anchorlock/>
+       <center style="color:#FFFFFF;font-family:Arial,sans-serif;font-size:16px;">Conferma ed entra</center>
+     </v:roundrect>
+     <![endif]-->
+     <!--[if !mso]><!-->
+     <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+      <tr><td align="center" bgcolor="#5B3FA0" style="border-radius:999px;">
+        <a href="{{ .ConfirmationURL }}"
+           style="display:inline-block;padding:15px 34px;font-family:'Inter',-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:16px;color:#FFFFFF;text-decoration:none;letter-spacing:.03em;">
+          Conferma ed entra
+        </a>
+      </td></tr>
+     </table>
+     <!--<![endif]-->
+   </td></tr>
+
+   <tr><td style="padding:20px 32px 0;">
+     <p style="margin:0;font-family:'Inter',-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:13px;line-height:1.6;color:#CCCCCC;">
+       Se il pulsante non funziona, copia questo indirizzo nel browser:<br>
+       <a href="{{ .ConfirmationURL }}" style="color:#B9A4E3;word-break:break-all;">{{ .ConfirmationURL }}</a>
+     </p>
+   </td></tr>
+
+   <tr><td style="padding:24px 32px 30px;">
+     <p style="margin:0;padding-top:18px;border-top:1px solid #322A45;font-family:'Inter',-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:12px;line-height:1.6;color:#CCCCCC;">
+       Se non hai chiesto tu questo accesso, ignora pure questa mail: senza la conferma non viene creato nulla.
+     </p>
+   </td></tr>
+
+  </table>
+ </td></tr>
+</table>
