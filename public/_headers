@@ -33,3 +33,9 @@
   Cache-Control: public, max-age=604800
 /icons/*
   Cache-Control: public, max-age=2592000
+
+# Le immagini delle mail: le scaricano i client di posta (e i proxy di
+# Gmail e Apple) ogni volta che qualcuno apre una mail. Nome fisso, e il
+# logo è già stato sostituito una volta: una settimana, come le schede.
+/mail/*
+  Cache-Control: public, max-age=604800
