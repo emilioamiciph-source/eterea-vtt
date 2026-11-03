@@ -33,6 +33,8 @@ async function chiedi(percorso, opzioni = {}) {
 
 const cache = (r) => r.headers.get('cache-control') ?? '(nessuna)';
 const tipo = (r) => r.headers.get('content-type') ?? '(nessuno)';
+/** «no-cache» e «max-age=0, must-revalidate» dicono la stessa cosa. */
+const fresco = (r) => /no-cache|max-age=0/.test(cache(r));
 const scriptPrincipale = (html) => html.match(/assets\/index-[\w-]+\.js/)?.[0] ?? null;
 
 console.log(`\nVerifica di ${SITO.href}\n`);
@@ -76,10 +78,10 @@ try {
   html = await pagina.text();
   nota(`risponde: ${pagina.headers.get('server') ?? '(server senza nome)'}`);
   controlla(pagina.status === 200 && html.includes('id="root"'), 'la pagina si apre', `stato ${pagina.status}`);
-  controlla(cache(pagina).includes('no-cache'), 'index.html si ricontrolla ogni volta', cache(pagina));
+  controlla(fresco(pagina), 'index.html si ricontrolla ogni volta', cache(pagina));
 
   const sw = await chiedi('sw.js');
-  controlla(sw.status === 200 && cache(sw).includes('no-cache'), 'sw.js si ricontrolla ogni volta', `stato ${sw.status}, ${cache(sw)}`);
+  controlla(sw.status === 200 && fresco(sw), 'sw.js si ricontrolla ogni volta', `stato ${sw.status}, ${cache(sw)}`);
 
   const principale = scriptPrincipale(html);
   if (principale) {
