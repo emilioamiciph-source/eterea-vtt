@@ -31,5 +31,5 @@
   Cache-Control: public, max-age=2592000
 /schede/*
   Cache-Control: public, max-age=604800
-/icons/*
+/icone/*
   Cache-Control: public, max-age=2592000

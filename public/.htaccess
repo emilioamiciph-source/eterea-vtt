@@ -1,0 +1,72 @@
+# ============================================================
+#  Come Apache serve Eterea VTT sull'hosting Register.
+#
+#  Fa il lavoro che su Netlify faceva public/_headers, con le stesse
+#  due categorie. Quello che ha l'impronta del contenuto nel nome — i
+#  file in assets/, che Vite rinomina a ogni modifica — non può mai
+#  essere sbagliato: si tiene per un anno. Quello che ha sempre lo
+#  stesso nome deve poter cambiare sotto i piedi, e allora si
+#  ricontrolla ogni volta.
+#
+#  index.html e sw.js sono i due che DEVONO restare freschi: sono loro
+#  a dire quali sono i file dell'ultima versione. Se il browser si
+#  tenesse un index.html vecchio continuerebbe a chiedere il codice
+#  vecchio, e la pubblicazione non arriverebbe mai.
+#
+#  Ogni blocco sta dentro <IfModule>. Su un hosting condiviso non si
+#  sceglie quali moduli sono accesi, e una direttiva sconosciuta in
+#  questo file non fa saltare una regola: fa rispondere 500 a tutto il
+#  sito. Per la stessa ragione qui non ci sono Options né
+#  DirectoryIndex, che molti hosting non lasciano toccare.
+#
+#  Niente riscritture: l'applicazione usa gli indirizzi col cancelletto
+#  (/#/partite), quindi il server serve sempre e solo index.html.
+#
+#  Le icone stanno in icone/ e non in icons/: molti Apache riservano
+#  /icons/ alle immagini dei propri elenchi di cartelle, e la nostra
+#  sparirebbe dietro la loro. Il favicon e l'icona d'installazione
+#  risponderebbero 404 senza che niente nel progetto sia sbagliato.
+# ============================================================
+
+# Tipi che un Apache non aggiornato può non conoscere. Senza, il
+# manifest arriva come testo e il telefono non propone l'installazione.
+<IfModule mod_mime.c>
+  AddType application/manifest+json .webmanifest
+  AddType image/webp .webp
+  AddType audio/mp4 .m4a
+</IfModule>
+
+# Compressione. Netlify la faceva da sé; qui va chiesta, e sul
+# javascript dell'app vale due terzi del peso.
+<IfModule mod_deflate.c>
+  <IfModule mod_filter.c>
+    AddOutputFilterByType DEFLATE text/html text/css text/plain text/javascript application/javascript application/json application/manifest+json image/svg+xml
+  </IfModule>
+</IfModule>
+
+# Quale regola vale, a seconda dell'indirizzo chiesto. «/» conta come
+# index.html: è quello che arriva quando si apre il sito.
+<IfModule mod_setenvif.c>
+  SetEnvIf Request_URI "^/(index\.html|sw\.js)?$" eterea_fresco
+  SetEnvIf Request_URI "^/assets/" eterea_anno
+  SetEnvIf Request_URI "^/(mappe|musiche|icone)/" eterea_mese
+  SetEnvIf Request_URI "^/schede/" eterea_settimana
+</IfModule>
+
+<IfModule mod_headers.c>
+  # Nome con impronta: non cambia mai a parità di contenuto
+  Header set Cache-Control "public, max-age=31536000, immutable" env=eterea_anno
+
+  # Immagini e suoni: nome fisso, ma cambiano una volta ogni tanto.
+  # Un mese di cache e nessuno riscarica quattro mega di musica per
+  # aprire il tavolo la seconda volta.
+  Header set Cache-Control "public, max-age=2592000" env=eterea_mese
+  Header set Cache-Control "public, max-age=604800" env=eterea_settimana
+
+  # Le due che devono restare fresche: per nome di file, che vale
+  # anche quando Apache serve index.html al posto di «/».
+  Header set Cache-Control "no-cache" env=eterea_fresco
+  <FilesMatch "^(index\.html|sw\.js)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>

@@ -10,9 +10,9 @@
    online. Da qui in avanti la cache non può più mascherare un
    aggiornamento.
    ============================================================ */
-const VERSIONE = 'eterea-v4';
+const VERSIONE = 'eterea-v5';
 const GUSCIO = ['./', './index.html', './manifest.webmanifest',
-                './icons/icona-192.png', './icons/icona-512.png'];
+                './icone/icona-192.png', './icone/icona-512.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(

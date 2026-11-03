@@ -2,6 +2,15 @@
 <html lang="it" data-mode="mondo">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      // Da http a https. Netlify lo faceva da sé; sull'hosting Register lo
+      // fa la pagina, che non rischia di rimandarsi all'infinito come una
+      // regola del server dietro un proxy. Solo sul dominio vero: in rete
+      // locale, dal telefono, si prova in http.
+      if (location.protocol === 'http:' && /(^|\.)etereagdr\.com$/.test(location.hostname)) {
+        location.replace('https:' + location.href.slice(5));
+      }
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#0a0714" />
     <meta name="description" content="Il tavolo virtuale di Eterea: schede, dadi, compendio, combattimento e mappa." />
@@ -25,8 +34,8 @@
     <meta name="twitter:image" content="https://tavolo.etereagdr.com/social/anteprima.jpg" />
     <!-- installazione su telefono -->
     <link rel="manifest" href="./manifest.webmanifest" />
-    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
-    <link rel="icon" type="image/png" href="./icons/icona-192.png" />
+    <link rel="apple-touch-icon" href="./icone/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" href="./icone/icona-192.png" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />

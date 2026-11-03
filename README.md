@@ -7,6 +7,7 @@ Narratore e giocatori stanno sulla stessa partita in tempo reale.
 - **Applicazione** — React 18, TypeScript, Vite, Zustand, React Router (HashRouter)
 - **Server** — Supabase: database, accesso, tempo reale, archivio file
 - **Sito** — `etereagdr.com` è il sito WordPress; l'applicazione vive su un sottodominio
+  dello stesso hosting Register
 
 **In linea:** https://tavolo.etereagdr.com &nbsp;·&nbsp; **Codice:** [emilioamiciph-source/eterea-vtt](https://github.com/emilioamiciph-source/eterea-vtt)
 
@@ -30,7 +31,7 @@ Sono due mestieri diversi e da settembre 2026 sono davvero separate.
 | esce in | `dist/` | `dist-online/` |
 | forma | un solo `index.html` | HTML + file con impronta |
 | immagini | dentro l'HTML | file a parte |
-| a cosa serve | doppio clic, senza rete | il sito su Netlify |
+| a cosa serve | doppio clic, senza rete | il sito, sull'hosting Register |
 
 Il file unico si manda per posta e funziona ovunque; online sarebbe un
 peso morto, perché un HTML deve restare sempre fresco e il browser se lo
@@ -38,17 +39,34 @@ riscaricherebbe intero a ogni apertura. La versione online emette invece
 file il cui nome porta l'impronta del contenuto: si tengono in cache per
 un anno, e la seconda apertura è quasi immediata.
 
-Le regole di cache stanno in [`public/_headers`](public/_headers).
+Le regole di cache stanno in [`public/.htaccess`](public/.htaccess).
 
 ## Pubblicare
 
+Il sito sta sull'hosting Register, accanto a WordPress: `tavolo` è la
+cartella del sottodominio, servita da Apache. Si pubblica a mano, quando
+c'è qualcosa da far vedere: un push su `main` non pubblica niente.
+
+Da GitHub, anche dal telefono: scheda **Actions → Pubblica → Run
+workflow**. Compila, carica via FTP e poi controlla il sito dal vivo.
+
+Da questo computer:
+
 ```bash
-git push
+cp .env.pubblica.example .env.pubblica   # una volta, con le credenziali FTP
+npm run pubblica                         # compila e carica
+npm run verifica                         # guarda il sito come un giocatore
 ```
 
-Netlify è agganciato al ramo `main`: a ogni invio ricompila e pubblica da
-sé, leggendo comando e cartella da [`netlify.toml`](netlify.toml). La
-cartella è **`dist-online/`**, mai `dist/`.
+`npm run pubblica:prova` si collega e controlla la cartella senza caricare
+niente. Lo script carica `index.html` per ultimo, così chi apre il sito
+durante il caricamento riceve ancora la versione precedente intera, e si
+rifiuta di caricare dove trova WordPress. Le credenziali stanno in
+`.env.pubblica`, che git ignora, e per GitHub nei segreti del repository.
+
+Le regole di cache e la compressione stanno in
+[`public/.htaccess`](public/.htaccess). La cartella è **`dist-online/`**,
+mai `dist/`.
 
 La configurazione della versione online sta in
 [`.env.online`](.env.online), versionato: indirizzo del progetto Supabase
@@ -105,4 +123,4 @@ audit di quanto il codice le rispetta davvero.
 
 ---
 
-Pubblicato da Netlify a ogni `git push` sul ramo `main`.
+Pubblicato a mano sull'hosting Register, quando c'è qualcosa da far vedere.

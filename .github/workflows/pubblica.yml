@@ -1,0 +1,79 @@
+# ============================================================
+#  Pubblica la versione online sull'hosting Register.
+#
+#  Si lancia a mano, mai da solo: scheda Actions → «Pubblica» → Run
+#  workflow, anche dal telefono. Un push su main non pubblica niente,
+#  come da settembre: la pubblicazione resta una decisione.
+#
+#  Le credenziali FTP stanno nei segreti del repository (Settings →
+#  Secrets and variables → Actions) con gli stessi nomi di
+#  .env.pubblica.example. Arrivano solo ai due passaggi che parlano col
+#  server, non all'installazione delle dipendenze: uno script di
+#  installazione di un pacchetto qualsiasi non deve poterle leggere.
+# ============================================================
+name: Pubblica
+
+on:
+  workflow_dispatch:
+    inputs:
+      cosa:
+        description: Che cosa fare
+        type: choice
+        default: pubblica e verifica
+        options:
+          - pubblica e verifica
+          - prova il collegamento FTP
+          - solo verifica
+
+# Due pubblicazioni insieme si pesterebbero i piedi sul server.
+concurrency:
+  group: pubblica
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  pubblica:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      # Anche per la sola verifica: serve a dire se online c'è proprio
+      # la versione di main.
+      - name: Compila la versione online
+        run: npm run build:online
+
+      - name: Prova il collegamento
+        if: inputs.cosa == 'prova il collegamento FTP'
+        run: node scripts/pubblica.js --prova
+        env:
+          FTP_HOST: ${{ secrets.FTP_HOST }}
+          FTP_USER: ${{ secrets.FTP_USER }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_DIR: ${{ secrets.FTP_DIR }}
+          FTP_PORT: ${{ secrets.FTP_PORT }}
+          FTP_SECURE: ${{ secrets.FTP_SECURE }}
+
+      - name: Carica sul server
+        if: inputs.cosa == 'pubblica e verifica'
+        run: node scripts/pubblica.js
+        env:
+          FTP_HOST: ${{ secrets.FTP_HOST }}
+          FTP_USER: ${{ secrets.FTP_USER }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_DIR: ${{ secrets.FTP_DIR }}
+          FTP_PORT: ${{ secrets.FTP_PORT }}
+          FTP_SECURE: ${{ secrets.FTP_SECURE }}
+
+      - name: Verifica il sito
+        if: inputs.cosa != 'prova il collegamento FTP'
+        run: node scripts/verifica-online.js
