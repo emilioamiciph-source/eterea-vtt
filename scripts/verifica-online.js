@@ -46,6 +46,9 @@ if (cname.length) nota(`${host} → ${cname.join(', ')}`);
 if (ip.length) nota(`${host} → ${ip.map((a) => a.address).join(', ')}`);
 else male(`${host} non risolve a niente`);
 if (cname.some((c) => c.includes('netlify'))) nota('punta ancora a Netlify');
+const dominio = host.split('.').slice(-2).join('.');
+const ns = await dns.resolveNs(dominio).catch(() => []);
+if (ns.length) nota(`il DNS di ${dominio} lo gestisce ${ns.join(', ')}`);
 
 // ── certificato ──────────────────────────────────────────────
 
