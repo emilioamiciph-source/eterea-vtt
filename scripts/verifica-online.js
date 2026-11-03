@@ -72,6 +72,11 @@ await new Promise((fatto) => {
 // ── la pagina e le regole di cache ───────────────────────────
 
 console.log('\nRisposte');
+const inChiaro = await fetch(`http://${host}/`, { redirect: 'manual' }).catch(() => null);
+if (inChiaro) {
+  const dove = inChiaro.headers.get('location');
+  nota(`http:// risponde ${inChiaro.status} da ${inChiaro.headers.get('server') ?? '(server senza nome)'}${dove ? ` → ${dove}` : ''}`);
+}
 let html = '';
 try {
   const pagina = await chiedi('./');
@@ -112,8 +117,6 @@ try {
   const htaccess = await chiedi('.htaccess');
   controlla(htaccess.status !== 200, '.htaccess non si legge da fuori', `stato ${htaccess.status}`);
 
-  const inChiaro = await fetch(`http://${host}/`, { redirect: 'manual' }).catch(() => null);
-  if (inChiaro) nota(`http:// risponde ${inChiaro.status}${inChiaro.headers.get('location') ? ` → ${inChiaro.headers.get('location')}` : ' (la pagina stessa passa a https)'}`);
 } catch (e) {
   male(`il sito non risponde — ${e.cause?.message ?? e.message}`);
 }

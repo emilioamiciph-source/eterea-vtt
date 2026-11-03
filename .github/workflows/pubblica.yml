@@ -24,6 +24,10 @@ on:
           - pubblica e verifica
           - prova il collegamento FTP
           - solo verifica
+      sito:
+        description: Indirizzo da verificare
+        type: string
+        default: https://tavolo.etereagdr.com/
 
 # Due pubblicazioni insieme si pesterebbero i piedi sul server.
 concurrency:
@@ -76,4 +80,6 @@ jobs:
 
       - name: Verifica il sito
         if: inputs.cosa != 'prova il collegamento FTP'
-        run: node scripts/verifica-online.js
+        run: node scripts/verifica-online.js "$SITO"
+        env:
+          SITO: ${{ inputs.sito }}
