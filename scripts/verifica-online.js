@@ -56,12 +56,16 @@ if (ns.length) nota(`il DNS di ${dominio} lo gestisce ${ns.join(', ')}`);
 
 console.log('\nCertificato');
 await new Promise((fatto) => {
-  const s = tls.connect({ host, port: Number(SITO.port) || 443, servername: host, timeout: 15_000 }, () => {
+  // Si accetta qualsiasi certificato solo per poterlo guardare: su questo
+  // collegamento non passa niente, e il giudizio lo dà il controllo sotto.
+  const s = tls.connect({ host, port: Number(SITO.port) || 443, servername: host, timeout: 15_000, rejectUnauthorized: false }, () => {
     const c = s.getPeerCertificate();
     const scade = new Date(c.valid_to);
     const giorni = Math.round((scade - Date.now()) / 86_400_000);
-    controlla(s.authorized, `valido per ${host}`, s.authorizationError);
-    nota(`emesso da ${c.issuer?.O ?? c.issuer?.CN ?? '?'}, scade fra ${giorni} giorni`);
+    const nome = tls.checkServerIdentity(host, c);
+    controlla(s.authorized && !nome, `valido per ${host}`, nome?.message ?? s.authorizationError);
+    const intestato = (c.subjectaltname ?? `CN=${c.subject?.CN}`).replaceAll('DNS:', '').split(', ').slice(0, 4).join(', ');
+    nota(`intestato a ${intestato}; emesso da ${c.issuer?.O ?? c.issuer?.CN ?? '?'}, scade fra ${giorni} giorni`);
     s.end();
     fatto();
   });
