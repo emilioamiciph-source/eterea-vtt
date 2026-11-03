@@ -5,6 +5,9 @@
 
        npm run pubblica          compila e carica
        npm run pubblica:prova    si collega e guarda, senza caricare niente
+       node scripts/pubblica.js --rimando
+                                 carica vecchio-indirizzo/ su tavolo, che
+                                 da lì rimanda a connection.etereagdr.com
 
    La stessa cosa si fa da GitHub, senza questo computer: scheda
    Actions → «Pubblica» → Run workflow.
@@ -24,7 +27,14 @@ import { Client } from 'basic-ftp';
 import { existsSync, readdirSync, statSync } from 'node:fs';
 import { join, posix } from 'node:path';
 
-const CARTELLA = 'dist-online';
+const opzioni = new Set(process.argv.slice(2));
+const PROVA = opzioni.has('--prova');
+const TUTTO = opzioni.has('--tutto');      // ricarica anche i file già a posto
+const PULISCI = opzioni.has('--pulisci');  // toglie da assets/ i file di versioni vecchie
+const RIMANDO = opzioni.has('--rimando');  // il rimando da tavolo.etereagdr.com
+
+const CARTELLA = RIMANDO ? 'vecchio-indirizzo' : 'dist-online';
+const VARIABILE_CARTELLA = RIMANDO ? 'FTP_DIR_TAVOLO' : 'FTP_DIR';
 
 /** Caricati per ultimi, in quest'ordine: sono loro a dire quale
  *  versione è quella buona. */
@@ -37,11 +47,6 @@ const DA_NON_CARICARE = new Set(['_headers', '.DS_Store']);
  *  del tavolo: è WordPress, oppure la radice dell'hosting. */
 const SEGNI_DI_WORDPRESS = ['wp-config.php', 'wp-content', 'wp-admin', 'wp-includes'];
 const SEGNI_DI_RADICE = ['www', 'public_html', 'httpdocs'];
-
-const opzioni = new Set(process.argv.slice(2));
-const PROVA = opzioni.has('--prova');
-const TUTTO = opzioni.has('--tutto');      // ricarica anche i file già a posto
-const PULISCI = opzioni.has('--pulisci');  // toglie da assets/ i file di versioni vecchie
 
 function esci(messaggio) {
   console.error(`\n✗ ${messaggio}\n`);
@@ -57,7 +62,7 @@ if (existsSync('.env.pubblica')) {
   process.loadEnvFile('.env.pubblica');
 }
 
-const MANCANTI = ['FTP_HOST', 'FTP_USER', 'FTP_PASSWORD', 'FTP_DIR'].filter((k) => !process.env[k]);
+const MANCANTI = ['FTP_HOST', 'FTP_USER', 'FTP_PASSWORD', VARIABILE_CARTELLA].filter((k) => !process.env[k]);
 if (MANCANTI.length) {
   esci(`Mancano ${MANCANTI.join(', ')}.\n  In locale: copia .env.pubblica.example in .env.pubblica e riempilo.\n  Su GitHub: Settings → Secrets and variables → Actions.`);
 }
@@ -137,10 +142,10 @@ try {
   const iniziale = await client.pwd();
 
   try {
-    await client.cd(process.env.FTP_DIR);
+    await client.cd(process.env[VARIABILE_CARTELLA]);
   } catch {
     const voci = [...(await contenuto(iniziale)).keys()].join(', ') || '(vuota)';
-    esci(`La cartella «${process.env.FTP_DIR}» non c'è.\n  Nella cartella iniziale dell'FTP (${iniziale}) ci sono: ${voci}\n  Il sottodominio tavolo, creato dal pannello Register, dovrebbe avere la sua.`);
+    esci(`La cartella «${process.env[VARIABILE_CARTELLA]}» (${VARIABILE_CARTELLA}) non c'è.\n  Nella cartella iniziale dell'FTP (${iniziale}) ci sono: ${voci}\n  Ogni sottodominio creato dal pannello Register ha la sua: va indicata quella.`);
   }
   const radice = await client.pwd();
   const presenti = await contenuto(radice);

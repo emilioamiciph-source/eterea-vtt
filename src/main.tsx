@@ -4,6 +4,7 @@ import { HashRouter } from 'react-router-dom';
 import { AuthProvider } from './auth/AuthProvider';
 import { App } from './App';
 import { sbloccaSuoni } from './lib/suoni';
+import { trasloca } from './lib/trasloco';
 import './styles/global.css';
 import './styles/tipografia.css';  // la gerarchia dei testi
 import './styles/vetro.css';       // il materiale delle superfici, per ultimo
@@ -21,3 +22,7 @@ createRoot(document.getElementById('root')!).render(
     </HashRouter>
   </StrictMode>,
 );
+
+/* Sull'indirizzo nuovo, la prima volta, si recupera quello che il
+   browser teneva sotto tavolo.etereagdr.com. */
+trasloca();

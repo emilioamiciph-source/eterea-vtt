@@ -9,7 +9,7 @@ Narratore e giocatori stanno sulla stessa partita in tempo reale.
 - **Sito** — `etereagdr.com` è il sito WordPress; l'applicazione vive su un sottodominio
   dello stesso hosting Register
 
-**In linea:** https://tavolo.etereagdr.com &nbsp;·&nbsp; **Codice:** [emilioamiciph-source/eterea-vtt](https://github.com/emilioamiciph-source/eterea-vtt)
+**In linea:** https://connection.etereagdr.com &nbsp;·&nbsp; **Codice:** [emilioamiciph-source/eterea-vtt](https://github.com/emilioamiciph-source/eterea-vtt)
 
 ## Far partire il progetto
 
@@ -43,8 +43,8 @@ Le regole di cache stanno in [`public/.htaccess`](public/.htaccess).
 
 ## Pubblicare
 
-Il sito sta sull'hosting Register, accanto a WordPress: `tavolo` è la
-cartella del sottodominio, servita da Apache. Si pubblica a mano, quando
+Il sito sta sull'hosting Register, accanto a WordPress: `connection` è
+la cartella del sottodominio, servita da Apache. Si pubblica a mano, quando
 c'è qualcosa da far vedere: un push su `main` non pubblica niente.
 
 Da GitHub, anche dal telefono: scheda **Actions → Pubblica → Run
@@ -67,6 +67,18 @@ rifiuta di caricare dove trova WordPress. Le credenziali stanno in
 Le regole di cache e la compressione stanno in
 [`public/.htaccess`](public/.htaccess). La cartella è **`dist-online/`**,
 mai `dist/`.
+
+### Il vecchio indirizzo
+
+Fino a novembre 2026 il tavolo stava su `tavolo.etereagdr.com`. Quel
+sottodominio ora serve solo [`vecchio-indirizzo/`](vecchio-indirizzo/):
+una pagina che rimanda a `connection` portandosi dietro partita e link di
+Supabase, e un ponte da cui l'app nuova, al primo avvio, recupera quello
+che il browser teneva sotto l'indirizzo vecchio — appunti, note sulla
+mappa, creature, combattimenti ([`src/lib/trasloco.ts`](src/lib/trasloco.ts)).
+Tutti gli altri percorsi rimandano allo stesso file su `connection`, così
+le anteprime già mandate e le immagini delle email restano al loro posto.
+Si carica con *Actions → Pubblica → pubblica il rimando da tavolo*.
 
 La configurazione della versione online sta in
 [`.env.online`](.env.online), versionato: indirizzo del progetto Supabase

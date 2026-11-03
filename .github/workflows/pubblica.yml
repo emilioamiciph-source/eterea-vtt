@@ -24,10 +24,11 @@ on:
           - pubblica e verifica
           - prova il collegamento FTP
           - solo verifica
+          - pubblica il rimando da tavolo
       sito:
         description: Indirizzo da verificare
         type: string
-        default: https://tavolo.etereagdr.com/
+        default: https://connection.etereagdr.com/
 
 # Due pubblicazioni insieme si pesterebbero i piedi sul server.
 concurrency:
@@ -75,6 +76,19 @@ jobs:
           FTP_USER: ${{ secrets.FTP_USER }}
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
           FTP_DIR: ${{ secrets.FTP_DIR }}
+          FTP_PORT: ${{ secrets.FTP_PORT }}
+          FTP_SECURE: ${{ secrets.FTP_SECURE }}
+
+      # Una volta sola, quando tavolo.etereagdr.com passa sull'hosting:
+      # da lì in poi rimanda al tavolo nuovo e gli passa i dati.
+      - name: Carica il rimando da tavolo
+        if: inputs.cosa == 'pubblica il rimando da tavolo'
+        run: node scripts/pubblica.js --rimando
+        env:
+          FTP_HOST: ${{ secrets.FTP_HOST }}
+          FTP_USER: ${{ secrets.FTP_USER }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_DIR_TAVOLO: ${{ secrets.FTP_DIR_TAVOLO }}
           FTP_PORT: ${{ secrets.FTP_PORT }}
           FTP_SECURE: ${{ secrets.FTP_SECURE }}
 

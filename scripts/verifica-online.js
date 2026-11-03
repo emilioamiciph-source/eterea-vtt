@@ -14,7 +14,7 @@ import { promises as dns } from 'node:dns';
 import { existsSync, readFileSync } from 'node:fs';
 import tls from 'node:tls';
 
-const SITO = new URL(process.argv[2] ?? 'https://tavolo.etereagdr.com/');
+const SITO = new URL(process.argv[2] || 'https://connection.etereagdr.com/');
 const host = SITO.hostname;
 
 let errori = 0;
@@ -123,6 +123,26 @@ try {
 
 } catch (e) {
   male(`il sito non risponde — ${e.cause?.message ?? e.message}`);
+}
+
+// ── il vecchio indirizzo ─────────────────────────────────────
+// Solo informazioni: finché tavolo sta su Netlify non rimanda ancora.
+
+if (host === 'connection.etereagdr.com') {
+  console.log('\nVecchio indirizzo');
+  try {
+    const vecchio = await fetch('https://tavolo.etereagdr.com/');
+    const rimanda = (await vecchio.text()).includes("location.replace('https://connection.etereagdr.com'");
+    nota(rimanda ? 'tavolo.etereagdr.com rimanda qui' : `tavolo.etereagdr.com non rimanda ancora qui (risponde ${vecchio.headers.get('server') ?? '?'})`);
+    if (rimanda) {
+      const ponte = await fetch('https://tavolo.etereagdr.com/ponte.html');
+      nota(`ponte per i dati: ${ponte.status === 200 ? 'c\'è' : `manca (stato ${ponte.status})`}`);
+      const anteprima = await fetch('https://tavolo.etereagdr.com/social/anteprima.jpg', { redirect: 'manual' });
+      nota(`le anteprime vecchie rimandano: ${anteprima.headers.get('location') ?? `no (stato ${anteprima.status})`}`);
+    }
+  } catch (e) {
+    nota(`tavolo.etereagdr.com non risponde — ${e.cause?.message ?? e.message}`);
+  }
 }
 
 // ── è la versione compilata qui? ─────────────────────────────

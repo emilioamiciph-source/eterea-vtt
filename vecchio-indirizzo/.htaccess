@@ -1,0 +1,26 @@
+# ============================================================
+#  Il vecchio indirizzo, tavolo.etereagdr.com, sull'hosting Register.
+#
+#  Restano qui solo tre file: la pagina che rimanda (index.html), il
+#  ponte per i dati (ponte.html) e il service worker che spegne quello
+#  vecchio (sw.js). Tutto il resto — l'anteprima dei link già mandati
+#  su WhatsApp, le immagini nelle email di Supabase, le icone —
+#  rimanda per sempre allo stesso percorso sull'indirizzo nuovo.
+#
+#  Come per il tavolo: ogni blocco dentro <IfModule>, perché una
+#  direttiva sconosciuta farebbe rispondere 500 a tutto.
+# ============================================================
+
+<IfModule mod_alias.c>
+  RedirectMatch 301 "^/(?!index\.html$|ponte\.html$|sw\.js$)(.+)$" "https://connection.etereagdr.com/$1"
+</IfModule>
+
+<IfModule mod_headers.c>
+  # Tre file piccoli, che devono poter cambiare: mai dalla cache.
+  Header set Cache-Control "no-cache"
+
+  # Il ponte si lascia aprire solo dentro il tavolo nuovo.
+  <FilesMatch "^ponte\.html$">
+    Header set Content-Security-Policy "frame-ancestors https://connection.etereagdr.com"
+  </FilesMatch>
+</IfModule>

@@ -1,0 +1,37 @@
+<!doctype html>
+<!-- ============================================================
+     Il ponte fra il vecchio indirizzo e il nuovo.
+
+     Il browser tiene appunti, note sulla mappa, creature e
+     combattimenti legati all'indirizzo da cui sono stati salvati.
+     connection.etereagdr.com apre questa pagina di nascosto, la prima
+     volta, e la pagina le passa tutto quello che il browser teneva
+     sotto tavolo.etereagdr.com (src/lib/trasloco.ts fa l'altra metà).
+
+     Il messaggio è indirizzato solo a connection.etereagdr.com: se la
+     pagina la apre chiunque altro, il browser non lo consegna. E la
+     sessione di Supabase (le chiavi sb-…) resta qui: sull'indirizzo
+     nuovo si rientra con email e password.
+     ============================================================ -->
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex" />
+    <title>Eterea — ponte</title>
+    <script>
+      (function () {
+        var dati = {};
+        try {
+          for (var i = 0; i < localStorage.length; i++) {
+            var chiave = localStorage.key(i);
+            if (chiave.indexOf('sb-') !== 0) dati[chiave] = localStorage.getItem(chiave);
+          }
+        } catch (e) { /* memoria non leggibile: si manda quello che c'è, cioè niente */ }
+        if (window.parent !== window) {
+          window.parent.postMessage({ tipo: 'eterea-trasloco', dati: dati }, 'https://connection.etereagdr.com');
+        }
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>

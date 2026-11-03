@@ -1,0 +1,44 @@
+<!doctype html>
+<!-- ============================================================
+     Il vecchio indirizzo del tavolo, tavolo.etereagdr.com.
+
+     Il tavolo ora sta su connection.etereagdr.com. Questa pagina
+     rimanda lì chi arriva da un link vecchio, da un segnalibro o
+     dall'app installata sul telefono, e si porta dietro quello che
+     c'è dopo il cancelletto: la stessa partita, lo stesso punto, e i
+     codici dei link di conferma di Supabase.
+
+     Non si cancella: finché qualcuno ha ancora l'indirizzo vecchio,
+     questa pagina e ponte.html sono il modo in cui i suoi dati
+     arrivano su quello nuovo.
+     ============================================================ -->
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#0a0714" />
+    <link rel="canonical" href="https://connection.etereagdr.com/" />
+    <title>Eterea — il tavolo si è spostato</title>
+    <script>
+      location.replace('https://connection.etereagdr.com' + location.pathname + location.search + location.hash);
+    </script>
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 16px;
+        background: #0a0714;
+        color: #e8e4f0;
+        font: 17px/1.5 system-ui, sans-serif;
+        text-align: center;
+      }
+      a { color: #c9b8ff; }
+    </style>
+  </head>
+  <body>
+    <p>Il tavolo di Eterea ora sta su<br /><a href="https://connection.etereagdr.com/">connection.etereagdr.com</a></p>
+  </body>
+</html>
