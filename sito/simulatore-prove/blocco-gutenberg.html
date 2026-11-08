@@ -1,0 +1,609 @@
+<!--
+  Eterea GDR · Simulatore di prove
+  Da incollare in un blocco «HTML personalizzato» di Gutenberg, pagina «Il gioco».
+  Serve un utente amministratore: con altri ruoli WordPress toglie lo script.
+  Le immagini stanno nella Libreria media: gli indirizzi sono in IMMAGINI, in cima allo script.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=Inter:wght@400;500;600&display=swap">
+
+<div id="eterea-prova" lang="it">
+  <noscript>
+    <p class="etp-ripiego">Il simulatore di prove ha bisogno di JavaScript. Le regole delle prove sono spiegate più in basso, nella sezione del regolamento.</p>
+  </noscript>
+</div>
+
+<style>
+/* ============================================================
+   Tutto vive sotto #eterea-prova: il tema non entra, il blocco non esce.
+   ============================================================ */
+#eterea-prova {
+  --ink: #1D1828;
+  --muted: #4E475C;
+  --line: #CFCBD6;
+  --casella: #F3F2F5;
+  --riga: #DED8EC;
+  --ok: #DCD3EF;
+  --ko: #F1F0F3;
+  --rosso: #C0192B;
+  --serif: 'EB Garamond', Georgia, 'Times New Roman', serif;
+  --sans: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  container-type: inline-size;
+  position: relative;
+  max-width: 820px;
+  margin: 2em auto;
+  color: var(--ink);
+  background-color: #E6E5E2;
+  background-image: var(--etp-carta, none);
+  background-size: cover;
+  background-position: center;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  overflow: hidden;
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.5;
+  text-align: left;
+  -webkit-font-smoothing: antialiased;
+}
+#eterea-prova *, #eterea-prova *::before, #eterea-prova *::after { box-sizing: border-box; }
+#eterea-prova h2, #eterea-prova h3, #eterea-prova p, #eterea-prova ul, #eterea-prova ol,
+#eterea-prova li, #eterea-prova figure, #eterea-prova strong, #eterea-prova span,
+#eterea-prova div, #eterea-prova section, #eterea-prova header {
+  margin: 0; padding: 0; border: 0; list-style: none; background: none; box-shadow: none;
+  text-transform: none; letter-spacing: normal; text-align: inherit; font-family: inherit;
+  font-size: inherit; font-weight: inherit; font-style: normal; line-height: inherit; color: inherit;
+}
+#eterea-prova li::before, #eterea-prova li::marker { content: none; }
+#eterea-prova strong { font-weight: 600; }
+#eterea-prova img { max-width: none; border: 0; border-radius: 0; box-shadow: none; margin: 0; padding: 0; background: none; }
+#eterea-prova button {
+  -webkit-appearance: none; appearance: none; margin: 0; padding: 0; border: 0; background: none;
+  box-shadow: none; text-shadow: none; text-transform: none; letter-spacing: normal; text-decoration: none;
+  font: inherit; color: inherit; line-height: 1.2; width: auto; min-width: 0; min-height: 0; cursor: pointer;
+}
+#eterea-prova button:focus-visible { outline: 2px solid #4B3B7E; outline-offset: 2px; }
+#eterea-prova .etp-vassoio button:focus-visible { outline-color: #EDEAF3; }
+#eterea-prova .etp-vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+#eterea-prova [hidden] { display: none !important; }
+#eterea-prova .etp-ripiego { padding: 32px 44px; color: var(--muted); }
+
+/* ---------- testata ---------- */
+#eterea-prova .etp-testa { position: relative; z-index: 2; display: flex; gap: 12px 20px; align-items: flex-start; justify-content: space-between; padding: 34px 44px 18px; }
+#eterea-prova .etp-marchio { display: flex; gap: 18px; align-items: flex-start; }
+#eterea-prova .etp-marchio img { flex: none; width: 58px; height: auto; margin-top: 2px; }
+#eterea-prova .etp-titolo { font-family: var(--serif); font-weight: 500; font-size: 38px; line-height: 1.05; letter-spacing: .2px; }
+#eterea-prova .etp-intro { margin-top: 8px; font-size: 16px; line-height: 1.5; color: var(--muted); max-width: 54ch; }
+
+/* ---------- pulsanti ---------- */
+#eterea-prova .etp-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 48px; padding: 0 22px; border-radius: 11px; font: 600 16px var(--sans); transition: background-color .15s ease, transform .1s ease; }
+#eterea-prova .etp-btn:active { transform: scale(.98); }
+#eterea-prova .etp-btn:disabled { opacity: .45; cursor: default; transform: none; }
+#eterea-prova .etp-btn--pieno { background: var(--ink); color: #F3F2F5; }
+#eterea-prova .etp-btn--pieno:hover { background: #352D45; }
+#eterea-prova .etp-btn--filo { flex: none; height: 44px; padding: 0 16px; border: 1px solid #BFB9C9; background: rgba(243,242,245,.85); color: var(--ink); font-weight: 500; font-size: 15px; }
+#eterea-prova .etp-btn--filo:hover { background: #FFFFFF; }
+#eterea-prova .etp-btn--lancia { height: 52px; padding: 0 30px; border-radius: 12px; background: #EDEAF3; color: #15111E; font-size: 17px; box-shadow: 0 6px 18px rgba(0,0,0,.35); }
+#eterea-prova .etp-btn--lancia:hover { background: #FFFFFF; }
+#eterea-prova .etp-btn svg { width: 16px; height: 16px; flex: none; }
+/* dopo il lancio il pulsante della testata sparisce, ma tiene il posto: il testo non si sposta */
+#eterea-prova .etp-testa--dopo .etp-btn--filo { visibility: hidden; }
+
+/* ---------- la situazione ---------- */
+#eterea-prova .etp-scena { position: relative; padding: 14px 44px 34px 300px; min-height: calc(var(--fig-h, 560px) - 90px); }
+#eterea-prova .etp-scena--senza-figura { padding-left: 44px; min-height: 0; }
+#eterea-prova .etp-figura { position: absolute; z-index: 1; top: -4px; left: var(--fig-x, -40px); height: var(--fig-h, 560px); width: auto; filter: drop-shadow(0 10px 14px rgba(20,16,30,.34)); pointer-events: none; user-select: none; }
+#eterea-prova .etp-colonna { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 20px; }
+#eterea-prova .etp-chi { display: flex; flex-direction: column; gap: 6px; }
+#eterea-prova .etp-chi-nome { font-size: 14px; color: var(--muted); }
+#eterea-prova .etp-chi-azione { font-family: var(--serif); font-size: 25px; line-height: 1.3; }
+
+#eterea-prova .etp-difficolta { display: flex; align-items: center; gap: 16px; padding: 14px 18px; border-radius: 12px; border: 1px solid var(--line); background: var(--casella); }
+#eterea-prova .etp-gdd { flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 64px; height: 64px; border-radius: 10px; background: var(--ink); color: #F3F2F5; }
+#eterea-prova .etp-gdd span:first-child { font-size: 12px; line-height: 1; opacity: .8; }
+#eterea-prova .etp-gdd span:last-child { font-size: 30px; line-height: 1.05; font-weight: 600; font-variant-numeric: tabular-nums; }
+#eterea-prova .etp-difficolta-nome { font-size: 17px; font-weight: 600; }
+#eterea-prova .etp-difficolta-regola { font-size: 15px; line-height: 1.45; color: var(--muted); }
+#eterea-prova .etp-difficolta-regola strong { color: var(--ink); }
+
+#eterea-prova .etp-punteggi { display: flex; flex-direction: column; gap: 8px; }
+#eterea-prova .etp-etichetta { font-size: 14px; color: var(--muted); }
+#eterea-prova .etp-scheda { display: flex; flex-direction: column; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: var(--casella); }
+#eterea-prova .etp-voce { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 18px; }
+#eterea-prova .etp-voce:first-child { background: var(--riga); }
+#eterea-prova .etp-voce--totale { border-top: 2px solid var(--ink); }
+#eterea-prova .etp-voce-testo { display: flex; flex-direction: column; gap: 2px; }
+#eterea-prova .etp-voce-nome { font-size: 16px; font-weight: 600; }
+#eterea-prova .etp-voce-descr { font-size: 13px; color: var(--muted); }
+#eterea-prova .etp-voce-valore { flex: none; font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* ---------- il vassoio ---------- */
+#eterea-prova .etp-vassoio {
+  position: relative; z-index: 3; margin: 0 24px; border-radius: 16px; padding: 30px 32px 28px;
+  display: flex; flex-direction: column; align-items: center; gap: 22px; color: #EDEAF3; text-align: center;
+  background-color: #1A1426;
+  background-image: linear-gradient(rgba(14,10,22,.62), rgba(14,10,22,.78)), var(--etp-nebulosa, none);
+  background-size: cover; background-position: center 40%;
+  box-shadow: 0 -6px 20px rgba(20,16,30,.18);
+}
+#eterea-prova .etp-dadi { --lato: 70px; display: flex; flex-wrap: wrap; gap: 26px; justify-content: center; align-items: center; min-height: 92px; }
+#eterea-prova .etp-posto { position: relative; width: var(--lato); height: var(--lato); perspective: 600px; transform: rotate(var(--tilt, 0deg)) translateY(var(--dy, 0px)); transition: opacity .3s ease; }
+#eterea-prova .etp-posto::before { content: ''; position: absolute; left: 8%; right: 8%; bottom: -12px; height: 16px; border-radius: 50%; background: rgba(0,0,0,.45); filter: blur(8px); }
+#eterea-prova .etp-dado { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transform: rotateX(-10deg) rotateY(12deg); transition: transform .9s cubic-bezier(.18,.8,.24,1); }
+#eterea-prova .etp-faccia { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 13px; background: linear-gradient(150deg, #FFFFFF 0%, #EEF0F4 55%, #D7DAE2 100%); box-shadow: inset 0 -4px 0 rgba(0,0,0,.10); -webkit-backface-visibility: hidden; backface-visibility: hidden; transition: box-shadow .4s ease; }
+#eterea-prova .etp-faccia img { width: 70%; height: auto; }
+#eterea-prova .etp-f1 { transform: translateZ(calc(var(--lato) / 2)); }
+#eterea-prova .etp-f2 { transform: rotateY(90deg) translateZ(calc(var(--lato) / 2)); }
+#eterea-prova .etp-f3 { transform: rotateX(90deg) translateZ(calc(var(--lato) / 2)); }
+#eterea-prova .etp-f4 { transform: rotateY(180deg) translateZ(calc(var(--lato) / 2)); }
+#eterea-prova .etp-f5 { transform: rotateY(-90deg) translateZ(calc(var(--lato) / 2)); }
+#eterea-prova .etp-f6 { transform: rotateX(-90deg) translateZ(calc(var(--lato) / 2)); }
+#eterea-prova .etp-dadi--spenti .etp-posto { opacity: .55; }
+#eterea-prova .etp-dadi--spenti .etp-faccia img { filter: grayscale(1); }
+#eterea-prova .etp-posto--logo .etp-faccia { box-shadow: inset 0 -4px 0 rgba(0,0,0,.10), 0 0 26px rgba(192,25,43,.55); }
+#eterea-prova .etp-posto--vuoto { opacity: .7; }
+#eterea-prova .etp-nota-dadi { font-size: 14px; line-height: 1.5; color: #CFC8DD; max-width: 46ch; }
+#eterea-prova .etp-conto { display: flex; align-items: baseline; justify-content: center; gap: 10px; flex-wrap: wrap; }
+#eterea-prova .etp-conto-loghi { font-size: 34px; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
+#eterea-prova .etp-conto-dadi { font-size: 16px; color: #CFC8DD; }
+
+/* ---------- gli esiti ---------- */
+#eterea-prova .etp-esiti-zona { position: relative; z-index: 2; padding: 30px 44px 36px; display: flex; flex-direction: column; gap: 16px; }
+#eterea-prova .etp-esiti-testa { display: flex; align-items: baseline; justify-content: space-between; gap: 6px 16px; flex-wrap: wrap; }
+#eterea-prova .etp-esiti-titolo { font-family: var(--serif); font-size: 24px; }
+#eterea-prova .etp-esiti-nota { font-size: 14px; color: var(--muted); }
+#eterea-prova .etp-esiti { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+#eterea-prova .etp-esito { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; min-height: 92px; padding: 12px 10px; border-radius: 10px; background: var(--ko); transition: opacity .3s ease, background-color .3s ease, color .3s ease; }
+#eterea-prova .etp-esito--ok { background: var(--ok); }
+#eterea-prova .etp-esito-nome { font-size: 13px; line-height: 1.3; font-weight: 600; }
+#eterea-prova .etp-esito-loghi { font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+#eterea-prova .etp-esito-loghi--nota { font-size: 13px; font-weight: 400; color: var(--muted); }
+#eterea-prova .etp-segno { display: none; position: absolute; top: -24px; left: 50%; width: 40px; height: auto; margin-left: -20px; }
+#eterea-prova .etp-esiti--decisi .etp-esito { opacity: .6; }
+#eterea-prova .etp-esiti--decisi .etp-esito--preso { opacity: 1; background: var(--ink); color: #F3F2F5; box-shadow: 0 8px 20px rgba(29,24,40,.28); }
+#eterea-prova .etp-esito--preso .etp-esito-loghi--nota { color: #CFC8DD; }
+#eterea-prova .etp-esito--preso .etp-segno { display: block; animation: etp-posa .3s ease both; }
+@keyframes etp-posa { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+#eterea-prova .etp-invito { font-size: 15px; color: var(--muted); }
+
+#eterea-prova .etp-risultato { display: flex; flex-direction: column; gap: 8px; padding-top: 6px; }
+#eterea-prova .etp-risultato-nome { font-family: var(--serif); font-weight: 500; font-size: 30px; line-height: 1.15; }
+#eterea-prova .etp-risultato-conto { font-size: 16px; line-height: 1.5; }
+#eterea-prova .etp-risultato-frase { font-family: var(--serif); font-size: 20px; line-height: 1.45; max-width: 58ch; }
+#eterea-prova .etp-azioni { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding-top: 12px; }
+#eterea-prova .etp-azioni-nota { flex: 1 1 260px; font-size: 14px; line-height: 1.45; color: var(--muted); }
+
+/* ---------- su schermi stretti: il blocco guarda la propria larghezza ---------- */
+@container (max-width: 719px) {
+  #eterea-prova .etp-testa { flex-wrap: wrap; padding: 26px 16px 0; }
+  #eterea-prova .etp-marchio { gap: 14px; }
+  #eterea-prova .etp-marchio img { width: 44px; }
+  #eterea-prova .etp-titolo { font-size: 31px; line-height: 1.08; }
+  #eterea-prova .etp-intro { margin-top: 6px; font-size: 15px; }
+  #eterea-prova .etp-testa .etp-btn--filo { margin-left: 58px; }
+  #eterea-prova .etp-testa--dopo .etp-btn--filo { display: none; }
+  #eterea-prova .etp-scena, #eterea-prova .etp-scena--senza-figura { padding: 20px 16px 20px; min-height: 0; }
+  /* sul telefono la figura cresce con il blocco fino a 390px di larghezza, poi resta ferma */
+  #eterea-prova .etp-figura { top: 14px; left: max(calc(var(--xm, -40) * 1px), calc(var(--xm, -40) * 100cqi / 390)); height: min(calc(var(--hm, 300) * 1px), calc(var(--hm, 300) * 100cqi / 390)); }
+  #eterea-prova .etp-chi { min-height: min(196px, calc(196 * 100cqi / 390)); padding: 18px 0 0 min(176px, calc(176 * 100cqi / 390)); }
+  #eterea-prova .etp-scena--senza-figura .etp-chi { min-height: 0; padding: 0; }
+  #eterea-prova .etp-chi-azione { font-size: 22px; }
+  #eterea-prova .etp-difficolta { gap: 14px; padding: 12px 14px; }
+  #eterea-prova .etp-gdd { width: 58px; height: 58px; }
+  #eterea-prova .etp-gdd span:last-child { font-size: 27px; }
+  #eterea-prova .etp-difficolta-nome { font-size: 16px; }
+  #eterea-prova .etp-difficolta-regola { font-size: 14px; }
+  #eterea-prova .etp-voce { gap: 12px; padding: 11px 14px; }
+  #eterea-prova .etp-voce-valore { font-size: 21px; }
+  #eterea-prova .etp-vassoio { margin: 0 16px; padding: 24px 14px 20px; gap: 16px; }
+  #eterea-prova .etp-dadi { --lato: 56px; gap: 18px; min-height: 70px; }
+  #eterea-prova .etp-faccia { border-radius: 11px; }
+  #eterea-prova .etp-conto-loghi { font-size: 30px; }
+  #eterea-prova .etp-esiti-zona { padding: 22px 16px 28px; }
+  #eterea-prova .etp-esiti { display: flex; flex-direction: column; gap: 5px; }
+  #eterea-prova .etp-esito { flex-direction: row; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 9px; }
+  #eterea-prova .etp-esito-nome { font-size: 14px; }
+  #eterea-prova .etp-esito-loghi { font-size: 14px; text-align: right; }
+  #eterea-prova .etp-esiti--decisi .etp-esito--preso { min-height: 52px; }
+  #eterea-prova .etp-segno { position: static; width: 30px; margin: 0 -2px 0 0; order: -1; }
+  #eterea-prova .etp-esito--preso .etp-esito-nome { flex: 1; font-size: 15px; }
+  #eterea-prova .etp-risultato-nome { font-size: 27px; }
+  #eterea-prova .etp-risultato-conto { font-size: 15px; }
+  #eterea-prova .etp-risultato-frase { font-size: 19px; }
+  #eterea-prova .etp-azioni { flex-direction: column; align-items: stretch; }
+  #eterea-prova .etp-azioni .etp-btn { height: 50px; }
+  #eterea-prova .etp-azioni-nota { flex: none; font-size: 13px; }
+}
+@container (max-width: 299px) {
+  #eterea-prova .etp-figura { position: relative; display: block; top: auto; left: auto; height: 220px; margin: 0 auto 6px; }
+  #eterea-prova .etp-chi { min-height: 0; padding: 0; }
+  #eterea-prova .etp-testa .etp-btn--filo { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #eterea-prova .etp-dado { transition: none; }
+  #eterea-prova .etp-faccia, #eterea-prova .etp-esito, #eterea-prova .etp-posto { transition: opacity .15s linear; }
+  #eterea-prova .etp-esito--preso .etp-segno { animation: none; }
+}
+</style>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ==========================================================
+     Gli indirizzi delle immagini nella Libreria media.
+     Se le carichi in un altro mese, o WordPress le rinomina,
+     basta correggere qui. Un indirizzo vuoto toglie la figura.
+     ========================================================== */
+  var CARTELLA = 'https://etereagdr.com/wp-content/uploads/2026/11/';
+  var IMMAGINI = {
+    cristallo: CARTELLA + 'eterea-prova-cristallo.webp',
+    carta:     CARTELLA + 'eterea-prova-carta.webp',
+    nebulosa:  CARTELLA + 'eterea-prova-nebulosa.webp',
+    lysah:     CARTELLA + 'eterea-prova-lysah.webp',
+    rauk:      CARTELLA + 'eterea-prova-rauk.webp',
+    arkhavel:  CARTELLA + 'eterea-prova-arkhavel.webp',
+    tharion:   ''   /* il disegno giusto (Nebule_01) va ancora scontornato */
+  };
+
+  var radice = document.getElementById('eterea-prova');
+  if (!radice || radice.getAttribute('data-pronto')) return;
+  radice.setAttribute('data-pronto', '1');
+
+  /* ---------- i personaggi ----------
+     h, x: altezza e spostamento della figura su desktop;
+     hm, xm: lo stesso sul telefono. Ogni sagoma è diversa:
+     si regola qui perché nessun testo resti coperto. */
+  var PG = {
+    lysah:    { nome: 'Lysah, ladra nebule',          alt: 'Lysah, ladra nebule, con l’arco',               h: 560, x: -40,  hm: 300, xm: -40 },
+    rauk:     { nome: 'Rauk, guerriero indariano',    alt: 'Rauk, guerriero indariano, con il martello',          h: 480, x: -110, hm: 300, xm: -70 },
+    arkhavel: { nome: 'Arkhavel, cavaliere etereo',   alt: 'Arkhavel, cavaliere etereo, con la mezzalancia',      h: 420, x: -80,  hm: 260, xm: -60 },
+    tharion:  { nome: 'Tharion, cercatore nebule',    alt: 'Tharion, cercatore nebule, accovacciato con l’arco', h: 440, x: -60,  hm: 260, xm: -50 }
+  };
+
+  var CAR = {
+    Manualità: 'la precisione delle mani',
+    Vigore: 'forza e resistenza',
+    Velocità: 'la rapidità negli scatti',
+    Reattività: 'la prontezza nel reagire',
+    Percezione: 'i sensi all’erta',
+    Eterea: 'il potere di plasmare l’essenza di Agar',
+    Ingegno: 'intelligenza e intuito'
+  };
+
+  function car(nome, v) { return { nome: nome, descr: 'caratteristica: ' + CAR[nome], v: v }; }
+  function pac(nome, v) { return { nome: nome, descr: 'pacchetto di studio: conoscenze della materia', v: v }; }
+  function sec(nome) { return { nome: nome, descr: 'pacchetto secondario: un dado in più', v: 1 }; }
+  function aiuto(chi) { return { nome: 'Aiuto di ' + chi, descr: 'aiuto di un compagno: un dado in più', v: 1 }; }
+  function attrezzo(nome) { return { nome: nome, descr: 'attrezzi del mestiere: un dado in più', v: 1 }; }
+
+  /* ---------- le situazioni, dal Quickstarter ----------
+     frasi: piena riuscita, riuscita lieve, fallimento lieve, fallimento pieno */
+  var SITUAZIONI = [
+    { pg: 'lysah', azione: 'Lysah cerca di aprire la serratura di una porta.', gdd: 2,
+      voci: [car('Manualità', 2), pac('Furto e Scasso', 2)],
+      frasi: ['La serratura scatta senza un rumore. La porta è aperta.',
+              'La serratura scatta, ma il rumore attira l’attenzione di qualcuno.',
+              'La serratura resiste, ma Lysah ha capito dove intervenire.',
+              'Il grimaldello si spezza dentro la serratura. Da qui non si passa.'] },
+    { pg: 'rauk', azione: 'Rauk vuole buttare giù una porta di legno.', gdd: 2,
+      voci: [car('Vigore', 3)],
+      frasi: ['La porta cede di schianto. La stanza è tua.',
+              'La spallata apre uno spiraglio: dentro c’è uno scrigno d’argento su un piedistallo. Ma la porta tiene ancora.',
+              'Il legno scricchiola e non cede. Un altro colpo, forse.',
+              'La spalla urta il legno e rimbalza. La porta non si muove di un dito.'] },
+    { pg: 'rauk', azione: 'Rauk si arrampica sulla parete di una caverna.', gdd: 3,
+      voci: [car('Vigore', 3), pac('Corsa e Agilità', 2), sec('Sottosuolo e Caverne')],
+      frasi: ['Rauk trova appigli dove non sembravano esserci e in un attimo è in cima.',
+              'Arriva in cima, ma una pietra si stacca e rotola giù con un fracasso che rimbomba nella caverna.',
+              'A metà parete la presa scivola. Rauk torna giù, ma ha visto da dove passare.',
+              'La roccia si sbriciola sotto le dita: Rauk ricade sul fondo della caverna.'] },
+    { pg: 'rauk', azione: 'Rauk scatta per passare sotto una grata che sta calando.', gdd: 2,
+      voci: [car('Velocità', 2), pac('Corsa e Agilità', 2)],
+      frasi: ['Rauk scivola sotto la grata con un passo di margine. Dietro di lui il ferro sbatte sul pavimento.',
+              'Passa sotto la grata un attimo prima che tocchi terra, ma un lembo dei pantaloni resta impigliato.',
+              'Per un soffio: la grata si chiude davanti a lui. Serve un altro scatto, o un’altra strada.',
+              'Rauk inciampa nei binari e la grata cala con un tonfo. Il corridoio è chiuso.'] },
+    { pg: 'rauk', azione: 'Rauk attraversa la sala viscida della vecchia miniera.', gdd: 3,
+      voci: [car('Reattività', 4), pac('Corsa e Agilità', 2)],
+      frasi: ['Rauk attraversa la sala in discesa senza perdere l’equilibrio, un passo sicuro dopo l’altro.',
+              'Arriva dall’altra parte, ma nell’ultimo tratto scivola e finisce lungo disteso nel fango.',
+              'Rauk scivola indietro fino all’ingresso della sala. Ci vorrà un altro tentativo.',
+              'Il fondo viscido lo tradisce: Rauk rotola giù e sbatte contro la roccia.'] },
+    { pg: 'rauk', azione: 'Rauk porta al carro un baule pieno d’argento, con l’aiuto dei compagni.', gdd: 2,
+      voci: [car('Vigore', 3), aiuto('Lysah'), aiuto('Arkhavel')],
+      frasi: ['Il baule si solleva come se fosse vuoto. In poco tempo è sul carro.',
+              'Il baule arriva al carro, ma una cerniera cede e qualche moneta rotola nell’erba.',
+              'Il baule si alza di un palmo e ricade. Serve una presa migliore.',
+              'Il baule scivola e si pianta nel fango. Così non si muove.'] },
+    { pg: 'lysah', azione: 'Lysah segue le tracce di un branco di lupi, aiutata da Arkhavel.', gdd: 2,
+      voci: [car('Percezione', 3), pac('Indagine e Ricerca', 1), aiuto('Arkhavel')],
+      frasi: ['Lysah legge le impronte come una mappa: il branco è passato da qui, verso il torrente.',
+              'Trova la direzione del branco, ma più avanti le tracce si confondono.',
+              'Le impronte si mescolano. Lysah sa dove guardare, ma le serve più tempo.',
+              'Le tracce si perdono tra le foglie: del branco non c’è più segno.'] },
+    { pg: 'lysah', azione: 'Lysah cerca uno scomparto segreto nella lapide di Sophie.', gdd: 1,
+      voci: [car('Percezione', 3), pac('Indagine e Ricerca', 1)],
+      frasi: ['Una fessura quasi invisibile tradisce lo scomparto segreto della lapide.',
+              'Lysah trova lo scomparto, ma aprendolo una lama nascosta le ferisce la mano.',
+              'La pietra sembra piena, ma qualcosa non torna. Lysah sente che lì c’è un vuoto.',
+              'Lysah gira intorno alla lapide più volte: per lei è solo pietra.'] },
+    { pg: 'tharion', azione: 'Tharion conce e incanta una pelle per farne un abito che si mimetizza.', gdd: 2,
+      voci: [car('Eterea', 3), pac('Artigianato e Pelli', 2)],
+      frasi: ['La pelle si fa liquida come un’ombra: l’abito prende il colore di qualunque cosa abbia accanto.',
+              'L’abito cambia colore con l’ambiente, ma una manica resta del colore del cuoio.',
+              'L’incanto non prende. La pelle è intatta: Tharion può riprovare domani.',
+              'La pelle si crepa sotto le dita: il cuoio è rovinato e l’incanto perduto.'] },
+    { pg: 'tharion', azione: 'Tharion legge le tracce intorno al tempio di Indar.', gdd: 1,
+      voci: [car('Ingegno', 3)],
+      frasi: ['Le impronte raccontano tutto: più persone, un uomo trascinato via, tracce che vanno verso est.',
+              'Gli aggressori erano più d’uno e sono andati verso est. Il resto è confuso.',
+              'Troppe impronte una sull’altra. Tharion intuisce solo che non era un uomo solo.',
+              'Il terreno smosso, per Tharion, non dice niente.'] },
+    { pg: 'arkhavel', azione: 'Arkhavel attraversa il bosco: qualcuno potrebbe essere in agguato.', gdd: 2,
+      voci: [car('Percezione', 2), pac('Indagine e Ricerca', 1)],
+      frasi: ['Un riflesso d’acciaio dietro un tronco: Arkhavel vede il brigante prima di essere visto.',
+              'Arkhavel si accorge del brigante appena in tempo, ma l’altro capisce di essere stato scoperto.',
+              'Un fruscio tra gli alberi. Arkhavel si ferma, ma non vede ancora niente.',
+              'Il bosco sembra tranquillo. Arkhavel non si accorge del brigante nascosto dietro l’albero.'] },
+    { pg: 'arkhavel', azione: 'Arkhavel medica le ferite di Rauk.', gdd: 3,
+      voci: [car('Manualità', 1), pac('Medicina', 2), attrezzo('Kit del Medico')],
+      frasi: ['Le bende tengono e il sangue si ferma: Rauk recupera le forze.',
+              'La ferita è chiusa, anche se Rauk dovrà stare attento a ogni movimento.',
+              'Il sangue rallenta ma non si ferma. Arkhavel ricomincia da capo.',
+              'La ferita è troppo profonda per le sue mani. Per oggi, nessuna cura.'] }
+  ];
+
+  /* ---------- le regole ---------- */
+  var ESITI = [
+    { nome: 'Fallimento Straordinario', da: -Infinity, a: -3, ok: false },
+    { nome: 'Fallimento Pieno',         da: -2, a: -2, ok: false },
+    { nome: 'Fallimento Lieve',         da: -1, a: 0,  ok: false, lieve: true },
+    { nome: 'Successo Lieve',           da: 1,  a: 1,  ok: true,  lieve: true },
+    { nome: 'Successo Pieno',           da: 2,  a: 2,  ok: true },
+    { nome: 'Successo Straordinario',   da: 3,  a: Infinity, ok: true }
+  ];
+  var DIFFICOLTA = ['Prova facile', 'Prova facile', 'Prova media', 'Prova difficile', 'Prova molto difficile', 'Prova proibitiva', 'Prova impossibile'];
+  var NUMERI = ['zero', 'uno', 'due', 'tre', 'quattro', 'cinque', 'sei', 'sette'];
+
+  function loghi(n) { return n + (n === 1 ? ' logo' : ' loghi'); }
+  function dadi(n) { return n + (n === 1 ? ' dado' : ' dadi'); }
+  function parola(n) { return NUMERI[n] || String(n); }
+  function difficolta(g) { return DIFFICOLTA[Math.min(g, DIFFICOLTA.length - 1)]; }
+  function totale(s) { return s.voci.reduce(function (t, v) { return t + v.v; }, 0); }
+  function esitoDi(scarto) {
+    for (var i = ESITI.length - 1; i > 0; i--) if (scarto >= ESITI[i].da) return i;
+    return 0;
+  }
+  /* quanti loghi danno ciascun esito, con questi dadi e questo GdD */
+  function fascia(e, n, g) {
+    var lo = Math.max(0, g + e.da), hi = Math.min(n, g + e.a);
+    if (g + e.a < 0) return { testo: 'non possibile', nota: true };
+    if (g + e.da > n) return { testo: 'servono ' + dadi(g + e.da), nota: true };
+    if (lo === hi) return { testo: loghi(lo) };
+    if (hi === lo + 1) return { testo: lo + ' o ' + hi };
+    return { testo: 'da ' + lo + ' a ' + hi };
+  }
+  function spiegazione(scarto) {
+    var k = Math.abs(scarto);
+    if (scarto >= 3) return 'Supera la difficoltà di ' + parola(k) + ': riesce in modo esemplare, e ne ricava un vantaggio.';
+    if (scarto === 2) return 'Supera la difficoltà di due: riesce, senza complicazioni.';
+    if (scarto === 1) return 'Supera la difficoltà di uno: riesce, ma non del tutto, o succede qualcosa di imprevisto.';
+    if (scarto === 0) return 'Pareggiare non basta: bisogna superare la difficoltà.';
+    if (scarto === -1) return 'Uno sotto la difficoltà: non riesce, ma niente è perduto.';
+    if (scarto === -2) return 'Due sotto la difficoltà: non riesce, e nelle stesse condizioni non si può riprovare.';
+    return parola(k).charAt(0).toUpperCase() + parola(k).slice(1) + ' sotto la difficoltà: fallisce in modo disastroso, e ne paga le conseguenze.';
+  }
+  function frase(s, i) {
+    if (i >= 4) return s.frasi[0];
+    if (i === 3) return s.frasi[1];
+    if (i === 2) return s.frasi[2];
+    return s.frasi[3];
+  }
+  function casuale(max) {
+    var c = window.crypto || window.msCrypto;
+    if (c ? c.getRandomValues : false) { var a = new Uint32Array(1); c.getRandomValues(a); return a[0] % max; }
+    return Math.floor(Math.random() * max);
+  }
+  function esc(t) {
+    return String(t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; });
+  }
+
+  /* orientamenti del cubo: facce logo davanti, a destra, sopra; vuote dietro, a sinistra, sotto */
+  var ORIENTA_LOGO = [[0, 0], [0, -90], [-90, 0]];
+  var ORIENTA_VUOTO = [[0, 180], [0, 90], [90, 0]];
+  function allinea(base, meta) {
+    var t = ((meta % 360) + 360) % 360;
+    var v = base - (((base % 360) + 360) % 360) + t;
+    while (v < base + 1) v += 360;
+    return v;
+  }
+
+  /* ---------- lo stato ---------- */
+  var ridotto = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)').matches : false;
+  var stato = { i: 0, gdd: 2, fase: 'pronto', rot: [] };
+
+  radice.style.setProperty('--etp-carta', IMMAGINI.carta ? 'url("' + IMMAGINI.carta + '")' : 'none');
+  radice.style.setProperty('--etp-nebulosa', IMMAGINI.nebulosa ? 'url("' + IMMAGINI.nebulosa + '")' : 'none');
+
+  var ICONA_NUOVA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>';
+
+  function disegnaDado(k) {
+    var img = '<img src="' + esc(IMMAGINI.cristallo) + '" alt="" draggable="false">';
+    var tilt = [-7, 5, -3, 9, -5, 4][k % 6], dy = [0, 6, -4, 3, -2, 5][k % 6];
+    return '<li class="etp-posto" style="--tilt:' + tilt + 'deg;--dy:' + dy + 'px"><div class="etp-dado">' +
+      '<span class="etp-faccia etp-f1">' + img + '</span><span class="etp-faccia etp-f2">' + img + '</span><span class="etp-faccia etp-f3">' + img + '</span>' +
+      '<span class="etp-faccia etp-f4"></span><span class="etp-faccia etp-f5"></span><span class="etp-faccia etp-f6"></span>' +
+      '</div><span class="etp-vh">dado</span></li>';
+  }
+
+  function disegna() {
+    var s = SITUAZIONI[stato.i], p = PG[s.pg], n = totale(s), g = stato.gdd;
+    var src = IMMAGINI[s.pg];
+    var voci = s.voci.map(function (v, k) {
+      return '<li class="etp-voce"><span class="etp-voce-testo"><span class="etp-voce-nome">' + esc(v.nome) + '</span><span class="etp-voce-descr">' + esc(v.descr) + '</span></span><span class="etp-voce-valore">' + (k ? '+ ' : '') + v.v + '</span></li>';
+    }).join('');
+    var dadiHtml = '';
+    for (var k = 0; k < n; k++) dadiHtml += disegnaDado(k);
+    var esiti = ESITI.map(function (e) {
+      var f = fascia(e, n, g);
+      return '<li class="etp-esito' + (e.ok ? ' etp-esito--ok' : '') + '"><img class="etp-segno" src="' + esc(IMMAGINI.cristallo) + '" alt=""><span class="etp-esito-nome">' + e.nome + '</span><span class="etp-esito-loghi' + (f.nota ? ' etp-esito-loghi--nota' : '') + '">' + esc(f.testo) + '</span></li>';
+    }).join('');
+
+    radice.innerHTML =
+      '<header class="etp-testa">' +
+        '<div class="etp-marchio"><img src="' + esc(IMMAGINI.cristallo) + '" alt=""><div>' +
+          '<h2 class="etp-titolo">Lancia i dadi</h2>' +
+          '<p class="etp-intro">Ogni prova mette un personaggio davanti alla difficoltà di quell’azione, ogni giocatore lancia un numero di Dadi Logo pari al proprio Livello Totale (Caratteristica + Pacchetto di studio).</p>' +
+        '</div></div>' +
+        '<button type="button" class="etp-btn etp-btn--filo" data-azione="nuova">' + ICONA_NUOVA + 'Nuova prova</button>' +
+      '</header>' +
+      '<section class="etp-scena' + (src ? '' : ' etp-scena--senza-figura') + '" style="--fig-h:' + p.h + 'px;--fig-x:' + p.x + 'px;--hm:' + p.hm + ';--xm:' + p.xm + '">' +
+        (src ? '<img class="etp-figura" src="' + esc(src) + '" alt="' + esc(p.alt) + '" draggable="false">' : '') +
+        '<div class="etp-colonna">' +
+          '<div class="etp-chi"><p class="etp-chi-nome">' + esc(p.nome) + '</p><p class="etp-chi-azione">' + esc(s.azione) + '</p></div>' +
+          '<div class="etp-difficolta"><p class="etp-gdd" aria-label="Grado di Difficoltà ' + g + '"><span>GdD</span><span>' + g + '</span></p><div>' +
+            '<p class="etp-difficolta-nome">' + difficolta(g) + '</p>' +
+            '<p class="etp-difficolta-regola">Per riuscire servono <strong>più di ' + loghi(g) + '</strong>: con ' + g + ' o meno la prova fallisce.</p>' +
+          '</div></div>' +
+          '<div class="etp-punteggi"><p class="etp-etichetta">Punteggi associati alla prova (Livello Totale)</p>' +
+            '<ul class="etp-scheda">' + voci +
+              '<li class="etp-voce etp-voce--totale"><span class="etp-voce-testo"><span class="etp-voce-nome">Livello Totale</span><span class="etp-voce-descr">tanti dadi quanto il totale</span></span><span class="etp-voce-valore">' + dadi(n) + '</span></li>' +
+            '</ul></div>' +
+        '</div>' +
+      '</section>' +
+      '<section class="etp-vassoio">' +
+        '<ul class="etp-dadi etp-dadi--spenti" aria-label="' + esc('I ' + dadi(n) + ', non ancora lanciati') + '">' + dadiHtml + '</ul>' +
+        '<button type="button" class="etp-btn etp-btn--lancia" data-azione="lancia">Lancia ' + dadi(n) + '</button>' +
+        '<p class="etp-nota-dadi">Ogni dado ha tre facce con il logo di Eterea e tre vuote. Contano solo i loghi.</p>' +
+        '<p class="etp-conto" hidden><span class="etp-conto-loghi"></span><span class="etp-conto-dadi">su ' + dadi(n) + '</span></p>' +
+      '</section>' +
+      '<section class="etp-esiti-zona">' +
+        '<div class="etp-esiti-testa"><p class="etp-esiti-titolo">Come può andare</p><p class="etp-esiti-nota">loghi necessari per ogni esito, con ' + dadi(n) + ' e GdD ' + g + '</p></div>' +
+        '<ol class="etp-esiti" aria-label="I sei esiti possibili">' + esiti + '</ol>' +
+        '<p class="etp-invito">Lancia i dadi: l’esito si illumina qui sopra, con quello che succede a ' + esc(p.nome.split(',')[0]) + '.</p>' +
+        '<div class="etp-risultato" role="status" aria-live="polite" hidden></div>' +
+      '</section>';
+
+    stato.rot = [];
+    for (var j = 0; j < n; j++) stato.rot.push([-10, 12]);
+    stato.fase = 'pronto';
+  }
+
+  function lancia() {
+    if (stato.fase !== 'pronto') return;
+    stato.fase = 'in lancio';
+    var s = SITUAZIONI[stato.i], n = totale(s), g = stato.gdd;
+    var lancio = [];
+    for (var k = 0; k < n; k++) lancio.push(casuale(2) === 1);
+    var presi = lancio.filter(Boolean).length;
+
+    var bottone = radice.querySelector('[data-azione="lancia"]');
+    var nuova = radice.querySelector('.etp-testa [data-azione="nuova"]');
+    bottone.disabled = true;
+    if (nuova) nuova.disabled = true;
+
+    var lista = radice.querySelector('.etp-dadi');
+    var posti = lista.querySelectorAll('.etp-posto');
+    lista.classList.remove('etp-dadi--spenti');
+    lista.setAttribute('aria-label', 'I ' + dadi(n) + ' lanciati: ' + loghi(presi) + ' e ' + (n - presi) + (n - presi === 1 ? ' faccia vuota' : ' facce vuote'));
+
+    var ritardo = 90;
+    Array.prototype.forEach.call(posti, function (posto, k) {
+      var o = (lancio[k] ? ORIENTA_LOGO : ORIENTA_VUOTO)[casuale(3)];
+      var giri = 2 + casuale(3);
+      var r = stato.rot[k];
+      var x = ridotto ? o[0] : allinea(r[0] + giri * 360, o[0]);
+      var y = ridotto ? o[1] : allinea(r[1] + giri * 360, o[1]);
+      stato.rot[k] = [x, y];
+      var dado = posto.querySelector('.etp-dado');
+      dado.style.transitionDelay = (ridotto ? 0 : k * ritardo) + 'ms';
+      dado.style.transform = 'rotateX(' + x + 'deg) rotateY(' + y + 'deg)';
+      posto.querySelector('.etp-vh').textContent = lancio[k] ? 'logo' : 'faccia vuota';
+    });
+
+    var durata = ridotto ? 150 : 900 + (n - 1) * ritardo + 60;
+    window.setTimeout(function () { mostraEsito(lancio, presi, n, g); }, durata);
+  }
+
+  function mostraEsito(lancio, presi, n, g) {
+    var s = SITUAZIONI[stato.i];
+    var scarto = presi - g, i = esitoDi(scarto), e = ESITI[i];
+    stato.fase = 'esito';
+
+    Array.prototype.forEach.call(radice.querySelectorAll('.etp-posto'), function (posto, k) {
+      posto.classList.add(lancio[k] ? 'etp-posto--logo' : 'etp-posto--vuoto');
+    });
+    radice.querySelector('[data-azione="lancia"]').hidden = true;
+    radice.querySelector('.etp-nota-dadi').hidden = true;
+    var conto = radice.querySelector('.etp-conto');
+    conto.querySelector('.etp-conto-loghi').textContent = loghi(presi);
+    conto.hidden = false;
+
+    radice.querySelector('.etp-testa').classList.add('etp-testa--dopo');
+    radice.querySelector('.etp-esiti-testa').hidden = true;
+    radice.querySelector('.etp-invito').hidden = true;
+    var lista = radice.querySelector('.etp-esiti');
+    lista.classList.add('etp-esiti--decisi');
+    lista.setAttribute('aria-label', 'I sei esiti possibili; quello ottenuto è ' + e.nome);
+    lista.children[i].classList.add('etp-esito--preso');
+
+    var azioni = '<button type="button" class="etp-btn etp-btn--pieno" data-azione="nuova">Nuova prova</button>';
+    if (e.lieve) {
+      if (g + 1 < n) {
+        azioni += '<button type="button" class="etp-btn etp-btn--filo" data-azione="ritenta">Ritenta con GdD ' + (g + 1) + '</button>' +
+          '<p class="etp-azioni-nota">Dopo un esito lieve si può ritentare, ma sotto pressione la difficoltà sale di 1.</p>';
+      } else {
+        azioni += '<p class="etp-azioni-nota">Ritentare qui non serve: con GdD ' + (g + 1) + ' i suoi ' + dadi(n) + ' non basterebbero più a superare la difficoltà.</p>';
+      }
+    }
+
+    var ris = radice.querySelector('.etp-risultato');
+    ris.innerHTML =
+      '<h3 class="etp-risultato-nome">' + e.nome + '</h3>' +
+      '<p class="etp-risultato-conto"><strong>' + loghi(presi) + ' contro GdD ' + g + '.</strong> ' + spiegazione(scarto) + '</p>' +
+      '<p class="etp-risultato-frase">' + esc(frase(s, i)) + '</p>' +
+      '<div class="etp-azioni">' + azioni + '</div>';
+    ris.hidden = false;
+    var primo = ris.querySelector('[data-azione="nuova"]');
+    if (primo) primo.focus({ preventScroll: true });
+  }
+
+  /* dopo un nuovo disegno: se il blocco è salito sopra lo schermo, lo riporta in vista */
+  function riporta() {
+    var alto = radice.getBoundingClientRect().top;
+    if (alto < 0) window.scrollBy({ top: alto - 80, behavior: ridotto ? 'auto' : 'smooth' });
+    var b = radice.querySelector('[data-azione="lancia"]');
+    if (b) b.focus({ preventScroll: true });
+  }
+
+  function nuova() {
+    var prima = stato.i, k = prima;
+    if (SITUAZIONI.length > 1) while (k === prima) k = casuale(SITUAZIONI.length);
+    stato.i = k;
+    stato.gdd = SITUAZIONI[k].gdd;
+    disegna();
+    riporta();
+  }
+
+  function ritenta() {
+    stato.gdd += 1;
+    disegna();
+    riporta();
+  }
+
+  radice.addEventListener('click', function (ev) {
+    var b = ev.target.closest('[data-azione]');
+    if (!b || !radice.contains(b) || b.disabled) return;
+    var a = b.getAttribute('data-azione');
+    if (a === 'lancia') lancia();
+    else if (a === 'nuova') nuova();
+    else if (a === 'ritenta') ritenta();
+  });
+
+  stato.i = casuale(SITUAZIONI.length);
+  stato.gdd = SITUAZIONI[stato.i].gdd;
+  disegna();
+})();
+</script>
