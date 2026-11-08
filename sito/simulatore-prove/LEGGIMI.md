@@ -5,12 +5,12 @@ del Quickstarter 1.1, mostra il Grado di Difficoltà e il Livello Totale del
 personaggio, e fa lanciare i Dadi Logo per vedere l'esito.
 
 - `blocco-gutenberg.html`: il codice da incollare (HTML, stile e script in un solo pezzo).
-- `immagini/`: le sei immagini che il blocco usa.
+- `immagini/`: le sette immagini che il blocco usa.
 
 ## Come metterlo sul sito
 
 1. **Carica le immagini.** In WordPress apri *Media → Aggiungi nuovo file media* e carica
-   i sei file della cartella `immagini/` senza rinominarli.
+   i sette file della cartella `immagini/` senza rinominarli.
 2. **Controlla gli indirizzi.** Il blocco li cerca in
    `https://etereagdr.com/wp-content/uploads/2026/11/`. Se le carichi a novembre 2026
    sono già giusti. Altrimenti apri un'immagine nella Libreria media, copia
@@ -36,9 +36,8 @@ personaggio, e fa lanciare i Dadi Logo per vedere l'esito.
 
 ## Cose da sapere
 
-- **Tharion** per ora compare senza figura: manca il ritaglio del disegno giusto.
-  Quando c'è, caricalo come `eterea-prova-tharion.webp` e compila la riga `tharion`
-  in `IMMAGINI`.
+- **Figure senza immagine.** Se lasci vuota una riga di `IMMAGINI` (per esempio
+  `tharion: ''`), quel personaggio compare senza figura e il testo prende tutta la larghezza.
 - **Caratteri.** EB Garamond e Inter arrivano da Google Fonts. Se il sito li ospita già,
   o preferisci non contattare Google, togli le tre righe `<link>` in cima: il blocco
   usa i caratteri del sito con lo stesso nome, oppure Georgia e i caratteri di sistema.
