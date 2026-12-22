@@ -1,0 +1,118 @@
+# ============================================================
+#  Pubblica la versione online su GitHub Pages, che risponde a
+#  connection.etereagdr.com.
+#
+#  Perché qui e non sull'hosting Register: il piano «WordPress Start
+#  Managed» serve un solo sito dalla cartella /www e non accetta altri
+#  sottodomini (verificato nel pannello il 22/12/2026). Il tavolo è un
+#  sito statico che parla da solo con Supabase: GitHub Pages lo serve
+#  gratis, con certificato HTTPS automatico, dal codice che sta già qui.
+#
+#  Si lancia a mano, mai da solo: scheda Actions → «Pubblica su GitHub
+#  Pages» → Run workflow, anche dal telefono. Un push su main non
+#  pubblica niente: la pubblicazione resta una decisione.
+#
+#  Il DNS: in Register, record CNAME  connection → emilioamiciph-source.github.io
+#  Il dominio personalizzato sta nelle impostazioni del repository
+#  (Settings → Pages), non in un file.
+# ============================================================
+name: Pubblica su GitHub Pages
+
+on:
+  workflow_dispatch:
+
+# Due pubblicazioni insieme si pesterebbero i piedi.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+env:
+  SITO: https://connection.etereagdr.com/
+
+jobs:
+  compila:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      script: ${{ steps.impronta.outputs.script }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Compila la versione online
+        run: npm run build:online
+
+      # Le regole di cache di Apache (.htaccess) e di Netlify (_headers) qui
+      # non servono: Pages decide da sé (dieci minuti su tutto; i file in
+      # assets/ hanno comunque l'impronta nel nome). .nojekyll evita che
+      # Pages tocchi i file.
+      - name: Prepara la cartella per Pages
+        run: |
+          rm -f dist-online/.htaccess dist-online/_headers
+          touch dist-online/.nojekyll
+          ls -la dist-online | head -30
+
+      # Il nome dello script principale cambia a ogni modifica del codice:
+      # serve dopo, per dire se online c'è proprio questa compilazione.
+      - name: Segna l'impronta della compilazione
+        id: impronta
+        run: |
+          script=$(grep -o 'assets/index-[A-Za-z0-9_-]*\.js' dist-online/index.html | head -1)
+          echo "script=$script" >> "$GITHUB_OUTPUT"
+          echo "Compilato: $script"
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist-online
+
+  pubblica:
+    needs: compila
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4
+
+  verifica:
+    needs: [compila, pubblica]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Guarda il sito come un giocatore
+        env:
+          SCRIPT: ${{ needs.compila.outputs.script }}
+        run: |
+          echo "Verifica di $SITO (attesa: $SCRIPT)"
+          for tentativo in 1 2 3 4 5 6 7 8 9 10; do
+            codice=$(curl -sS -o /tmp/index.html -w '%{http_code}' --max-time 20 "$SITO" || echo 000)
+            if [ "$codice" = "200" ] && grep -q "$SCRIPT" /tmp/index.html; then
+              echo "  ✓ Risponde 200 e serve proprio questa compilazione ($SCRIPT)"
+              curl -sSI --max-time 20 "$SITO" | grep -i -E '^(server|cache-control|content-type):' | sed 's/^/  · /'
+              echo | openssl s_client -servername connection.etereagdr.com -connect connection.etereagdr.com:443 2>/dev/null \
+                | openssl x509 -noout -subject -issuer -enddate | sed 's/^/  · certificato: /'
+              echo "✓ Tutto a posto"
+              exit 0
+            fi
+            echo "  · tentativo $tentativo: codice $codice, la compilazione attesa non c'è ancora; riprovo fra 30 s"
+            sleep 30
+          done
+          echo "✗ Dopo cinque minuti il sito non serve ancora la compilazione nuova."
+          echo "  Se il codice è 404 o il certificato è di github.io: controlla il DNS (CNAME connection → emilioamiciph-source.github.io)"
+          echo "  e il dominio personalizzato in Settings → Pages."
+          exit 1
