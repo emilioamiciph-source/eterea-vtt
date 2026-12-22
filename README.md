@@ -7,9 +7,9 @@ Narratore e giocatori stanno sulla stessa partita in tempo reale.
 - **Applicazione** — React 18, TypeScript, Vite, Zustand, React Router (HashRouter)
 - **Server** — Supabase: database, accesso, tempo reale, archivio file
 - **Sito** — `etereagdr.com` è il sito WordPress; l'applicazione vive su un sottodominio
-  dello stesso hosting Register
+  da GitHub Pages
 
-**In linea:** https://connection.etereagdr.com &nbsp;·&nbsp; **Codice:** [emilioamiciph-source/eterea-vtt](https://github.com/emilioamiciph-source/eterea-vtt)
+**In linea:** https://connection.etereagdr.com (GitHub Pages) &nbsp;·&nbsp; **Codice:** [emilioamiciph-source/eterea-vtt](https://github.com/emilioamiciph-source/eterea-vtt)
 
 ## Far partire il progetto
 
@@ -31,7 +31,7 @@ Sono due mestieri diversi e da settembre 2026 sono davvero separate.
 | esce in | `dist/` | `dist-online/` |
 | forma | un solo `index.html` | HTML + file con impronta |
 | immagini | dentro l'HTML | file a parte |
-| a cosa serve | doppio clic, senza rete | il sito, sull'hosting Register |
+| a cosa serve | doppio clic, senza rete | il sito, su GitHub Pages |
 
 Il file unico si manda per posta e funziona ovunque; online sarebbe un
 peso morto, perché un HTML deve restare sempre fresco e il browser se lo
@@ -43,30 +43,35 @@ Le regole di cache stanno in [`public/.htaccess`](public/.htaccess).
 
 ## Pubblicare
 
-Il sito sta sull'hosting Register, accanto a WordPress: `connection` è
-la cartella del sottodominio, servita da Apache. Si pubblica a mano, quando
-c'è qualcosa da far vedere: un push su `main` non pubblica niente.
+Il sito sta su **GitHub Pages**, che risponde a `connection.etereagdr.com`:
+il tavolo è statico e parla da solo con Supabase, quindi gli basta un
+servizio che serva file in HTTPS. L'hosting Register era la prima idea, ma
+il piano «WordPress Start Managed» serve un solo sito dalla cartella `/www`
+e non accetta altri sottodomini (pannello verificato il 22/12/2026). Si
+pubblica a mano, quando c'è qualcosa da far vedere: un push su `main` non
+pubblica niente.
 
-Da GitHub, anche dal telefono: scheda **Actions → Pubblica → Run
-workflow**. Compila, carica via FTP e poi controlla il sito dal vivo.
+Da GitHub, anche dal telefono: scheda **Actions → Pubblica su GitHub Pages
+→ Run workflow**. Compila `dist-online/`, la carica su Pages e poi controlla
+dal vivo che `connection.etereagdr.com` serva proprio quella compilazione
+([`.github/workflows/pages.yml`](.github/workflows/pages.yml)).
 
-Da questo computer:
+Cosa c'è dietro, una volta sola: nel DNS di Register un record **CNAME**
+`connection → emilioamiciph-source.github.io`; nelle impostazioni del
+repository (Settings → Pages) la fonte «GitHub Actions», il dominio
+personalizzato `connection.etereagdr.com` e «Enforce HTTPS». Il certificato
+lo emette GitHub da sé. Pages serve tutto con dieci minuti di cache: i file
+in `assets/` hanno comunque l'impronta nel nome, e `index.html` si rinfresca
+da solo entro dieci minuti dalla pubblicazione.
 
-```bash
-cp .env.pubblica.example .env.pubblica   # una volta, con le credenziali FTP
-npm run pubblica                         # compila e carica
-npm run verifica                         # guarda il sito come un giocatore
-```
+La cartella è **`dist-online/`**, mai `dist/`.
 
-`npm run pubblica:prova` si collega e controlla la cartella senza caricare
-niente. Lo script carica `index.html` per ultimo, così chi apre il sito
-durante il caricamento riceve ancora la versione precedente intera, e si
-rifiuta di caricare dove trova WordPress. Le credenziali stanno in
-`.env.pubblica`, che git ignora, e per GitHub nei segreti del repository.
+### L'hosting Register (strada chiusa)
 
-Le regole di cache e la compressione stanno in
-[`public/.htaccess`](public/.htaccess). La cartella è **`dist-online/`**,
-mai `dist/`.
+Il workflow **Pubblica** (FTP, [`scripts/pubblica.js`](scripts/pubblica.js),
+[`public/.htaccess`](public/.htaccess)) resta nel repository: servirebbe se
+un giorno l'hosting potesse dare a `connection` una cartella sua. Oggi non
+può, e i segreti FTP non sono configurati.
 
 ### Il vecchio indirizzo
 
@@ -135,4 +140,4 @@ audit di quanto il codice le rispetta davvero.
 
 ---
 
-Pubblicato a mano sull'hosting Register, quando c'è qualcosa da far vedere.
+Pubblicato a mano su GitHub Pages, quando c'è qualcosa da far vedere.
